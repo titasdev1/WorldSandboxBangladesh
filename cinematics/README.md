@@ -7,7 +7,7 @@ The current Android humanoid is a primitive capsule/box gameplay fallback. It is
 **8 seconds · 24 fps · 192 frames · 960×540 review render.**
 
 1. **Establishing (frames 1–64):** rain-dark Shariatpur-inspired riverside market and jetty at blue hour, slow low camera push, wet asphalt and water, layered shopfronts, electrical lines, warm practicals and rickshaw silhouette. Fictionalized atmosphere, not a surveyed 1:1 replica.
-2. **Character performance (frames 65–127):** close camera on an anatomical human generated from MPFB's base mesh, using its Mixamo-compatible deform rig. Head, spine, shoulders, forearm and root turn have authored keys. Original field jacket/vest, belt, pouches, pack, radio, boots, gloves and prop are built in the script.
+2. **Character performance (frames 65–127):** close camera on an anatomical human generated from MPFB's base mesh, using its Mixamo-compatible deform rig. Head and spine have authored keys; both arms use two-bone IK targets to move from the MPFB rest pose into a defined prop grip. Original field jacket/vest, belt, pouches, pack, radio, boots, gloves and prop are built in the script.
 3. **Name reveal (frames 128–158):** camera opens the composition; extruded A-SQUARE title arrives with a metallic accent.
 4. **Lobby identity plate (frames 142–192):** profile/rank, primary PLAY, distinct LAST STAND (solo) and STRIKE FRONT (squad or solo), world-data/download state, and secondary navigation enter in sequence.
 
