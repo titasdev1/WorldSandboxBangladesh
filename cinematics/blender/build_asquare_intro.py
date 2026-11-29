@@ -151,22 +151,38 @@ def animate(rig):
     seq={
     'mixamorig:Head':[(1,(0,0,0)),(56,(0,.04,.03)),(108,(0,-.08,.05)),(156,(0,.05,-.03)),(192,(0,.03,0))],
     'mixamorig:Spine':[(1,(0,0,0)),(64,(0,0,-.025)),(124,(0,0,.035)),(192,(0,0,0))],
-    'mixamorig:Spine1':[(1,(0,0,0)),(82,(.04,0,-.03)),(138,(0,0,.04)),(192,(0,0,0))],
-    'mixamorig:RightArm':[(1,(0,0,0)),(74,(-.12,0,-.08)),(122,(-.45,0,-.18)),(158,(-.24,0,-.10)),(192,(-.18,0,0))],
-    'mixamorig:RightForeArm':[(1,(0,0,0)),(80,(0,0,0)),(122,(.2,0,0)),(158,(.1,0,0)),(192,(0,0,0))],
-    'mixamorig:LeftForeArm':[(1,(0,0,0)),(86,(0,0,0)),(122,(-.16,0,0)),(158,(-.08,0,0)),(192,(0,0,0))],
-    'mixamorig:RightHand':[(1,(0,0,0)),(112,(.03,0,0)),(148,(.06,0,-.025)),(192,(0,0,0))],
-    'mixamorig:LeftHand':[(1,(0,0,0)),(112,(-.03,0,0)),(148,(-.05,0,.02)),(192,(0,0,0))],
-    'mixamorig:RightHandIndex1':[(1,(0,0,0)),(120,(.12,0,0)),(192,(.08,0,0))],
-    'mixamorig:LeftHandIndex1':[(1,(0,0,0)),(120,(.10,0,0)),(192,(.06,0,0))],
-    'mixamorig:LeftArm':[(1,(0,0,0)),(122,(-.18,0,.09)),(158,(-.10,0,.04)),(192,(0,0,0))}
+    'mixamorig:Spine1':[(1,(0,0,0)),(82,(.04,0,-.03)),(138,(0,0,.04)),(192,(0,0,0))}
     for name,keys in seq.items():
         if name not in P:continue
         pb=P[name];pb.rotation_mode='XYZ'
         for frame,rot in keys:pb.rotation_euler=rot;pb.keyframe_insert('rotation_euler',frame=frame,group='ASQ performance')
     for frame,angle in [(1,0),(65,0),(118,math.radians(-8)),(160,math.radians(-4)),(192,0)]:
         rig.rotation_euler.z=angle;rig.keyframe_insert('rotation_euler',frame=frame,index=2)
-    R['performance']='Hand-keyed head, spine, both shoulders, forearm and root turn'
+    # Two-bone IK gives the arms actual grip targets instead of leaving the MPFB
+    # mannequin in its default T-pose or keying arbitrary local Euler rotations.
+    def make_target(name,points,display='SPHERE'):
+        ob=bpy.data.objects.new(name,None);bpy.context.collection.objects.link(ob)
+        ob.empty_display_type=display;ob.empty_display_size=.055;ob.hide_render=True;ob.parent=rig
+        for frame,loc in points:
+            ob.location=loc;ob.keyframe_insert('location',frame=frame,group='ASQ grip choreography')
+        return ob
+    right_target=make_target('ASQ IK | right hand grip',[
+        (1,(-.65826,.01768,1.4071)),(72,(-.65826,.01768,1.4071)),
+        (122,(-.15,.045,1.275)),(158,(-.15,.045,1.275)),(192,(-.15,.045,1.275))])
+    left_target=make_target('ASQ IK | left support hand',[
+        (1,(.65844,.01486,1.39337)),(72,(.65844,.01486,1.39337)),
+        (122,(.15,-.225,1.275)),(158,(.15,-.225,1.275)),(192,(.15,-.225,1.275))])
+    right_pole=make_target('ASQ IK | right elbow pole',[
+        (1,(-.42,.16,1.40)),(72,(-.42,.16,1.40)),(122,(-.37,.17,1.18)),(192,(-.37,.17,1.18))],'CIRCLE')
+    left_pole=make_target('ASQ IK | left elbow pole',[
+        (1,(.42,.16,1.40)),(72,(.42,.16,1.40)),(122,(.37,.17,1.18)),(192,(.37,.17,1.18))],'CIRCLE')
+    for bone,target,pole in [
+        ('mixamorig:RightForeArm',right_target,right_pole),
+        ('mixamorig:LeftForeArm',left_target,left_pole)]:
+        if bone not in P: raise RuntimeError('Required MPFB IK bone is missing: '+bone)
+        ik=P[bone].constraints.new('IK');ik.name='ASQ | authored two-bone grip IK'
+        ik.target=target;ik.pole_target=pole;ik.chain_count=2;ik.iterations=64;ik.use_stretch=False
+    R['performance']='Head/spine performance plus two-bone IK hand choreography and root turn'
 
 def building(name,x,y,w,d,h,facade,floors=2):
     cube(name+' | masonry shell',(x,y,h/2),(w,h,d),facade,.055)
