@@ -130,9 +130,6 @@ def animate(rig):
         for frame,rot in keys:pb.rotation_euler=rot;pb.keyframe_insert('rotation_euler',frame=frame,group='ASQ performance')
     for frame,angle in [(1,0),(65,0),(118,math.radians(-8)),(160,math.radians(-4)),(192,0)]:
         rig.rotation_euler.z=angle;rig.keyframe_insert('rotation_euler',frame=frame,index=2)
-    if rig.animation_data and rig.animation_data.action:
-        for fc in rig.animation_data.action.fcurves:
-            for k in fc.keyframe_points:k.interpolation='BEZIER'
     R['performance']='Hand-keyed head, spine, both shoulders, forearm and root turn'
 
 def building(name,x,y,w,d,h,facade,floors=2):
@@ -208,19 +205,12 @@ def camera_and_lobby(body):
     shots=[(1,(0,-12,3),(0,0,1.2)),(48,(-1.4,-9,2.6),(0,0,1.3)),(72,(-.55,-5.8,2),(0,-.05,1.52)),(120,(1.15,-4.7,2),(0,-.04,1.53)),(156,(4.2,-8.5,2.9),(0,1.3,1.7)),(FRAMES,(3.7,-9,2.6),(0,1,1.55))]
     for frame,loc,tgt in shots:
         cam.location=loc;cam.keyframe_insert('location',frame=frame);target.location=tgt;target.keyframe_insert('location',frame=frame)
-    for obj in (cam,target):
-        if obj.animation_data:
-            for fc in obj.animation_data.action.fcurves:
-                for p in fc.keyframe_points:p.interpolation='BEZIER'
     for f,lens in [(1,42),(70,52),(120,68),(156,48),(FRAMES,48)]:data.lens=lens;data.keyframe_insert('lens',frame=f)
     gold=mat('ASQ UI | champagne',(.88,.50,.17),.25,.2,80,.03,2.3);white=mat('ASQ UI | ivory',(.8,.87,.9),.35,0,80,0,1.1);muted=mat('ASQ UI | muted cyan',(.28,.45,.52),.4,0,80,0,.9)
     logo=text_obj('ASQ title | extruded A-SQUARE','A-SQUARE',(-2.55,3.1,3.7),.92,M['metal'],.065,.012);logo.rotation_euler=(math.pi/2,0,0);logo.scale=(.001,)*3;logo.keyframe_insert('scale',frame=128);logo.scale=(1,)*3;logo.keyframe_insert('scale',frame=158)
     curve('ASQ title | amber light line',[(-2.5,3.08,3.45),(-.1,3.08,3.45),(2.6,3.08,3.45)],M['brass'],.018)
     def overlay(label,body,x,y,size,material,frame):
         o=text_obj(label,body,(x,y,-5),size,material);o.parent=cam;o.location=(x,y,-5);o.scale=(.001,)*3;o.keyframe_insert('scale',frame=max(1,frame-12));o.scale=(1,)*3;o.keyframe_insert('scale',frame=frame)
-        if o.animation_data:
-            for fc in o.animation_data.action.fcurves:
-                for k in fc.keyframe_points:k.interpolation='BEZIER'
     overlay('A-SQUARE UI title','A-SQUARE',-1.47,.62,.36,gold,142)
     overlay('A-SQUARE UI subtitle','BANGLADESH  /  OPEN-WORLD ACTION',-1.45,.40,.085,muted,146)
     overlay('A-SQUARE UI profile','PLAYER 01  •  FIELD OPERATIVE     LV. 08',-1.45,.03,.095,white,148)
