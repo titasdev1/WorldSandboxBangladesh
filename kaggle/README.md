@@ -17,14 +17,14 @@ Notebook: kaggle/asquare_cinematic_production.ipynb
 This is a separate Blender production job:
 - Downloads the official Blender 5.2.5 LTS Linux build and verifies its SHA-256.
 - Fetches MPFB 2.0.18 source and generates an anatomical human mesh with a Mixamo-compatible deform rig.
-- Runs cinematics/blender/build_asquare_intro.py to create an editable scene with an original Shariatpur-inspired monsoon riverside market, rigged character, layered costume/prop, two-bone IK grip choreography, authored camera and keyframed performance, Bangla signage, title reveal and lobby hierarchy plate.
+- Runs cinematics/blender/build_asquare_intro.py to create an editable scene with an original Shariatpur-inspired monsoon riverside market, MPFB 52-bone Mixamo character, 30 articulated finger/thumb phalanges, layered costume/prop, relaxed-to-ready two-bone IK grip choreography, authored camera, animated title, separate login and world-loading transitions, and final lobby hierarchy.
 - Saves the .blend before frame rendering, then encodes an MP4 preview and contact sheet.
 
-The review render is 8 seconds at 24 fps / 192 frames, 960×540 output, Cycles denoising, 24 samples by default. Reduce ASQ_SAMPLES to 12–16 for an initial proof if needed; increase only after reviewing frame quality and render time. The two T4 cards are used as separate Cycles devices when detected; their VRAM is not pooled.
+The review render is 12 seconds at 24 fps / 288 frames, 960×540 output, Cycles denoising, 16 samples by default. Review the MP4/contact sheet and increase ASQ_SAMPLES to 24–32 only after inspecting key frames and render time. The two T4 cards are used as separate Cycles devices when detected; their VRAM is not pooled.
 
 Expected Kaggle outputs under /kaggle/working/A-Square-Cinematic:
 - ASquare_Intro_Production.blend
-- frames/asquare_0001.png ... asquare_0192.png
+- frames/asquare_0001.png ... asquare_0288.png
 - A-Square_Intro_Lobby_Preview.mp4
 - cinematic_contact_sheet.jpg
 - scene_build_report.json and kaggle_cinematic_report.json
