@@ -29,6 +29,7 @@ Expected Kaggle outputs under /kaggle/working/A-Square-Cinematic:
 - cinematic_contact_sheet.jpg
 - scene_build_report.json and kaggle_cinematic_report.json
 - blender_render.log
+- A-Square-Cinematic-Review.zip (editable scene, MP4, contact sheet, reports and PNG frame sequence in one download)
 
 The cinematic is a first authored vertical slice, not a claim of GTA/COD parity or final in-game integration. Review character anatomy, clothing fit, prop grip, acting, shot composition, lighting and menu legibility first. Do not replace the Android boot scene or existing game path before review and regression tests.
 
