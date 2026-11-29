@@ -28,6 +28,13 @@
       "license": "Original repository-authored work",
       "role": "Costume layers, set, prop, materials, lighting, camera choreography and lobby title plate",
       "redistribution": "Generated from original repository Python."
+    },
+    {
+      "name": "Noto Sans Bengali variable font",
+      "source": "https://github.com/google/fonts/tree/main/ofl/notosansbengali",
+      "license": "SIL Open Font License 1.1",
+      "role": "Manually typeset Bangla tea-stall and market signage in the cinematic set",
+      "redistribution": "Downloaded at render time with OFL.txt; optional font fallback is English if download fails."
     }
   ],
   "excluded": [
