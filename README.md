@@ -19,3 +19,8 @@ There is one canonical project and one canonical Android build pipeline. A succe
 See development_roadmap.md and development_state.json for persistent development state.
 
 Final delivery is one FINAL_GAME_PROJECT.zip generated from the complete current project directory. It must not contain nested ZIPs or meaningless filler data.
+
+
+## Cinematic production
+
+The editable Blender cinematic track, shot design, MPFB character pipeline, login/loading/lobby sequence and Kaggle render workflow are documented in [cinematics/README.md](cinematics/README.md). The 12-second / 288-frame scene is still review-stage until its MP4, contact sheet and editable .blend pass visual inspection.
