@@ -51,11 +51,20 @@ def bone_parent(o,rig,bone):
 def make_human():
     src=os.getenv('MPFB_SOURCE',''); sys.path.insert(0,src) if src else None
     try:
+        import mpfb
+        if getattr(mpfb, 'MPFB_CONTEXTUAL_INFORMATION', None) is None:
+            mpfb.register()
         from mpfb.services.humanservice import HumanService
         from mpfb.services.targetservice import TargetService
-    except Exception:
-        from bl_ext.blender_org.mpfb.services.humanservice import HumanService
-        from bl_ext.blender_org.mpfb.services.targetservice import TargetService
+    except Exception as first_error:
+        try:
+            import bl_ext.blender_org.mpfb as mpfb
+            if getattr(mpfb, 'MPFB_CONTEXTUAL_INFORMATION', None) is None:
+                mpfb.register()
+            from bl_ext.blender_org.mpfb.services.humanservice import HumanService
+            from bl_ext.blender_org.mpfb.services.targetservice import TargetService
+        except Exception as second_error:
+            raise RuntimeError(f'MPFB initialization failed: {first_error!r}; extension fallback failed: {second_error!r}')
     macro=TargetService.get_default_macro_info_dict(); macro.update({'gender':.82,'age':.30,'muscle':.67,'weight':.46,'height':.55,'race':{'asian':.92,'caucasian':.04,'african':.04}})
     body=HumanService.create_human(mask_helpers=True,detailed_helpers=True,extra_vertex_groups=True,feet_on_ground=True,scale=.1,macro_detail_dict=macro)
     rig=HumanService.add_builtin_rig(body,'mixamo',import_weights=True)
