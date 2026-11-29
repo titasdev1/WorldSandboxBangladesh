@@ -207,7 +207,7 @@ jobs:
             --operator-glb "$(find build/ara-operator/field_ranger/high -maxdepth 1 -type f -name '*.glb' -print -quit)" \
             --out build/lobby-art/a_square_login_riverside.glb \
             --preview build/lobby-art/a_square_login_riverside.png \
-            --film-output build/lobby-art/a_square_login_cinematic \
+            --blend-output build/lobby-art/a_square_login_riverside.blend \
             > build/lobby-art/login-authoring.log 2>&1; then
             cat build/lobby-art/login-authoring.log
             exit 1
@@ -228,6 +228,7 @@ jobs:
           name: A-Square-Login-Scene-Candidate
           path: |
             build/lobby-art/a_square_login_riverside.glb
+            build/lobby-art/a_square_login_riverside.blend
             build/lobby-art/a_square_login_riverside.png
             build/lobby-art/a_square_login_cinematic.mp4
             build/lobby-art/login-verification.json
@@ -246,7 +247,7 @@ jobs:
             --operator-glb-river "$(find build/ara-operator/river_scout/high -maxdepth 1 -type f -name '*.glb' -print -quit)" \
             --out build/lobby-art/a_square_delta_command_lobby.glb \
             --preview build/lobby-art/a_square_delta_command_lobby.png \
-            --film-output build/lobby-art/a_square_lobby_cinematic \
+            --blend-output build/lobby-art/a_square_delta_command_lobby.blend \
             > build/lobby-art/lobby-authoring.log 2>&1; then
             cat build/lobby-art/lobby-authoring.log
             exit 1
@@ -267,6 +268,7 @@ jobs:
           name: A-Square-Lobby-Scene-Candidate
           path: |
             build/lobby-art/a_square_delta_command_lobby.glb
+            build/lobby-art/a_square_delta_command_lobby.blend
             build/lobby-art/a_square_delta_command_lobby.png
             build/lobby-art/a_square_lobby_cinematic.mp4
             build/lobby-art/lobby-verification.json
@@ -316,6 +318,7 @@ jobs:
           name: A-Square-Authored-Login-Lobby-Art
           path: |
             build/lobby-art/*.glb
+            build/lobby-art/*.blend
             build/lobby-art/*.png
             build/lobby-art/*.mp4
             build/lobby-art/*.json

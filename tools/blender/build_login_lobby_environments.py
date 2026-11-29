@@ -49,6 +49,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--kind", choices=("login", "lobby"), required=True)
     parser.add_argument("--out", type=pathlib.Path, required=True)
     parser.add_argument("--preview", type=pathlib.Path, required=True)
+    parser.add_argument("--blend-output", type=pathlib.Path, help="Optional packed editable Blender scene saved with all preview rigs before GLB cleanup.")
     parser.add_argument("--film-output", type=pathlib.Path, help="Optional H.264 cinematic review film rendered with the actual rigged operators present.")
     parser.add_argument("--operator-glb", type=pathlib.Path, required=True, help="Exact roster-matched rigged Field Ranger GLB used for preview only.")
     parser.add_argument("--operator-glb-delta", type=pathlib.Path, help="Roster-matched Delta Recon high-LOD GLB for lobby review.")
@@ -3659,6 +3660,21 @@ def main() -> int:
     scene.frame_set(144)
     args.preview.parent.mkdir(parents=True, exist_ok=True)
     args.out.parent.mkdir(parents=True, exist_ok=True)
+    if args.blend_output is not None:
+        args.blend_output.parent.mkdir(parents=True, exist_ok=True)
+        # The editable review master retains the live, roster-matched operator
+        # rigs. Pack imported image data so the .blend is portable as one file.
+        bpy.ops.file.pack_all()
+        bpy.ops.wm.save_as_mainfile(filepath=str(args.blend_output))
+        print("A_SQUARE_EDITABLE_BLEND_SAVED:", json.dumps({
+            "path": str(args.blend_output),
+            "bytes": args.blend_output.stat().st_size,
+            "operator_preview_count": len(operator_previews),
+            "packed_images": sum(1 for image in bpy.data.images if image.packed_file is not None),
+            "scene_role": scene.get("scene_role", ""),
+            "frame": scene.frame_current,
+            "frame_range": [scene.frame_start, scene.frame_end],
+        }, sort_keys=True))
     if args.film_output is not None:
         render_film_preview(scene, args.film_output)
     scene.frame_set(144)
