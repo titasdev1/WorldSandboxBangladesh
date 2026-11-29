@@ -1,29 +1,51 @@
-# A-Square Kaggle compute bootstrap
+# A-Square Kaggle notebooks
+
+This folder now contains two separate jobs. Keep the validation notebook separate from cinematic rendering so a failed GitHub clone or a long Blender render does not block the other work.
+
+## 1. Compute and map-pipeline bootstrap
+
+Notebook: kaggle/asquare_compute_bootstrap.ipynb
+
+It performs a GPU smoke test, fetches the public canonical repository, compiles map scripts and runs local fixture tests. The Git fetch now retries with HTTP/1.1, removes interrupted partial folders, falls back to GitHub's codeload ZIP and captures clone diagnostics rather than aborting before the JSON report is written.
+
+Import the notebook into Kaggle, select GPU T4 x2 (or the GPU option that is actually offered), enable Internet, and run top to bottom. The report is asquare_compute_report.json.
+
+## 2. Blender cinematic production
+
+Notebook: kaggle/asquare_cinematic_production.ipynb
+
+This is a separate Blender production job:
+- Downloads the official Blender 5.2.5 LTS Linux build and verifies its SHA-256.
+- Fetches MPFB 2.0.18 source and generates an anatomical human mesh with a Mixamo-compatible deform rig.
+- Runs cinematics/blender/build_asquare_intro.py to create an editable scene with an original Shariatpur-inspired monsoon riverside market, rigged character, layered costume/prop, authored camera and keyframe choreography, title reveal and lobby hierarchy plate.
+- Saves the .blend before frame rendering, then encodes an MP4 preview and contact sheet.
+
+The review render is 8 seconds at 24 fps / 192 frames, 960×540 output, Cycles denoising, 24 samples by default. Reduce ASQ_SAMPLES to 12–16 for an initial proof if needed; increase only after reviewing frame quality and render time. The two T4 cards are used as separate Cycles devices when detected; their VRAM is not pooled.
+
+Expected Kaggle outputs under /kaggle/working/A-Square-Cinematic:
+- ASquare_Intro_Production.blend
+- frames/asquare_0001.png ... asquare_0192.png
+- A-Square_Intro_Lobby_Preview.mp4
+- cinematic_contact_sheet.jpg
+- scene_build_report.json and kaggle_cinematic_report.json
+- blender_render.log
+
+The cinematic is a first authored vertical slice, not a claim of GTA/COD parity or final in-game integration. Review character anatomy, clothing fit, prop grip, acting, shot composition, lighting and menu legibility first. Do not replace the Android boot scene or existing game path before review and regression tests.
+
+## Kaggle limits and quota management
+
+Kaggle's published notebook specs document up to 12 hours for one GPU session and 20 GB of saved working disk. The commonly documented free GPU quota is about 30 GPU-hours per week (Kaggle may vary the allowance); confirm the exact remaining amount shown in your account. The 30 hours is not a single uninterrupted session. Save work under /kaggle/working and stop the accelerator after outputs are saved.
 
 ## Mobile setup
 
-1. Open https://www.kaggle.com/code and sign in to the phone-verified Kaggle account.
-2. Download the notebook file from:
-   https://raw.githubusercontent.com/titasdev1/WorldSandboxBangladesh/main/kaggle/asquare_compute_bootstrap.ipynb
-3. In Kaggle, create a new Notebook and use the notebook import/upload option to import the downloaded `.ipynb` file. If the mobile layout hides that option, enable your browser's Desktop site mode.
-4. Open the notebook's Settings / Session options:
-   - Accelerator: choose GPU (P100 or T4 if available).
-   - Internet: On.
-   - Do not select TPU for this first pass.
-5. Start the session and run the notebook from top to bottom.
-6. Download `asquare_compute_report.json` from the notebook Output pane and share it in the A-Square conversation.
+1. Import the selected .ipynb file into Kaggle using the notebook import/upload option (the browser's Desktop site mode may expose the control on Android).
+2. In Settings, select GPU T4 x2 and turn Internet On.
+3. Run from top to bottom; do not enable TPU for these Blender/Cycles renders.
+4. Download the MP4, .blend and report from the notebook Output pane.
 
 ## Safety and scope
 
-- The notebook clones the public canonical repository `titasdev1/WorldSandboxBangladesh`.
-- It runs a GPU smoke test, compiles the map pipeline, and runs local fixture tests.
-- It does not download the full Bangladesh OSM PBF, build a full Shariatpur map, change the game, or push to GitHub.
+- The notebooks use public source repositories and public software/asset projects.
 - Never paste Kaggle API tokens, GitHub personal access tokens, passwords, or verification codes into notebook cells or chat.
-- Stop the session after the run to avoid consuming accelerator quota while idle.
-
-## Next stages after the report passes
-
-1. Add a controlled Shariatpur tile-batch job using the existing map pipeline and its quality gates.
-2. Add an imagery-inference notebook only after lawful source imagery and intended use are established.
-3. Add a separate headless Blender rendering notebook for authored login/loading/lobby cinematics, with pinned Blender version and render tests.
-4. Export validated GLB/render artifacts for Android integration; never replace the current map or game assets without review.
+- Stop the session after the run to avoid consuming quota while idle.
+- No ripped GTA, COD, Black Myth: Wukong or other commercial-game models, textures, animation clips, logos, music or sounds are included. All A-Square set/wardrobe/props, camera blocking and motion keys in the cinematic script are original project work.
