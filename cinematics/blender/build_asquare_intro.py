@@ -198,11 +198,11 @@ def location():
     sign=text_obj('ASQ set | manually authored Bangla tea-stall sign','চায়ের দোকান',(7.6,3.405,2.39),.34,M['warm'])
     sign.rotation_euler=(math.pi/2,0,0)
     if BENGALI_FONT: sign.data.font=BENGALI_FONT
-    elif os.getenv('ASQ_BENGALI_FONT',''): sign.data.body='CHA / TEA STALL'
+    else: sign.data.body='CHA / TEA STALL'
     market=text_obj('ASQ set | Bangla market nameplate','শরীয়তপুর বাজার',(-13.7,3.405,5.0),.28,M['gold'])
     market.rotation_euler=(math.pi/2,0,0)
     if BENGALI_FONT: market.data.font=BENGALI_FONT
-    elif os.getenv('ASQ_BENGALI_FONT',''): market.data.body='SHARIATPUR BAZAR'
+    else: market.data.body='SHARIATPUR BAZAR'
     rickshaw(5.5,7)
     for x,y,sx,sy in [(-6,-4,1.5,.55),(7,1,1.1,.42),(-2,10,2.2,.48),(10,-7,1,.35)]:ball('ASQ set | rain puddle',(x,y,.012),(sx,sy,.009),M['water'])
     # Batch all rain streak triangles into a single animated mesh.
