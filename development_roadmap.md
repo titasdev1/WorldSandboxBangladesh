@@ -1,5 +1,15 @@
 # World Sandbox: Bangladesh — Autonomous Development Roadmap
 
+## Cinematic production upgrade (2026-11-30)
+
+- Canonical source: `cinematics/blender/build_asquare_intro.py`; canonical remote render job: `kaggle/asquare_cinematic_production.ipynb`.
+- Audited MPFB 2.0.18 source at tag `v2.0.18`: `HumanService.create_human` and `add_builtin_rig` are valid APIs; the bundled Mixamo rig has 52 bones, including 30 finger/thumb phalanges.
+- Upgraded the scene script with articulated glove phalanges, finger/thumb curl keys, relaxed-to-ready arm IK, more layered market architecture/props, a three-wheel rickshaw, river sampan/jetty details, and separate animated title, login, world-loading and lobby beats.
+- Extended the sequence from 8 seconds / 192 frames to 12 seconds / 288 frames at 24 fps. The Kaggle notebook and production notes now agree.
+- The updated Blender script was AST-parsed and compiled successfully in a Blender 5.2.0 / Python 3.13 read-only audit. This is a syntax check only; MPFB scene generation, Cycles rendering, MP4 encoding, visual QA and Android integration are **not yet verified**.
+- The hosted 3D Jutsu project `65e1e62f-0f00-425f-9dd0-b5457c9fbab8` is revision 14. Its Blender 5.2.0 environment did not have MPFB installed, so that study remains a previsualization/reference scene; the MPFB script plus Kaggle T4 x2 is the canonical full-character/render route.
+- Current status: `SCRIPT_COMPILED_NOT_RENDERED`. Do not mark the cinematic complete until the full 288-frame MP4, contact sheet, .blend and render diagnostics pass the documented review gate.
+
 Single canonical Godot project. Every workflow/build must operate on this same repository state.
 
 ## Current audit (2026-10-13)
