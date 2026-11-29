@@ -111,20 +111,20 @@ def wardrobe(body,rig):
     radio=cube('ASQ | shoulder radio',(.23,-.10,1.36),(.075,.055,.14),M['metal'],.016);bone_parent(radio,rig,bone)
     for z in (1.32,1.36,1.40):
         led=ball('ASQ | radio LED',(.23,-.133,z),(.009,.005,.009),M['cyan']);bone_parent(led,rig,bone)
-    hair=ball('ASQ | close-cut hair cap',(0,0,1.63),(.205,.19,.13),M['hair']);hair.parent=body;hair.matrix_parent_inverse=body.matrix_world.inverted()
+    hair=ball('ASQ | close-cut hair cap',(0,0,1.63),(.205,.19,.13),M['hair']);bone_parent(hair,rig,'mixamorig:Head')
     for x in (-.18,.18):
-        side=ball('ASQ | sideburn',(x,-.004,1.54),(.034,.12,.095),M['hair']);side.parent=body;side.matrix_parent_inverse=body.matrix_world.inverted()
+        side=ball('ASQ | sideburn',(x,-.004,1.54),(.034,.12,.095),M['hair']);bone_parent(side,rig,'mixamorig:Head')
     eye=mat('ASQ | eye ivory',(.42,.34,.25),.18,0,150,.02);iris=mat('ASQ | iris',(.035,.018,.012),.15,.05,150,.01)
     brow=mat('ASQ | brow hair',(.028,.018,.014),.72,0,180,.04)
-    ball('ASQ | nose bridge',(0,-.178,1.555),(.036,.050,.074),M['skin'])
-    ball('ASQ | nose tip',(0,-.216,1.535),(.038,.035,.027),M['skin'])
-    curve('ASQ | upper lip', [(-.043,-.205,1.485),(0,-.213,1.478),(.043,-.205,1.485)],M['leather'],.006)
-    curve('ASQ | lower lip', [(-.035,-.204,1.47),(0,-.211,1.466),(.035,-.204,1.47)],M['skin'],.007)
+    nose=ball('ASQ | nose bridge',(0,-.178,1.555),(.036,.050,.074),M['skin']);bone_parent(nose,rig,'mixamorig:Head')
+    nose=ball('ASQ | nose tip',(0,-.216,1.535),(.038,.035,.027),M['skin']);bone_parent(nose,rig,'mixamorig:Head')
+    lip=curve('ASQ | upper lip', [(-.043,-.205,1.485),(0,-.213,1.478),(.043,-.205,1.485)],M['leather'],.006);bone_parent(lip,rig,'mixamorig:Head')
+    lip=curve('ASQ | lower lip', [(-.035,-.204,1.47),(0,-.211,1.466),(.035,-.204,1.47)],M['skin'],.007);bone_parent(lip,rig,'mixamorig:Head')
     for side in (-1,1):
-        curve('ASQ | shaped eyebrow',[(side*.035,-.185,1.635),(side*.070,-.197,1.651),(side*.112,-.185,1.638)],brow,.012)
+        brow_obj=curve('ASQ | shaped eyebrow',[(side*.035,-.185,1.635),(side*.070,-.197,1.651),(side*.112,-.185,1.638)],brow,.012);bone_parent(brow_obj,rig,'mixamorig:Head')
     for x in (-.065,.065):
-        a=ball('ASQ | eye',(x,-.17,1.59),(.032,.018,.017),eye);a.parent=body;a.matrix_parent_inverse=body.matrix_world.inverted()
-        b=ball('ASQ | iris',(x,-.187,1.59),(.012,.007,.012),iris);b.parent=body;b.matrix_parent_inverse=body.matrix_world.inverted()
+        a=ball('ASQ | eye',(x,-.17,1.59),(.032,.018,.017),eye);bone_parent(a,rig,'mixamorig:Head')
+        b=ball('ASQ | iris',(x,-.187,1.59),(.012,.007,.012),iris);bone_parent(b,rig,'mixamorig:Head')
     for side in (-1,1):
         foot_bone='mixamorig:LeftFoot' if side>0 else 'mixamorig:RightFoot'
         hand_bone='mixamorig:LeftHand' if side>0 else 'mixamorig:RightHand'
