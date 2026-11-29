@@ -169,5 +169,75 @@
         "Candidate Android APK and physical-device visual/performance/touch QA are pending."
       ]
     }
+  },
+  "cinematic_production": {
+    "canonical_script": "cinematics/blender/build_asquare_intro.py",
+    "canonical_notebook": "kaggle/asquare_cinematic_production.ipynb",
+    "status": "SCRIPT_COMPILED_NOT_RENDERED",
+    "last_update": "2026-11-30",
+    "sequence": {
+      "duration_seconds": 12,
+      "fps": 24,
+      "frames": 288,
+      "review_resolution": "960x540",
+      "engine": "Cycles",
+      "default_samples": 16
+    },
+    "character": {
+      "generator": "MPFB 2.0.18",
+      "rig": "Mixamo-compatible",
+      "rig_bones": 52,
+      "articulated_finger_thumb_phalanges": 30,
+      "hand_animation": "relaxed-to-ready IK grip with finger/thumb curl"
+    },
+    "beats": [
+      {
+        "name": "identity_title",
+        "frames": [
+          1,
+          88
+        ]
+      },
+      {
+        "name": "login",
+        "frames": [
+          89,
+          138
+        ]
+      },
+      {
+        "name": "world_loading",
+        "frames": [
+          139,
+          192
+        ]
+      },
+      {
+        "name": "lobby",
+        "frames": [
+          193,
+          288
+        ]
+      }
+    ],
+    "verified": [
+      "MPFB 2.0.18 HumanService API names checked against v2.0.18 source",
+      "Mixamo rig definition contains 52 bones including all digit chains",
+      "Blender Python AST parse and compile passed"
+    ],
+    "not_verified": [
+      "MPFB build execution in Kaggle",
+      "Cycles render of 288 frames",
+      "MP4/contact-sheet review",
+      "device performance and Godot runtime integration"
+    ],
+    "hosted_previsualization": {
+      "provider": "3D Jutsu",
+      "project_id": "65e1e62f-0f00-425f-9dd0-b5457c9fbab8",
+      "revision": 14,
+      "role": "reference/previsualization only",
+      "limitation": "Hosted Blender 5.2.0 audit found MPFB module unavailable"
+    },
+    "paid_ai_video_generation": "not used"
   }
 }
