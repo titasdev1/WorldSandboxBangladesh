@@ -208,6 +208,7 @@ def location():
         for z in (7.3,7.8,8.3):curve('ASQ set | pole crossarm',[(x-1,4,z),(x+1,4,z)],M['wood'],.03)
     for z in (7.4,7.9,8.4):curve('ASQ set | overhead cable',[(-14,4,z),(0,5,z-.8),(14,4,z)],M['rubber'],.01)
     cube('ASQ set | shop sign',(9,3.48,2.5),(3.8,.12,.6),M['wood'],.035)
+    cube('ASQ set | market timber name board',(-12,3.43,5.08),(4.2,.16,.62),M['wood'],.035)
     sign=text_obj('ASQ set | manually authored Bangla tea-stall sign','চায়ের দোকান',(7.6,3.405,2.39),.34,M['warm'])
     sign.rotation_euler=(math.pi/2,0,0)
     if BENGALI_FONT: sign.data.font=BENGALI_FONT
@@ -246,14 +247,28 @@ def camera_and_lobby(body):
     logo=text_obj('ASQ title | extruded A-SQUARE','A-SQUARE',(-2.55,3.1,3.7),.92,M['metal'],.065,.012);logo.rotation_euler=(math.pi/2,0,0);logo.scale=(.001,)*3;logo.keyframe_insert('scale',frame=128);logo.scale=(1,)*3;logo.keyframe_insert('scale',frame=158)
     curve('ASQ title | amber light line',[(-2.5,3.08,3.45),(-.1,3.08,3.45),(2.6,3.08,3.45)],M['brass'],.018)
     def overlay(label,body,x,y,size,material,frame):
-        o=text_obj(label,body,(x,y,-5),size,material);o.parent=cam;o.location=(x,y,-5);o.scale=(.001,)*3;o.keyframe_insert('scale',frame=max(1,frame-12));o.scale=(1,)*3;o.keyframe_insert('scale',frame=frame)
+        o=text_obj(label,body,(x+.32,y,-5),size,material);o.parent=cam
+        o.location=(x+.32,y,-5);o.keyframe_insert('location',frame=max(1,frame-12))
+        o.scale=(.001,)*3;o.keyframe_insert('scale',frame=max(1,frame-12))
+        o.location=(x,y,-5);o.keyframe_insert('location',frame=frame)
+        o.scale=(1,)*3;o.keyframe_insert('scale',frame=frame)
     overlay('A-SQUARE UI title','A-SQUARE',-1.47,.62,.36,gold,142)
     overlay('A-SQUARE UI subtitle','BANGLADESH  /  OPEN-WORLD ACTION',-1.45,.40,.085,muted,146)
     overlay('A-SQUARE UI profile','PLAYER 01  •  FIELD OPERATIVE     LV. 08',-1.45,.03,.095,white,148)
     overlay('A-SQUARE UI rank','RANK  /  SILVER III          CREDITS  2,450',-1.45,-.16,.073,muted,150)
+    # Camera-space menu rail makes the primary action legible against the live scene.
+    play_panel=cube('ASQ UI | primary play panel',(.92,.07,-5.12),(2.55,.34,.025),M['glass'],.055)
+    play_panel.parent=cam;play_panel.location=(.92,.07,-5.12)
+    play_edge=cube('ASQ UI | play accent edge',(-.34,.07,-5.095),(.045,.25,.018),M['gold'],.018)
+    play_edge.parent=cam;play_edge.location=(-.34,.07,-5.095)
     overlay('A-SQUARE UI play','01   PLAY  /  STORY & OPEN WORLD',-.16,.06,.15,gold,152)
     overlay('A-SQUARE UI Last Stand','02   LAST STAND  /  SOLO SURVIVAL',-.16,-.22,.085,white,155)
     overlay('A-SQUARE UI Strike Front','03   STRIKE FRONT  /  SQUAD OR SOLO',-.16,-.42,.085,white,158)
+    bar=cube('ASQ UI | world-data track',(.75,-.81,-5.08),(1.82,.022,.015),M['metal'],.006)
+    bar.parent=cam;bar.location=(.75,-.81,-5.08)
+    fill=cube('ASQ UI | animated world-data fill',(.75,-.81,-5.055),(1.82,.034,.012),M['gold'],.008)
+    fill.parent=cam;fill.location=(.75,-.81,-5.055);fill.scale.x=.001;fill.keyframe_insert('scale',frame=148)
+    fill.scale.x=.64;fill.keyframe_insert('scale',frame=161)
     overlay('A-SQUARE UI world data','WORLD DATA   •   SHARIATPUR DISTRICT   •   64% READY',-.16,-.68,.07,muted,161)
     overlay('A-SQUARE UI footer','LOADOUT     OPERATORS     EVENTS     SETTINGS',-.16,-.94,.064,muted,164)
     R['lobby_hierarchy']='Profile/rank; primary Play; separate Last Stand and Strike Front; world download; secondary navigation'
