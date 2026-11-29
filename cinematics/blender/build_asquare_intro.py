@@ -113,16 +113,24 @@ def wardrobe(body,rig):
         a=ball('ASQ | eye',(x,-.17,1.59),(.032,.018,.017),eye);a.parent=body;a.matrix_parent_inverse=body.matrix_world.inverted()
         b=ball('ASQ | iris',(x,-.187,1.59),(.012,.007,.012),iris);b.parent=body;b.matrix_parent_inverse=body.matrix_world.inverted()
     for side in (-1,1):
-        boot=cube('ASQ | reinforced field boot',(side*.105,-.055,.075),(.19,.34,.15),M['rubber'],.05);bone_parent(boot,rig,'mixamorig:LeftFoot' if side<0 else 'mixamorig:RightFoot')
-        glove=cube('ASQ | glove cuff',(side*.0,0,0),(.105,.11,.09),M['leather'],.025);bone_parent(glove,rig,'mixamorig:LeftHand' if side<0 else 'mixamorig:RightHand')
-    # Original fictional prop; built in several machined layers and parented to the hand.
+        foot_bone='mixamorig:LeftFoot' if side>0 else 'mixamorig:RightFoot'
+        hand_bone='mixamorig:LeftHand' if side>0 else 'mixamorig:RightHand'
+        boot=cube('ASQ | reinforced field boot',(side*.105,-.055,.075),(.19,.34,.15),M['rubber'],.05);bone_parent(boot,rig,foot_bone)
+        palm=ball('ASQ | reinforced glove palm',(side*.66,-.035,1.39),(.075,.075,.055),M['leather']);bone_parent(palm,rig,hand_bone)
+        glove=cube('ASQ | glove cuff',(side*.66,-.01,1.39),(.105,.11,.09),M['leather'],.025);bone_parent(glove,rig,hand_bone)
+    # Original fictional prop. It is aligned with the character's forward axis (-Y)
+    # and follows the chest so it stays composed during the authored hand performance.
     for name,loc,size,material,bevel in [
-        ('stock',(-.32,-.04,1.43),(.27,.075,.105),M['rubber'],.03),('receiver',(-.05,-.08,1.43),(.36,.095,.12),M['metal'],.025),
-        ('handguard',(.23,-.08,1.43),(.30,.073,.09),M['vest'],.022),('barrel',(.47,-.08,1.43),(.30,.032,.032),M['metal'],.01),
-        ('optic',(.02,-.08,1.52),(.10,.07,.065),M['glass'],.018),('magazine',(-.04,-.05,1.32),(.085,.07,.18),M['rubber'],.02),
-        ('top rail',(.18,-.08,1.49),(.32,.028,.022),M['brass'],.008)]:
-        obj=cube('ASQ prop | '+name,loc,size,material,bevel);bone_parent(obj,rig,'mixamorig:RightHand')
-    sling=curve('ASQ prop | fabric sling',[(-.2,.02,1.53),(-.28,.12,1.28),(0,.18,1.06),(.2,.04,1.38)],M['leather'],.014);bone_parent(sling,rig,bone)
+        ('rubber stock',(0,.27,1.27),(.105,.24,.11),M['rubber'],.03),
+        ('machined receiver',(0,.055,1.27),(.13,.28,.12),M['metal'],.025),
+        ('handguard',(0,-.22,1.27),(.105,.29,.095),M['vest'],.022),
+        ('barrel',(0,-.51,1.27),(.038,.31,.038),M['metal'],.01),
+        ('optic',(0,.045,1.39),(.10,.10,.065),M['glass'],.018),
+        ('magazine',(0,.075,1.13),(.085,.12,.20),M['rubber'],.02),
+        ('top rail',(0,-.15,1.355),(.034,.33,.022),M['brass'],.008),
+        ('front sight',(0,-.43,1.36),(.045,.04,.065),M['metal'],.009)]:
+        obj=cube('ASQ prop | '+name,loc,size,material,bevel);bone_parent(obj,rig,bone)
+    sling=curve('ASQ prop | fabric sling',[(-.17,.19,1.42),(-.22,.15,1.08),(0,.21,.98),(.20,.18,1.39)],M['leather'],.014);bone_parent(sling,rig,bone)
     R['wardrobe']='Original field jacket, layered vest, webbing, pouches, belt, pack, radio, boots, gloves and prop'
 
 def animate(rig):
@@ -133,6 +141,11 @@ def animate(rig):
     'mixamorig:Spine1':[(1,(0,0,0)),(82,(.04,0,-.03)),(138,(0,0,.04)),(192,(0,0,0))],
     'mixamorig:RightArm':[(1,(0,0,0)),(74,(-.12,0,-.08)),(122,(-.45,0,-.18)),(158,(-.24,0,-.10)),(192,(-.18,0,0))],
     'mixamorig:RightForeArm':[(1,(0,0,0)),(80,(0,0,0)),(122,(.2,0,0)),(158,(.1,0,0)),(192,(0,0,0))],
+    'mixamorig:LeftForeArm':[(1,(0,0,0)),(86,(0,0,0)),(122,(-.16,0,0)),(158,(-.08,0,0)),(192,(0,0,0))],
+    'mixamorig:RightHand':[(1,(0,0,0)),(112,(.03,0,0)),(148,(.06,0,-.025)),(192,(0,0,0))],
+    'mixamorig:LeftHand':[(1,(0,0,0)),(112,(-.03,0,0)),(148,(-.05,0,.02)),(192,(0,0,0))],
+    'mixamorig:RightHandIndex1':[(1,(0,0,0)),(120,(.12,0,0)),(192,(.08,0,0))],
+    'mixamorig:LeftHandIndex1':[(1,(0,0,0)),(120,(.10,0,0)),(192,(.06,0,0))],
     'mixamorig:LeftArm':[(1,(0,0,0)),(122,(-.18,0,.09)),(158,(-.10,0,.04)),(192,(0,0,0))}
     for name,keys in seq.items():
         if name not in P:continue
