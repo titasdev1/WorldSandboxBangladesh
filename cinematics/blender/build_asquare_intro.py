@@ -316,10 +316,15 @@ def main():
     blend=OUT/'ASquare_Intro_Production.blend';bpy.ops.wm.save_as_mainfile(filepath=str(blend));R.update({'blend_file':str(blend),'resolution':'960x540','setup_seconds':round(time.time()-t,1)})
     (OUT/'scene_build_report.json').write_text(json.dumps(R,indent=2));print('ASQUARE_SCENE_BUILD_REPORT='+json.dumps(R),flush=True)
     start=int(os.getenv('ASQ_START_FRAME','1'));end=min(FRAMES,int(os.getenv('ASQ_END_FRAME',str(FRAMES))))
+    skipped=0
     for frame in range(start,end+1):
-        s.frame_set(frame);s.render.filepath=str(OUT/'frames'/f'asquare_{frame:04d}.png');bpy.ops.render.render(write_still=True)
-        if frame%12==0 or frame==end:print(f'ASQ_RENDER_PROGRESS {frame}/{end}',flush=True)
-    R.update({'rendered_range':[start,end],'render_complete':start==1 and end==FRAMES,'elapsed_seconds':round(time.time()-t,1)});(OUT/'scene_build_report.json').write_text(json.dumps(R,indent=2));print('ASQUARE_FINAL_REPORT='+json.dumps(R),flush=True)
+        frame_path=OUT/'frames'/f'asquare_{frame:04d}.png'
+        if os.getenv('ASQ_RESUME','1')=='1' and frame_path.is_file() and frame_path.stat().st_size>1500:
+            skipped+=1
+        else:
+            s.frame_set(frame);s.render.filepath=str(frame_path);bpy.ops.render.render(write_still=True)
+        if frame%12==0 or frame==end:print(f'ASQ_RENDER_PROGRESS {frame}/{end} (reused {skipped})',flush=True)
+    R.update({'rendered_range':[start,end],'skipped_existing_frames':skipped,'render_complete':start==1 and end==FRAMES,'elapsed_seconds':round(time.time()-t,1)});(OUT/'scene_build_report.json').write_text(json.dumps(R,indent=2));print('ASQUARE_FINAL_REPORT='+json.dumps(R),flush=True)
 
 if __name__=='__main__':
     try:main()
