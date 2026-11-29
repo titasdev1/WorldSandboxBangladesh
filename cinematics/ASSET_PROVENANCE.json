@@ -1,0 +1,37 @@
+{
+  "project": "A-Square cinematic production",
+  "entries": [
+    {
+      "name": "Blender 5.2.5 LTS",
+      "source": "https://www.blender.org/download/release/Blender5.2/",
+      "license": "GPL-3.0-or-later",
+      "role": "3D authoring, animation, shading and rendering software",
+      "redistribution": "The Kaggle notebook downloads Blender at runtime; binaries are not copied into the Android game repository."
+    },
+    {
+      "name": "MPFB 2.0.18 source",
+      "source": "https://github.com/makehumancommunity/mpfb2/releases/tag/v2.0.18",
+      "license": "GPL-3.0-or-later",
+      "role": "Procedural anatomical human creation and Mixamo-compatible rigging services",
+      "redistribution": "Fetched at runtime for local render use; not merged into the Android game."
+    },
+    {
+      "name": "MakeHuman core base mesh and morph-target data bundled with MPFB",
+      "source": "https://www.makehumancommunity.org/content/license.html",
+      "license": "CC0-1.0 for core MakeHuman assets; verify individual asset pack metadata before adding packs",
+      "role": "Base anatomical topology and morph targets for generated protagonist",
+      "redistribution": "Used only to generate the cinematic human mesh. Preserve provenance with the generated scene."
+    },
+    {
+      "name": "A-Square authored cinematic scene",
+      "source": "cinematics/blender/build_asquare_intro.py",
+      "license": "Original repository-authored work",
+      "role": "Costume layers, set, prop, materials, lighting, camera choreography and lobby title plate",
+      "redistribution": "Generated from original repository Python."
+    }
+  ],
+  "excluded": [
+    "No copied commercial-game models, textures, animations, logos, music or sound.",
+    "No third-party location imagery in the first cinematic pass."
+  ]
+}
