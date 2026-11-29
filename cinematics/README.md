@@ -1,29 +1,47 @@
 # A-Square cinematic production
 
-The current Android humanoid is a primitive capsule/box gameplay fallback. It is not suitable as the finished cinematic character. This track builds a separate, editable Blender scene so the intro, title reveal and lobby hierarchy can be developed as authored shots before runtime integration.
+The cinematic track is an editable Blender production, kept separate from the canonical Android boot scene until its assets and review render pass acceptance. The current Android humanoid remains a gameplay fallback; it is not the finished cinematic hero.
 
-## First authored vertical slice
+## Current authored vertical slice
 
-**8 seconds · 24 fps · 192 frames · 960×540 review render.**
+**12 seconds · 24 fps · 288 frames · 16:9 · 960×540 review render, plus editable Blender source.**
 
-1. **Establishing (frames 1–64):** rain-dark Shariatpur-inspired riverside market and jetty at blue hour, slow low camera push, wet asphalt and water, layered shopfronts, electrical lines, warm practicals and rickshaw silhouette. Fictionalized atmosphere, not a surveyed 1:1 replica.
-2. **Character performance (frames 65–127):** close camera on an anatomical human generated from MPFB's base mesh, using its Mixamo-compatible deform rig. Head and spine have authored keys; both arms use two-bone IK targets to move from the MPFB rest pose into a defined prop grip. Original field jacket/vest, belt, pouches, pack, radio, boots, gloves and prop are built in the script.
-3. **Name reveal (frames 128–158):** camera opens the composition; extruded A-SQUARE title arrives with a metallic accent.
-4. **Lobby identity plate (frames 142–192):** profile/rank, primary PLAY, distinct LAST STAND (solo) and STRIKE FRONT (squad or solo), world-data/download state, and secondary navigation enter in sequence.
+The canonical source is `cinematics/blender/build_asquare_intro.py`; run it through `kaggle/asquare_cinematic_production.ipynb` with Internet ON and GPU T4 x2.
+
+1. **River-market establish and name reveal (frames 1–88):** blue-hour monsoon atmosphere, wet Shariatpur-inspired riverside market, shopfronts, river, jetty, sampan, rickshaw, overhead wires, practical lights and rain. A low camera move resolves on the operator; the extruded A-SQUARE title enters and exits before the login card.
+2. **Login (frames 89–138):** the same live 3D environment and operator stay behind a camera-space access panel. Player identity, secure link and continue prompt arrive in a measured hierarchy, then clear for loading.
+3. **World loading (frames 139–192):** Shariatpur world-data panel, terrain/urban/interiors/traffic stages, status line and animated progress bar. The progress value is a cinematic placeholder, not a real download system.
+4. **Lobby command deck (frames 193–288):** camera pulls back to the live environment. Player/rank first; primary PLAY; distinct LAST STAND (solo) and STRIKE FRONT (squad or solo); world-data state; then loadout/operators/events and secondary navigation. The final lobby layout holds through frame 288.
+
+## Hero character and animation
+
+- MPFB 2.0.18 generates the anatomical human base and Mixamo-compatible deform rig.
+- The verified MPFB Mixamo rig definition contains 52 bones, including 30 separate finger/thumb phalange bones.
+- The scene script adds a layered field jacket, ballistic carrier, MOLLE loops, belt, pack, radio, boots, headset, glove palms/phalanges, facial accents and an original fictional prop.
+- Two-bone IK moves the arms from a relaxed low pose into a two-hand ready grip. Separate finger and thumb joints curl around the prop as the character settles.
+- Head, spine, eyes, root turn and secondary costume/prop elements receive authored keys. The MPFB base is a strong anatomical starting point, not a finished AAA hero by itself; face, materials, silhouette, cloth and close-up contact still need image review and further sculpt/texture work.
 
 ## Rendering
 
-Use kaggle/asquare_cinematic_production.ipynb with Internet ON and GPU T4 x2. The notebook downloads official Blender 5.2.5 LTS and verifies its SHA-256; it fetches MPFB 2.0.18 source at its release tag; it runs cinematics/blender/build_asquare_intro.py in background Blender; and writes an editable Blender scene, PNG frames, MP4 review render, contact sheet and diagnostics to /kaggle/working/A-Square-Cinematic.
+The Kaggle notebook downloads official Blender 5.2.5 LTS and verifies its SHA-256; fetches MPFB 2.0.18 source at its release tag; runs the canonical script; saves the editable scene before rendering; writes PNG frames; then encodes an MP4, contact sheet and review ZIP.
 
-Cycles uses both T4 devices separately when exposed. Their VRAM is not pooled. Default is 192 frames and 24 samples. For a faster proof, set ASQ_SAMPLES=12 or 16; only raise samples after reviewing test frames. The .blend is saved before rendering starts.
+- Engine: Cycles with denoising.
+- Two T4 devices are enabled separately when detected; their VRAM is not pooled.
+- Default proof render: 16 samples at 960×540 output. Review representative close-ups and the contact sheet before increasing samples or output resolution.
+- Expected output folder: `/kaggle/working/A-Square-Cinematic`.
+
+## Tool roles — fixed production path
+
+- **Blender** is the actual modeling, rigging, shading, animation and rendering tool.
+- **Kaggle T4 x2** is the main remote compute/render machine for the MPFB scene and full 288-frame Cycles output. It is not a creative replacement for Blender.
+- **3D Jutsu** is a hosted Blender previsualization/editing workspace. Its current A-Square study is revision 14 and can be inspected, but the hosted runtime did not have MPFB installed during capability audit; it is not the canonical MPFB hero render.
+- Paid AI video generation is not part of this production path.
 
 ## Production boundaries
 
-- This is an authored cinematic vertical slice, not a claim of AAA parity, final character likeness, final facial acting, full cloth simulation, final audio, a working multiplayer lobby, or in-game integration.
-- MPFB supplies the anatomical base and deform rig; it is not the completed hero. Review face, anatomy, costume fit, prop grip, posing, lighting and camera before approving.
-- All costume/set pieces, scene props, materials, camera choreography and typography are original procedural scene work. No ripped GTA, COD, Black Myth: Wukong or other commercial-game assets are included.
-- No music or sound is included in the first preview.
-- The riverside set is Bangladesh-rooted original art, not a verified replica of a specific real shop/building/road.
-- Do not replace Main.tscn, the existing Android boot path, or canonical Android build. Runtime integration comes only after asset review and regression tests.
+- This is an authored vertical slice, not a claim of GTA/COD/Black Myth: Wukong parity, final facial acting, final cloth simulation, final audio, a working multiplayer lobby, or in-game integration.
+- The riverside set is Bangladesh-rooted original art, not a verified 1:1 replica of a surveyed Shariatpur shop/building/road.
+- No ripped commercial-game models, textures, animations, logos, music or sounds are included.
+- Do not replace `Main.tscn`, the Android boot path or canonical Android pipeline. Runtime integration follows only after the .blend/MP4/contact sheet are reviewed and asset/performance budgets are approved.
 
-See ASSET_PROVENANCE.json for software/data provenance and licence notes.
+See `SHOT_DESIGN.md` and `ASSET_PROVENANCE.json` for the shot plan and asset/software provenance.
