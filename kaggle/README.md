@@ -17,7 +17,7 @@ Notebook: kaggle/asquare_cinematic_production.ipynb
 This is a separate Blender production job:
 - Downloads the official Blender 5.2.5 LTS Linux build and verifies its SHA-256.
 - Fetches MPFB 2.0.18 source and generates an anatomical human mesh with a Mixamo-compatible deform rig.
-- Runs cinematics/blender/build_asquare_intro.py to create an editable scene with an original Shariatpur-inspired monsoon riverside market, rigged character, layered costume/prop, authored camera and keyframe choreography, title reveal and lobby hierarchy plate.
+- Runs cinematics/blender/build_asquare_intro.py to create an editable scene with an original Shariatpur-inspired monsoon riverside market, rigged character, layered costume/prop, two-bone IK grip choreography, authored camera and keyframed performance, Bangla signage, title reveal and lobby hierarchy plate.
 - Saves the .blend before frame rendering, then encodes an MP4 preview and contact sheet.
 
 The review render is 8 seconds at 24 fps / 192 frames, 960×540 output, Cycles denoising, 24 samples by default. Reduce ASQ_SAMPLES to 12–16 for an initial proof if needed; increase only after reviewing frame quality and render time. The two T4 cards are used as separate Cycles devices when detected; their VRAM is not pooled.
