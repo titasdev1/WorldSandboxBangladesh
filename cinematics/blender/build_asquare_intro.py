@@ -113,7 +113,7 @@ def wardrobe(body,rig):
         # Raised carrier stitching and modular MOLLE webbing.
         for row,z in enumerate((1.22,1.28,1.34,1.40)):
             for col,x in enumerate((-.13,-.043,.043,.13)):
-                loop=cube('ASQ | carrier MOLLE loop',(x,z*0-0.235,z),(.052,.014,.026),M['cloth'],.006);bone_parent(loop,rig,bone)
+                loop=cube('ASQ | carrier MOLLE loop',(x,-.235,z),(.052,.014,.026),M['cloth'],.006);bone_parent(loop,rig,bone)
                 tack=ball('ASQ | carrier bar tack',(x,-.246,z),(.004,.003,.008),M['brass']);bone_parent(tack,rig,bone)
     belt=curve('ASQ | double-stitched utility belt',[(.22*math.cos(a),.12*math.sin(a),.94) for a in [2*math.pi*i/64 for i in range(64)]],M['leather'],.029,True);bone_parent(belt,rig,'mixamorig:Hips')
     buckle=cube('ASQ | machined belt buckle',(0,-.14,.94),(.13,.028,.078),M['brass'],.016);bone_parent(buckle,rig,'mixamorig:Hips')
@@ -158,8 +158,6 @@ def wardrobe(body,rig):
         glove=cube('ASQ | glove cuff',(side*.66,-.01,1.39),(.105,.11,.09),M['leather'],.025);bone_parent(glove,rig,hand_bone)
         dorsal=cube('ASQ | glove dorsal reinforcement',(side*.67,-.07,1.405),(.13,.07,.045),M['vest'],.018);bone_parent(dorsal,rig,hand_bone)
         for digit in ('Index','Middle','Ring','Pinky','Thumb'):
-            for segment in (1,2,3):
-                bone_name=f'mixamorig:{sideword if False else sideword}'
             # Resolve the exact MPFB Mixamo digit chain; every phalanx is a separate skinned object.
             for segment in (1,2,3):
                 bone_name=f'mixamorig:{"Left" if side>0 else "Right"}Hand{digit}{segment}'
@@ -319,7 +317,7 @@ def building(name,x,y,w,d,h,facade,floors=2):
         curve(name+' | zinc roof rib',[(x-w*.48,yy,h+.39),(x+w*.48,yy,h+.39)],M['metal'],.006)
     cube(name+' | rooftop water tank',(x+w*.24,y+.42,h+.78),(1.08,1.02,.90),M['tin'],.075)
     for side in (-1,1):
-        curve(name+' | tank support',(x+w*.24+side*.38,y+.42,h+.40),(x+w*.24+side*.38,y+.42,h+.35),M['metal'],.012)
+        curve(name+' | tank support',[(x+w*.24+side*.38,y+.42,h+.40),(x+w*.24+side*.38,y+.42,h+.35)],M['metal'],.012)
 
 
 def rickshaw(x,y):
