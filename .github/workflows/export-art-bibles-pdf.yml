@@ -80,12 +80,12 @@ jobs:
             test "$chars" -ge 12000
             echo "PDF_QA_PASS: $f pages=$pages chars=$chars"
           done
-          pdftoppm -f 1 -l 2 -png -r 100 build/art-bibles/A-Square-Login-Cinematic-Art-Bible.pdf build/art-bibles/login-qa
-          pdftoppm -f 1 -l 2 -png -r 100 build/art-bibles/A-Square-Loading-Experience-Art-Bible.pdf build/art-bibles/loading-qa
-          pdftoppm -f 1 -l 2 -png -r 100 build/art-bibles/A-Square-Lobby-Cinematic-Art-Bible.pdf build/art-bibles/lobby-qa
-          test -s build/art-bibles/login-qa-1.png
-          test -s build/art-bibles/loading-qa-1.png
-          test -s build/art-bibles/lobby-qa-1.png
+          pdftoppm -f 1 -l 1 -singlefile -png -r 100 build/art-bibles/A-Square-Login-Cinematic-Art-Bible.pdf build/art-bibles/login-qa
+          pdftoppm -f 1 -l 1 -singlefile -png -r 100 build/art-bibles/A-Square-Loading-Experience-Art-Bible.pdf build/art-bibles/loading-qa
+          pdftoppm -f 1 -l 1 -singlefile -png -r 100 build/art-bibles/A-Square-Lobby-Cinematic-Art-Bible.pdf build/art-bibles/lobby-qa
+          test -s build/art-bibles/login-qa.png
+          test -s build/art-bibles/loading-qa.png
+          test -s build/art-bibles/lobby-qa.png
 
       - name: Upload separate PDFs and source documents
         uses: actions/upload-artifact@v4
