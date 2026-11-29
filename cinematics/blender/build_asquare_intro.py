@@ -11,6 +11,7 @@ OUT=Path(os.getenv('ASQ_OUTPUT','/kaggle/working/A-Square-Cinematic')).resolve()
 FRAMES=max(48,min(int(os.getenv('ASQ_FRAMES','192')),288)); SAMPLES=max(8,min(int(os.getenv('ASQ_SAMPLES','24')),96)); FPS=24
 R={'blender':bpy.app.version_string,'frames':FRAMES,'fps':FPS,'samples':SAMPLES,'engine':'Cycles'}
 M={}
+BENGALI_FONT=None
 
 def mat(name,color,rough=.5,metal=0,noise=100,bump=.1,emit=0):
     m=bpy.data.materials.new(name); m.diffuse_color=(*color,1); m.use_nodes=True
@@ -168,6 +169,11 @@ def rickshaw(x,y):
     ball('ASQ set | painted rickshaw hood',(x,y+.03,1.42),(.62,.44,.13),M['vest'])
 
 def location():
+    global BENGALI_FONT
+    font_path=os.getenv('ASQ_BENGALI_FONT','')
+    if font_path and os.path.isfile(font_path):
+        try: BENGALI_FONT=bpy.data.fonts.load(font_path)
+        except Exception as exc: R['bengali_font_error']=repr(exc)
     cube('ASQ set | wet asphalt',(0,4,-.12),(28,38,.24),M['road'],.04)
     cube('ASQ set | concrete verge',(-8,2,.015),(5,30,.16),M['concrete'],.025)
     for x in (-10.8,10.8):curve('ASQ set | road-edge paint',[(x,-12,.02),(x,16,.02)],M['brass'],.015)
@@ -189,6 +195,14 @@ def location():
         for z in (7.3,7.8,8.3):curve('ASQ set | pole crossarm',[(x-1,4,z),(x+1,4,z)],M['wood'],.03)
     for z in (7.4,7.9,8.4):curve('ASQ set | overhead cable',[(-14,4,z),(0,5,z-.8),(14,4,z)],M['rubber'],.01)
     cube('ASQ set | shop sign',(9,3.48,2.5),(3.8,.12,.6),M['wood'],.035)
+    sign=text_obj('ASQ set | manually authored Bangla tea-stall sign','চায়ের দোকান',(7.6,3.405,2.39),.34,M['warm'])
+    sign.rotation_euler=(math.pi/2,0,0)
+    if BENGALI_FONT: sign.data.font=BENGALI_FONT
+    elif os.getenv('ASQ_BENGALI_FONT',''): sign.data.body='CHA / TEA STALL'
+    market=text_obj('ASQ set | Bangla market nameplate','শরীয়তপুর বাজার',(-13.7,3.405,5.0),.28,M['gold'])
+    market.rotation_euler=(math.pi/2,0,0)
+    if BENGALI_FONT: market.data.font=BENGALI_FONT
+    elif os.getenv('ASQ_BENGALI_FONT',''): market.data.body='SHARIATPUR BAZAR'
     rickshaw(5.5,7)
     for x,y,sx,sy in [(-6,-4,1.5,.55),(7,1,1.1,.42),(-2,10,2.2,.48),(10,-7,1,.35)]:ball('ASQ set | rain puddle',(x,y,.012),(sx,sy,.009),M['water'])
     # Batch all rain streak triangles into a single animated mesh.
