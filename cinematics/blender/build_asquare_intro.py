@@ -19,6 +19,12 @@ def mat(name,color,rough=.5,metal=0,noise=100,bump=.1,emit=0):
     if emit:
         bs.inputs['Emission Color'].default_value=(*color,1); bs.inputs['Emission Strength'].default_value=emit
     bs.inputs['Base Color'].default_value=(*color,1); bs.inputs['Roughness'].default_value=rough; bs.inputs['Metallic'].default_value=metal
+    if 'skin' in name.lower():
+        if bs.inputs.get('Subsurface Weight'): bs.inputs['Subsurface Weight'].default_value=.10
+        if bs.inputs.get('Subsurface Radius'): bs.inputs['Subsurface Radius'].default_value=(1.0,.43,.22)
+        if bs.inputs.get('Specular IOR Level'): bs.inputs['Specular IOR Level'].default_value=.32
+    if 'cloth' in name.lower() or 'vest' in name.lower():
+        if bs.inputs.get('Sheen Weight'): bs.inputs['Sheen Weight'].default_value=.24
     tex=n.new('ShaderNodeTexNoise'); tex.inputs['Scale'].default_value=noise; tex.inputs['Detail'].default_value=3
     ramp=n.new('ShaderNodeValToRGB'); ramp.color_ramp.elements[0].color=(*(v*.8 for v in color),1); ramp.color_ramp.elements[1].color=(*(min(1,v*1.15+.006) for v in color),1)
     coord=n.new('ShaderNodeTexCoord'); l.new(coord.outputs['Generated'],tex.inputs['Vector']); l.new(tex.outputs['Fac'],ramp.inputs['Fac']); l.new(ramp.outputs['Color'],bs.inputs['Base Color'])
@@ -109,6 +115,13 @@ def wardrobe(body,rig):
     for x in (-.18,.18):
         side=ball('ASQ | sideburn',(x,-.004,1.54),(.034,.12,.095),M['hair']);side.parent=body;side.matrix_parent_inverse=body.matrix_world.inverted()
     eye=mat('ASQ | eye ivory',(.42,.34,.25),.18,0,150,.02);iris=mat('ASQ | iris',(.035,.018,.012),.15,.05,150,.01)
+    brow=mat('ASQ | brow hair',(.028,.018,.014),.72,0,180,.04)
+    ball('ASQ | nose bridge',(0,-.178,1.555),(.036,.050,.074),M['skin'])
+    ball('ASQ | nose tip',(0,-.216,1.535),(.038,.035,.027),M['skin'])
+    curve('ASQ | upper lip', [(-.043,-.205,1.485),(0,-.213,1.478),(.043,-.205,1.485)],M['leather'],.006)
+    curve('ASQ | lower lip', [(-.035,-.204,1.47),(0,-.211,1.466),(.035,-.204,1.47)],M['skin'],.007)
+    for side in (-1,1):
+        curve('ASQ | shaped eyebrow',[(side*.035,-.185,1.635),(side*.070,-.197,1.651),(side*.112,-.185,1.638)],brow,.012)
     for x in (-.065,.065):
         a=ball('ASQ | eye',(x,-.17,1.59),(.032,.018,.017),eye);a.parent=body;a.matrix_parent_inverse=body.matrix_world.inverted()
         b=ball('ASQ | iris',(x,-.187,1.59),(.012,.007,.012),iris);b.parent=body;b.matrix_parent_inverse=body.matrix_world.inverted()
@@ -224,7 +237,8 @@ def location():
     for i in range(1000):
         a=(i*.61803398875)%1;b=(i*.754877666)%1;c=(i*.569840291)%1;x=-15+30*a;y=-12+42*b;z=1+11*c;k=len(v)
         v.extend([(x,y,z),(x+.018,y+.04,z-.22),(x+.024,y+.045,z-.23)]);f.append((k,k+1,k+2))
-    me=bpy.data.meshes.new('ASQ rain batch');me.from_pydata(v,[],f);me.materials.append(M['cyan']);rain=bpy.data.objects.new('ASQ weather | rain streaks',me);bpy.context.collection.objects.link(rain)
+    rain_mat=mat('ASQ | rain silver-blue',(.30,.43,.52),.24,.18,140,.015,.08)
+    me=bpy.data.meshes.new('ASQ rain batch');me.from_pydata(v,[],f);me.materials.append(rain_mat);rain=bpy.data.objects.new('ASQ weather | rain streaks',me);bpy.context.collection.objects.link(rain)
     rain.location.z=0;rain.keyframe_insert('location',frame=1);rain.location.z=-9;rain.keyframe_insert('location',frame=FRAMES)
     fogmat=bpy.data.materials.new('ASQ weather | humid air');fogmat.use_nodes=True;n=fogmat.node_tree.nodes;n.clear();out=n.new('ShaderNodeOutputMaterial');vol=n.new('ShaderNodeVolumePrincipled');vol.inputs['Density'].default_value=.009;vol.inputs['Color'].default_value=(.28,.42,.48,1);vol.inputs['Anisotropy'].default_value=.32;fogmat.node_tree.links.new(vol.outputs['Volume'],out.inputs['Volume'])
     fog=cube('ASQ weather | atmosphere volume',(0,12,5),(36,44,18),M['cyan'],0);fog.data.materials.clear();fog.data.materials.append(fogmat)
@@ -237,7 +251,8 @@ def text_obj(name,text,loc,size,material,extrude=0,bevel=0,align='LEFT'):
     d=bpy.data.curves.new(name,'FONT');d.body=text;d.size=size;d.extrude=extrude;d.bevel_depth=bevel;d.bevel_resolution=3;d.align_x=align;o=bpy.data.objects.new(name,d);bpy.context.collection.objects.link(o);o.location=loc;o.data.materials.append(material);return o
 
 def camera_and_lobby(body):
-    data=bpy.data.cameras.new('ASQ cinematic 48mm prime');cam=bpy.data.objects.new('ASQ authored camera',data);bpy.context.collection.objects.link(cam);bpy.context.scene.camera=cam;data.lens=48;data.dof.use_dof=True;data.dof.aperture_fstop=2.8;data.dof.focus_object=body
+    data=bpy.data.cameras.new('ASQ cinematic 48mm prime');cam=bpy.data.objects.new('ASQ authored camera',data);bpy.context.collection.objects.link(cam);bpy.context.scene.camera=cam;data.lens=48;data.dof.use_dof=True;data.dof.aperture_fstop=2.8
+    focus=bpy.data.objects.new('ASQ | portrait focus point',None);bpy.context.collection.objects.link(focus);focus.location=(0,-.06,1.53);data.dof.focus_object=focus
     target=bpy.data.objects.new('ASQ camera target',None);bpy.context.collection.objects.link(target);con=cam.constraints.new('TRACK_TO');con.target=target;con.track_axis='TRACK_NEGATIVE_Z';con.up_axis='UP_Y'
     shots=[(1,(0,-12,3),(0,0,1.2)),(48,(-1.4,-9,2.6),(0,0,1.3)),(72,(-.55,-5.8,2),(0,-.05,1.52)),(120,(1.15,-4.7,2),(0,-.04,1.53)),(156,(4.2,-8.5,2.9),(0,1.3,1.7)),(FRAMES,(3.7,-9,2.6),(0,1,1.55))]
     for frame,loc,tgt in shots:
