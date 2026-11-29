@@ -1,0 +1,102 @@
+name: Export A-Square login, loading and lobby production bibles
+
+on:
+  push:
+    branches:
+      - art/cinematic-compositor-pass
+    paths:
+      - "docs/animation/LOGIN_CINEMATIC_PRODUCTION_BIBLE.md"
+      - "docs/animation/LOADING_EXPERIENCE_PRODUCTION_BIBLE.md"
+      - "docs/animation/LOBBY_CINEMATIC_PRODUCTION_BIBLE.md"
+      - "tools/animation/render_art_bible_pdf.py"
+      - ".github/workflows/export-art-bibles-pdf.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: asquare-art-bibles-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout A-Square production bibles
+        uses: actions/checkout@v5
+
+      - name: Install PDF rendering system dependencies
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y libpango-1.0-0 libpangoft2-1.0-0 libpangocairo-1.0-0 libcairo2 libgdk-pixbuf-2.0-0 shared-mime-info fonts-dejavu-core poppler-utils
+
+      - name: Install pinned Markdown and PDF renderer
+        run: |
+          set -euo pipefail
+          python3 -m venv .venv
+          .venv/bin/python -m pip install --upgrade pip
+          .venv/bin/python -m pip install "Markdown==3.8.2" "WeasyPrint==66.0" "pypdf==5.9.0"
+
+      - name: Render three independent PDF volumes
+        run: |
+          set -euo pipefail
+          mkdir -p build/art-bibles
+          .venv/bin/python -m py_compile tools/animation/render_art_bible_pdf.py
+          .venv/bin/python tools/animation/render_art_bible_pdf.py \
+            --input docs/animation/LOGIN_CINEMATIC_PRODUCTION_BIBLE.md \
+            --output build/art-bibles/A-Square-Login-Cinematic-Art-Bible.pdf \
+            --title "LOGIN / RIVERFRONT ARRIVAL" \
+            --subtitle "Shariatpur arrival, hero assets, five-shot reveal, operator portrait, title and hand-off." \
+            --volume "Volume I" \
+            --scope "Login art direction, assets, sculpting, materials, acting, camera, edit and render"
+          .venv/bin/python tools/animation/render_art_bible_pdf.py \
+            --input docs/animation/LOADING_EXPERIENCE_PRODUCTION_BIBLE.md \
+            --output build/art-bibles/A-Square-Loading-Experience-Art-Bible.pdf \
+            --title "LOADING / WORLD IN MOTION" \
+            --subtitle "Mode-specific key art, truthful progress, seamless loops, transitions, accessibility and mobile performance." \
+            --volume "Volume II" \
+            --scope "Loading key art, state machine, animation loops, transition grammar and profiling"
+          .venv/bin/python tools/animation/render_art_bible_pdf.py \
+            --input docs/animation/LOBBY_CINEMATIC_PRODUCTION_BIBLE.md \
+            --output build/art-bibles/A-Square-Lobby-Cinematic-Art-Bible.pdf \
+            --title "LOBBY / DELTA COMMAND" \
+            --subtitle "Three distinctive operators, command-hall architecture, acting, camera editing and live UI hierarchy." \
+            --volume "Volume III" \
+            --scope "Lobby architecture, operators, UI, party/match flow, camera, animation and engine hand-off"
+
+      - name: Validate PDFs and render inspection pages
+        run: |
+          set -euo pipefail
+          for f in build/art-bibles/*.pdf; do
+            pdfinfo "$f"
+            pdftotext "$f" "${f%.pdf}.txt"
+            test -s "${f%.pdf}.txt"
+            pages="$(pdfinfo "$f" | awk '/^Pages:/ {print $2}')"
+            test "$pages" -ge 8
+            chars="$(wc -m < "${f%.pdf}.txt")"
+            test "$chars" -ge 12000
+            echo "PDF_QA_PASS: $f pages=$pages chars=$chars"
+          done
+          pdftoppm -f 1 -l 2 -png -r 100 build/art-bibles/A-Square-Login-Cinematic-Art-Bible.pdf build/art-bibles/login-qa
+          pdftoppm -f 1 -l 2 -png -r 100 build/art-bibles/A-Square-Loading-Experience-Art-Bible.pdf build/art-bibles/loading-qa
+          pdftoppm -f 1 -l 2 -png -r 100 build/art-bibles/A-Square-Lobby-Cinematic-Art-Bible.pdf build/art-bibles/lobby-qa
+          test -s build/art-bibles/login-qa-1.png
+          test -s build/art-bibles/loading-qa-1.png
+          test -s build/art-bibles/lobby-qa-1.png
+
+      - name: Upload separate PDFs and source documents
+        uses: actions/upload-artifact@v4
+        with:
+          name: A-Square-Login-Loading-Lobby-Art-Bibles
+          path: |
+            build/art-bibles/*.pdf
+            build/art-bibles/*.txt
+            docs/animation/LOGIN_CINEMATIC_PRODUCTION_BIBLE.md
+            docs/animation/LOADING_EXPERIENCE_PRODUCTION_BIBLE.md
+            docs/animation/LOBBY_CINEMATIC_PRODUCTION_BIBLE.md
+            tools/animation/render_art_bible_pdf.py
+          if-no-files-found: error
+          compression-level: 6
