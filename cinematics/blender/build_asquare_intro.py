@@ -63,7 +63,15 @@ def curve(name,pts,material,width=.012,cyclic=False):
     s.use_cyclic_u=cyclic; d.bevel_depth=width;d.bevel_resolution=3;o=bpy.data.objects.new(name,d);bpy.context.collection.objects.link(o);o.data.materials.append(material);return o
 
 def bone_parent(o,rig,bone):
-    world=o.matrix_world.copy();o.parent=rig;o.parent_type='BONE';o.parent_bone=bone;o.matrix_world=world
+    # Blender Object.parent_bone is a string property in 5.x, not a Bone datablock.
+    bone_name=bone.name if hasattr(bone,'name') else str(bone)
+    if bone_name not in rig.data.bones:
+        raise ValueError(f'Cannot bone-parent {o.name!r}: missing rig bone {bone_name!r}')
+    world=o.matrix_world.copy()
+    o.parent=rig
+    o.parent_type='BONE'
+    o.parent_bone=bone_name
+    o.matrix_world=world
 
 def make_human():
     src=os.getenv('MPFB_SOURCE','')
