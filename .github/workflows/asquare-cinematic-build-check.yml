@@ -71,8 +71,6 @@ jobs:
 
       - name: Build editable Blender scene and render three audit frames
         env:
-          MPFB_SOURCE: ${{ env.MPFB_SOURCE }}
-          ASQ_BENGALI_FONT: ${{ env.ASQ_BENGALI_FONT }}
           ASQ_OUTPUT: ${{ github.workspace }}/A-Square-Cinematic-Review
           ASQ_FRAMES: "288"
           ASQ_FPS: "60"
