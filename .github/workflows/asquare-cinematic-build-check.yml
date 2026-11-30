@@ -6,6 +6,7 @@ on:
     paths:
       - "cinematics/blender/**"
       - ".github/workflows/asquare-cinematic-build-check.yml"
+      - "kaggle/asquare_cinematic_production.ipynb"
   workflow_dispatch:
 
 permissions:
@@ -39,10 +40,25 @@ jobs:
         run: |
           set -euo pipefail
           VERSION=5.2.5
-          BASE=https://download.blender.org/release/Blender5.2
           ARCHIVE=blender-${VERSION}-linux-x64.tar.xz
-          curl -fL --retry 3 "${BASE}/${ARCHIVE}" -o "${ARCHIVE}"
-          curl -fL --retry 3 "${BASE}/blender-${VERSION}.sha256" -o blender.sha256
+          BASES=(
+            "https://mirror.blender.org/release/Blender5.2"
+            "https://mirror.nju.edu.cn/blender/release/Blender5.2"
+            "https://download.blender.org/release/Blender5.2"
+          )
+          DOWNLOADED=0
+          for BASE in "${BASES[@]}"; do
+            if curl -fL --retry 2 "${BASE}/${ARCHIVE}" -o "${ARCHIVE}.part" && \
+               curl -fL --retry 2 "${BASE}/blender-${VERSION}.sha256" -o blender.sha256.part; then
+              mv "${ARCHIVE}.part" "${ARCHIVE}"
+              mv blender.sha256.part blender.sha256
+              echo "Blender archive and checksum downloaded from ${BASE}"
+              DOWNLOADED=1
+              break
+            fi
+            rm -f "${ARCHIVE}.part" blender.sha256.part
+          done
+          test "${DOWNLOADED}" = "1"
           EXPECTED=$(grep "${ARCHIVE}" blender.sha256 | grep -oE '[a-fA-F0-9]{64}' | head -1)
           test -n "${EXPECTED}"
           ACTUAL=$(sha256sum "${ARCHIVE}" | awk '{print $1}')
