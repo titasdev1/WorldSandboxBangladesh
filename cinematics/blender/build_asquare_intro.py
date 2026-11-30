@@ -1018,14 +1018,40 @@ def gpu_setup(scene):
 def main():
     t=time.time();bpy.ops.object.select_all(action='SELECT');bpy.ops.object.delete(use_global=False)
     for m in list(bpy.data.materials):bpy.data.materials.remove(m)
-    mats();body,rig=make_human();wardrobe(body,rig);animate(rig);location();handmade_river_market_detail();camera_and_lobby(body)
+    mats();body,rig=make_human()
+    R['hero_geometry']={
+        'body_dimensions_m':[round(v,4) for v in body.dimensions],
+        'body_location':[round(v,4) for v in body.location],
+        'body_scale':[round(v,4) for v in body.scale],
+        'body_vertices':len(body.data.vertices),
+        'rig_dimensions_m':[round(v,4) for v in rig.dimensions],
+        'rig_scale':[round(v,4) for v in rig.scale],
+        'head_bone_length_m':round(rig.data.bones.get('mixamorig:Head').length,4) if rig.data.bones.get('mixamorig:Head') else None
+    }
+    wardrobe(body,rig);animate(rig);location();handmade_river_market_detail();camera_and_lobby(body)
     s=bpy.context.scene;retime_authored_animation(s,FRAME_SCALE);s.frame_start=1;s.frame_end=FINAL_FRAMES;s.render.fps=FPS;s.render.engine='CYCLES';s.cycles.samples=SAMPLES;s.cycles.use_denoising=True;s.cycles.preview_samples=8;s.cycles.max_bounces=6;s.cycles.diffuse_bounces=3;s.cycles.glossy_bounces=3
     dimensions={'1080P':(1920,1080),'4K':(3840,2160),'8K':(7680,4320)}
     if RESOLUTION not in dimensions: raise ValueError('ASQ_RESOLUTION must be 1080P, 4K or 8K')
     s.render.resolution_x,s.render.resolution_y=dimensions[RESOLUTION];s.render.resolution_percentage=max(25,min(int(os.getenv('ASQ_RESOLUTION_PERCENT','100')),100));s.render.image_settings.file_format='PNG';s.render.image_settings.color_mode='RGB';s.render.image_settings.color_depth='16' if RESOLUTION=='8K' else '8';s.render.use_motion_blur=True;s.render.motion_blur_shutter=.5;s.view_settings.view_transform='AgX';s.view_settings.look='AgX - High Contrast'
     w=bpy.data.worlds.new('ASQ | blue-hour monsoon') if not bpy.data.worlds else bpy.data.worlds[0];s.world=w;w.use_nodes=True;bg=w.node_tree.nodes.get('Background');bg.inputs['Color'].default_value=(.018,.032,.052,1);bg.inputs['Strength'].default_value=.28
     light('ASQ light | moonlit river key',(0,-4,8),(0,0,1.1),(.32,.56,.82),3200,7);light('ASQ light | warm shop bounce',(-9,1,4),(0,0,1.4),(1,.39,.16),1900,5);light('ASQ light | cyan rim',(5,3,5),(0,0,1.2),(.12,.55,.78),2600,3);light('ASQ light | face key',(-2,-3,3),(0,0,1.6),(.95,.72,.52),800,2);light('ASQ light | wet street',(1,-1,4),(0,3,0),(.15,.38,.54),1200,5)
-    gpu_setup(s);(OUT/'frames').mkdir(exist_ok=True);s.render.filepath=str(OUT/'frames'/'asquare_');s.frame_set(1)
+    gpu_setup(s)
+    R['camera_samples']=[]
+    for sample_frame in (1,120,360,498,720):
+        s.frame_set(sample_frame)
+        c=s.camera
+        R['camera_samples'].append({
+            'frame':sample_frame,
+            'camera':c.name if c else None,
+            'location_world':[round(v,4) for v in c.matrix_world.translation] if c else None,
+            'lens_mm':round(c.data.lens,3) if c else None,
+            'focus_distance':round(c.data.dof.focus_distance,4) if c and c.data.dof.use_dof else None
+        })
+    R['ui_panels']=[
+        {'name':o.name,'dimensions':[round(v,3) for v in o.dimensions],'location':[round(v,3) for v in o.location],'scale':[round(v,3) for v in o.scale]}
+        for o in bpy.data.objects if any(k in o.name.lower() for k in ('profile panel','command panel','login | glass','loading | glass'))
+    ]
+    (OUT/'frames').mkdir(exist_ok=True);s.render.filepath=str(OUT/'frames'/'asquare_');s.frame_set(1)
     blend=OUT/'ASquare_Intro_Production.blend';bpy.ops.wm.save_as_mainfile(filepath=str(blend));R.update({'blend_file':str(blend),'resolution':f'{s.render.resolution_x}x{s.render.resolution_y}','resolution_percent':s.render.resolution_percentage,'delivery_fps':FPS,'delivery_frames':FINAL_FRAMES,'delivery_seconds':round(FINAL_FRAMES/FPS,3),'setup_seconds':round(time.time()-t,1)})
     (OUT/'scene_build_report.json').write_text(json.dumps(R,indent=2));print('ASQUARE_SCENE_BUILD_REPORT='+json.dumps(R),flush=True)
     if os.getenv('ASQ_REVIEW_STILLS','0')=='1':
