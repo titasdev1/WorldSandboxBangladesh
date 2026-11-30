@@ -2,55 +2,67 @@
 
 ## Sequence 01 — Riverlight / access / world sync / command deck
 
-**Deliverable:** 12.0 s, 24 fps, 288 frames, 16:9, 960×540 review master plus editable Blender scene.
+**Delivery target:** 12 seconds, **60 fps**, 720 frames, 16:9, **4K (3840×2160)** master. Optional 8K export after 4K visual and memory review. The authoring blocking is created at 24 fps / 288 frames and retimed to 60 fps without compressing the performance. CI review stills are 1280×720 and do not represent the final master.
 
-The objective is a coherent miniature film, not a static lobby screen pasted over a still. The background stays a live 3D set, the character acts inside it, and the interface changes state with the camera rather than replacing the world.
+The objective is a coherent short film, not a menu pasted onto a still. The river-market world stays present across the beats; the operator acts within it; the editorial cut changes point of view; UI hierarchy is layered over the world only when story flow requires it.
 
-| Frames | Duration | Direction | Animation |
+## Camera edit and story beats
+
+| Authoring frames | Delivery frames (60 fps) | Shot / beat | Editorial direction |
 |---|---:|---|---|
-| 1–48 | 2.0 s | Establish a rain-dark Shariatpur-inspired river-market street at blue hour. Low 42 mm camera moves through rain haze; river, jetty, shop lights, wires, puddles and rickshaw establish local depth. | Slow dolly and target drift; rain layer travels through frame; practical lights and wet reflections lead toward the operator. |
-| 49–88 | 1.7 s | Resolve the operator in a closer hero composition, then reveal the A-SQUARE identity mark while the environment remains visible. | Camera moves 42→52 mm; extruded title and amber line scale into view then clear. Character begins a natural head/upper-body turn. |
-| 89–138 | 2.1 s | Login/access scene. The hero and live environment remain behind the glass identity panel. | Login panel enters with player identity, secure-link text and continue prompt; the title card exits before the next beat. |
-| 139–192 | 2.25 s | World loading / Shariatpur data synchronisation. | World-data panel enters; Terrain, Urban, Interiors and Traffic labels sequence in; progress bar fills to a cinematic 64% placeholder; panel clears for lobby. |
-| 193–288 | 4.0 s | Lobby command deck over the same world. Profile/rank first, primary PLAY next, distinct LAST STAND (solo) and STRIKE FRONT (squad or solo), world data, then secondary navigation. | Camera pulls back; panels slide/scale in sequentially; download-state bar settles; final lobby holds on screen through frame 288. |
+| 1–41 | 1–102 | **01 — River establish** | 32 mm wide view from low river-street height. Reveal wet lane, power lines, river/jetty, market frontage, tree masses and rain. Camera travels toward the operator rather than orbiting a static set. |
+| 42–81 | 103–202 | **02 — Hero / A-SQUARE title** | Move into a deliberate hero portrait. Title extrudes and resolves over the world. Key is face, silhouette and the operator's intention; title is secondary to the character. |
+| 82–93 | 203–232 | **03 — Hand / weapon insert** | 78 mm close shot with shallow depth of field. Show believable glove-to-prop contact, articulated finger closure and surface response. This cut is a short insert, not a replacement lobby camera. |
+| 94–138 | 233–344 | **04 — Login / access** | Return to the main UI camera. The hero and environment remain visible behind the glass access panel. Player identity and continue action are readable in a measured hierarchy. |
+| 142–192 | 353–480 | **05 — World synchronisation** | Loading panel introduces terrain, urban, interiors and traffic. A 64% progress display is still a cinematic placeholder, not a live download-manager value. |
+| 200–288 | 498–720 | **06 — Lobby command deck** | Pull back to a stable command-deck composition. Profile/rank first; primary PLAY; separate LAST STAND (solo) and STRIKE FRONT (squad or solo); world-data state; loadout, operators, events, map, social and settings. Final hierarchy holds. |
+
+The frame positions above describe authored beats. Blender's camera timeline markers choose the corresponding camera at the cut; all authored animation is then retimed for 60 fps delivery.
 
 ## Story and UI hierarchy
 
-The character is the visual anchor. Login and loading are transitions within the same 3D world; they are not separate blank backgrounds. The lobby is the final state, not another duplicate list of Battle Royale buttons.
-
-1. **Identity:** A-SQUARE name reveal, player identity and a clear focal point.
+1. **Identity:** A-SQUARE mark and player identity with a clear visual focal point.
 2. **Access:** secure login, selected player/profile and continue action.
-3. **World synchronisation:** district/world data stages and an honest progress placeholder.
-4. **Command deck:** profile/rank; PLAY; LAST STAND (solo survival); STRIKE FRONT (squad or solo); world download state; loadout/operators/events; world map/social/settings.
+3. **World synchronisation:** district/world data stages and status.
+4. **Command deck:** profile/rank; PLAY; LAST STAND (solo survival); STRIKE FRONT (squad or solo); world download; loadout/operators/events; world map/social/settings.
 
-The current 64% bar is illustrative. It must be bound to the actual chunk/download manager before runtime integration.
+The 64% bar is an illustrative cinematic value until bound to the actual chunk/download manager. Do not present it as real progress.
 
-## Art direction
+## Art direction — benchmark traits, original A-Square assets
 
-- **Palette:** blue-black monsoon ambience, wet asphalt teal, sodium-amber shop practicals, restrained champagne metal accents. Keep skin and local materials believable; avoid a generic cyan/orange wash.
-- **Lighting:** broad cool river-side key, warm shop bounce, restrained cyan rim, readable face key and low wet-street bounce. The face and hand-to-prop contact must remain visible.
-- **Lens language:** low tracking establish, gradual push-in, subtle focal-length change, portrait focus, then a measured pull-back for lobby hierarchy.
-- **Atmosphere:** rain streaks, humid volume, irregular road puddles, river ripples, emissive windows, timber jetty, sampan and rickshaw. Effects must support scale and depth rather than become glowing decoration.
-- **Architecture:** each market façade receives recessed windows, lintels, sills, security grilles, shutters, sign bands, angled awnings, balcony rails, roof tanks, AC units and exposed service runs. Local signs are manually typeset; never invent pseudo-Bangla text.
-- **Materials:** procedural roughness/normal breakup for brick, zinc, road, concrete, leather, cloth, rubber, metal and water. The next surface pass must add authored texture atlases and decals where the lens can resolve them.
-- **Character:** anatomical MPFB topology with 52-bone Mixamo rig, 30 digit phalanges, layered clothing, carrier webbing, pack, radio, headset, boots and prop. The new finger channels need image review for curl direction, glove intersection and trigger/support-hand contact.
-- **Animation:** camera motion, character weight shift, head/eye-line acting, two-bone IK transition from relaxed arms to ready hold, independent finger curl, and UI entrance/exit timing. No static-camera menu swap.
+### World density and lived-in camera language (GTA VI benchmark)
+- The set should imply a larger functioning place beyond frame: cables, shop interiors glimpsed through glass, varied roofs, imperfect plaster, signage, road clutter, wet edges, local vehicles, people and distant silhouettes.
+- Use camera height, lens and movement to reveal geography and relationships. Avoid a single generic orbit around a centered character.
+- Every hero and midground asset should have a specific use, history and material response. Repeated façade patterns must be broken up.
 
-## Production passes still required
+### Character grounding and tactical staging (Modern Warfare 4 benchmark)
+- The operator needs mass, planted feet, hip/shoulder counter-rotation, readable gaze and an intentional action.
+- Hand-to-prop contact must be physically convincing in the close insert. Wrist, elbow, support hand and each finger must agree with the prop.
+- Face, eyebrows, eyelids, mouth and head response should carry intent. Cloth hems, loose straps and pack tails need restrained follow-through, not random movement.
 
-1. **First render review:** inspect the MP4 and contact sheet on a phone. Check face scale, anatomy, hands/prop contact, UI safe margins, exposure, rain density and whether the camera reveals the intended local environment.
-2. **Rig/pose correction:** validate both IK contacts and finger curl on the rendered character; adjust elbow poles, wrist rotation and finger flexion direction if the frame review shows clipping.
-3. **Surface pass:** replace generic procedural breakup with authored atlases/decals for weathered paint, rust, concrete, timber, zinc, wet ground, cloth and Bangla posters.
-4. **Character finish:** sculpt/fit costume layers, improve hair/face details, add cloth/strap follow-through and authored facial acting. The MPFB base and procedural wardrobe are not the final hero.
-5. **Audio pass:** add original/licensed market ambience, rain, river, UI transitions and music only after the picture edit is approved.
-6. **Runtime pass:** export optimized character/prop/environment assets and integrate with Godot only after the editable source and review render pass inspection. Do not replace the Android boot path as part of the cinematic preview.
+### Organic forms and atmosphere (Black Myth: Wukong benchmark)
+- Trees, banana plants, palms, bamboo, reeds and ground cover need distinct silhouettes and layered depth.
+- Bark, leaf surfaces, wet soil, moss, water and weathered timber must not collapse into one flat green/brown material.
+- Atmosphere reveals distance and light direction. Fog, rain and emissives must never bury the hero or wash the entire frame.
 
-## Review gate — do not call it finished until
+## Handmade environment and surface work
 
-- All 288 frames exist and decode; no black, missing or repeated frames from interrupted rendering.
-- No head/eye/hair drift; wardrobe stays attached; both hands visibly contact the prop; fingers curl in the correct direction.
-- Login exits before loading; loading exits before the lobby; no UI shrinks away during the final hold.
-- Bangla signs render correctly or cleanly fall back to manually authored English if the font fails to download.
-- Text remains inside a 16:9 mobile safe area; LAST STAND and STRIKE FRONT are clearly distinct.
-- No giant fog noise, over-bright rain, blown emissives or unreadable face exposure.
-- Editable .blend, complete MP4, contact sheet, render report and PNG frame sequence are included in the review bundle.
+The current authored pass includes custom mesh leaves, tapered trunks, branches, banana fronds, palm fronds, bamboo culms, reed beds, fallen foliage, silt shelves, water surface grid, hanging market textiles and sagging cable runs. These are original scene geometry, not imported prefab environment kits.
+
+Materials use multi-frequency procedural variation for color, roughness and bump. This improves the shader structure but **does not replace scanned PBR maps, handcrafted decals or hero-specific texture atlases**. Those remain a required surface-finishing pass when the render has shown which pixels need them.
+
+Manually typeset Bangla signs from verified text. Never rely on generated pseudo-Bangla lettering. Any external scan, HDRI or model must have a compatible licence and must be edited/placed for the Bangladesh setting rather than copied as a finished environment.
+
+## Production gates — no parity claims without evidence
+
+1. **Scene build:** Blender 5.2.5 creates the MPFB anatomical character, rig, wardrobe, custom environment, camera edit and editable Blender scene without exceptions.
+2. **Still-frame review:** inspect opening, hero/title, hand insert, login, loading and final lobby images at useful size. Check anatomy, contact, foliage, weather, material scale, lighting, UI safe margins and location read.
+3. **Motion review:** inspect anticipation, body turn, hand/weapon insert, blinks, weight transfer, cloth response, camera cut continuity, transitions and final lobby hold.
+4. **Art correction:** fix the largest visible silhouette, proportion, contact, framing, lighting, material and texture defects in that order. Do not bury weak assets under fog or bloom.
+5. **Master render:** only after the proof frames pass, render the 4K/60 master. 8K is optional after the 4K scene/detail and available memory budget are proven.
+6. **Editorial finishing:** tune cuts, focus, motion blur, grade, transitions and original/licensed sound after the picture edit is reviewed.
+7. **Game integration:** adapt optimized assets and lobby UI to Godot only after the cinematic scene passes review. The film master is not the in-game lobby renderer.
+
+## Acceptance
+
+Do not call the scene “AAA”, “GTA-grade”, “MW4-grade” or “Black Myth-grade” merely because the script compiles or the object count rises. The actual rendered images and motion must pass review. The build check is not visual approval; three review stills are a first gate, not a finished animation.
