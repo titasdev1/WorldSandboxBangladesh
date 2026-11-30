@@ -944,10 +944,58 @@ def camera_and_lobby(body):
         data_fill.scale=(fraction,1,1);data_fill.location=(.11+.81*fraction,-.84,-5.015)
         data_fill.keyframe_insert('scale',frame=frame,group='ASQ lobby world data');data_fill.keyframe_insert('location',frame=frame,group='ASQ lobby world data')
     overlay('ASQ lobby | footer','WORLD MAP     SOCIAL     SETTINGS',.13,-1.04,.05,muted,252)
-    markers=[('ESTABLISHING',1),('A_SQUARE_TITLE',52),('LOGIN',94),('WORLD_LOADING',142),('LOBBY',200)]
-    for name,frame in markers:
-        if bpy.context.scene.timeline_markers.get(name):bpy.context.scene.timeline_markers.remove(bpy.context.scene.timeline_markers[name])
-        bpy.context.scene.timeline_markers.new(name,frame=frame)
+    # Editorial camera language: a wide world establish, hero/title angle, then a
+    # short hand/weapon insert before returning to the UI master camera.
+    scene=bpy.context.scene
+    def cut_camera(name,loc,aim,lens,dof=False):
+        cd=bpy.data.cameras.new(name+' | lens')
+        ob=bpy.data.objects.new(name,cd);bpy.context.collection.objects.link(ob)
+        ob.location=loc;cd.lens=lens
+        con=ob.constraints.new('TRACK_TO');con.track_axis='TRACK_NEGATIVE_Z';con.up_axis='UP_Y'
+        tgt=bpy.data.objects.new(name+' | aim',None);bpy.context.collection.objects.link(tgt)
+        tgt.location=aim;tgt.hide_render=True;tgt.hide_viewport=True
+        con.target=tgt
+        if dof:
+            cd.dof.use_dof=True;cd.dof.aperture_fstop=2.4
+            focus=bpy.data.objects.new(name+' | focus',None);bpy.context.collection.objects.link(focus)
+            focus.location=aim;focus.hide_render=True;focus.hide_viewport=True
+            cd.dof.focus_object=focus
+        return ob,tgt
+    establish_cam,establish_target=cut_camera('CAM_01_RIVER_ESTABLISH',(0,-18,5.0),(0,8,1.65),32,False)
+    insert_cam,insert_target=cut_camera('CAM_03_OPERATOR_HAND_INSERT',(.96,-2.45,1.86),(-.08,-.45,1.28),78,True)
+    for frame,loc,aim in [
+        (82,(.96,-2.45,1.86),(-.08,-.45,1.28)),
+        (87,(.84,-2.25,1.78),(-.10,-.42,1.29)),
+        (93,(.68,-2.02,1.68),(-.10,-.39,1.30))
+    ]:
+        insert_cam.location=loc;insert_cam.keyframe_insert('location',frame=frame,group='ASQ editorial insert camera')
+        insert_target.location=aim;insert_target.keyframe_insert('location',frame=frame,group='ASQ editorial insert focus')
+    for owner in (insert_cam,insert_target):
+        act=owner.animation_data.action if owner.animation_data else None
+        if act:
+            for fc in iter_action_fcurves(act):
+                for key in fc.keyframe_points:
+                    key.interpolation='BEZIER';key.handle_left_type='AUTO_CLAMPED';key.handle_right_type='AUTO_CLAMPED'
+    for name,frame,shot_camera in [
+        ('CUT_01_RIVER_ESTABLISH',1,establish_cam),
+        ('CUT_02_HERO_TITLE',42,cam),
+        ('CUT_03_HAND_WEAPON_INSERT',82,insert_cam),
+        ('CUT_04_LOGIN_UI_MASTER',94,cam)
+    ]:
+        old=scene.timeline_markers.get(name)
+        if old:scene.timeline_markers.remove(old)
+        mk=scene.timeline_markers.new(name,frame=frame);mk.camera=shot_camera
+    for name,frame in [('A_SQUARE_TITLE',52),('LOGIN',94),('WORLD_LOADING',142),('LOBBY',200)]:
+        old=scene.timeline_markers.get(name)
+        if old:scene.timeline_markers.remove(old)
+        scene.timeline_markers.new(name,frame=frame)
+    scene.camera=cam
+    R['camera_edit']=[
+        {'cut':'river establish','frame':1,'camera':'CAM_01_RIVER_ESTABLISH','lens_mm':32},
+        {'cut':'hero/title reveal','frame':42,'camera':'ASQ authored cinematic camera','lens_mm':'animated 42-68'},
+        {'cut':'hand/weapon insert','frame':82,'camera':'CAM_03_OPERATOR_HAND_INSERT','lens_mm':78},
+        {'cut':'login and lobby UI master','frame':94,'camera':'ASQ authored cinematic camera','lens_mm':'animated 68-48'}
+    ]
     R['sequence_beats']=[{'name':'identity/title','frames':[1,88]},{'name':'login','frames':[94,138]},{'name':'world_loading','frames':[142,192]},{'name':'lobby','frames':[200,FRAMES]}]
     R['lobby_hierarchy']='Player/rank; primary Play; separate Last Stand (solo) and Strike Front (squad or solo); world download; secondary navigation'
     return cam
