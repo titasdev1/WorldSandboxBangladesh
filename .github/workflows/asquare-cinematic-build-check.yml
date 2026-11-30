@@ -1,0 +1,114 @@
+name: A-Square Blender cinematic build check
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "cinematics/blender/**"
+      - ".github/workflows/asquare-cinematic-build-check.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: asquare-cinematic-build-check
+  cancel-in-progress: false
+
+jobs:
+  build-scene-and-review-stills:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 110
+    steps:
+      - name: Checkout canonical source
+        uses: actions/checkout@v4
+
+      - name: Validate Python syntax
+        run: |
+          python - <<'PY'
+          import ast
+          from pathlib import Path
+          p = Path("cinematics/blender/build_asquare_intro.py")
+          ast.parse(p.read_text(encoding="utf-8"), filename=str(p))
+          print("Blender scene script syntax: PASS")
+          print("Lines:", len(p.read_text(encoding="utf-8").splitlines()))
+          PY
+
+      - name: Download and verify Blender 5.2.5
+        shell: bash
+        run: |
+          set -euo pipefail
+          VERSION=5.2.5
+          BASE=https://download.blender.org/release/Blender5.2
+          ARCHIVE=blender-${VERSION}-linux-x64.tar.xz
+          curl -fL --retry 3 "${BASE}/${ARCHIVE}" -o "${ARCHIVE}"
+          curl -fL --retry 3 "${BASE}/blender-${VERSION}.sha256" -o blender.sha256
+          EXPECTED=$(grep "${ARCHIVE}" blender.sha256 | grep -oE '[a-fA-F0-9]{64}' | head -1)
+          test -n "${EXPECTED}"
+          ACTUAL=$(sha256sum "${ARCHIVE}" | awk '{print $1}')
+          test "${EXPECTED,,}" = "${ACTUAL,,}"
+          tar -xf "${ARCHIVE}"
+          echo "${GITHUB_WORKSPACE}/blender-${VERSION}-linux-x64" >> "${GITHUB_PATH}"
+          echo "BLENDER_HOME=${GITHUB_WORKSPACE}/blender-${VERSION}-linux-x64" >> "${GITHUB_ENV}"
+
+      - name: Fetch MPFB 2.0.18 source
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fL --retry 3 https://codeload.github.com/makehumancommunity/mpfb2/zip/refs/tags/v2.0.18 -o mpfb2.zip
+          mkdir mpfb-unpack
+          unzip -q mpfb2.zip -d mpfb-unpack
+          ROOT=$(find mpfb-unpack -mindepth 1 -maxdepth 1 -type d | head -1)
+          test -f "${ROOT}/src/mpfb/services/humanservice.py"
+          echo "MPFB_SOURCE=${ROOT}/src" >> "${GITHUB_ENV}"
+
+      - name: Fetch Bengali font
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fL --retry 2 'https://raw.githubusercontent.com/google/fonts/main/ofl/notosansbengali/NotoSansBengali%5Bwdth%2Cwght%5D.ttf' -o NotoSansBengali.ttf
+          echo "ASQ_BENGALI_FONT=${GITHUB_WORKSPACE}/NotoSansBengali.ttf" >> "${GITHUB_ENV}"
+
+      - name: Build editable Blender scene and render three audit frames
+        env:
+          MPFB_SOURCE: ${{ env.MPFB_SOURCE }}
+          ASQ_BENGALI_FONT: ${{ env.ASQ_BENGALI_FONT }}
+          ASQ_OUTPUT: ${{ github.workspace }}/A-Square-Cinematic-Review
+          ASQ_FRAMES: "288"
+          ASQ_FPS: "60"
+          ASQ_RESOLUTION: "1080P"
+          ASQ_SAMPLES: "8"
+          ASQ_RENDER_DEVICE: "CPU"
+          ASQ_REVIEW_ENGINE: "CYCLES"
+          ASQ_REVIEW_SAMPLES: "4"
+          ASQ_REVIEW_STILLS: "1"
+          ASQ_BUILD_ONLY: "1"
+          PYTHONUNBUFFERED: "1"
+        run: |
+          mkdir -p A-Square-Cinematic-Review
+          "${BLENDER_HOME}/blender" -b --threads 4 --python cinematics/blender/build_asquare_intro.py 2>&1 | tee A-Square-Cinematic-Review/build-check.log
+
+      - name: Verify required outputs
+        run: |
+          test -s A-Square-Cinematic-Review/ASquare_Intro_Production.blend
+          test -s A-Square-Cinematic-Review/scene_build_report.json
+          test -s A-Square-Cinematic-Review/review_frame_0001.png
+          test -s A-Square-Cinematic-Review/review_frame_0360.png
+          test -s A-Square-Cinematic-Review/review_frame_0720.png
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path("A-Square-Cinematic-Review/scene_build_report.json").read_text())
+          assert r.get("delivery_fps")==60, r
+          assert r.get("delivery_frames")==720, r
+          assert r.get("build_only") is True, r
+          print(json.dumps(r, indent=2))
+          PY
+
+      - name: Upload editable scene and review stills
+        uses: actions/upload-artifact@v4
+        with:
+          name: A-Square-Blender-Scene-Review
+          path: A-Square-Cinematic-Review/
+          if-no-files-found: error
+          retention-days: 14
