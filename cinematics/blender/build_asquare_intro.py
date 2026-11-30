@@ -149,7 +149,7 @@ def wardrobe(body,rig):
     lip=curve('ASQ | upper lip',[(-.043,-.205,1.485),(0,-.213,1.478),(.043,-.205,1.485)],M['leather'],.006);bone_parent(lip,rig,'mixamorig:Head')
     lip=curve('ASQ | lower lip',[(-.035,-.204,1.47),(0,-.211,1.466),(.035,-.204,1.47)],M['skin'],.007);bone_parent(lip,rig,'mixamorig:Head')
     for side in (-1,1):
-        brow_obj=curve('ASQ | shaped eyebrow',[(side*.035,-.185,1.635),(side*.070,-.197,1.651),(side*.112,-.185,1.638)],brow,.012);bone_parent(brow_obj,rig,'mixamorig:Head')
+        brow_obj=curve('ASQ | shaped eyebrow '+str(side),[(side*.035,-.185,1.635),(side*.070,-.197,1.651),(side*.112,-.185,1.638)],brow,.012);bone_parent(brow_obj,rig,'mixamorig:Head')
         # Curved upper/lower eyelid rims add facial definition without replacing the base topology.
         upper=curve('ASQ | upper eyelid',[(side*.034,-.177,1.602),(side*.065,-.192,1.611),(side*.096,-.179,1.602)],M['skin'],.006);bone_parent(upper,rig,'mixamorig:Head')
         lower=curve('ASQ | lower eyelid',[(side*.034,-.177,1.578),(side*.065,-.189,1.574),(side*.096,-.179,1.579)],M['skin'],.005);bone_parent(lower,rig,'mixamorig:Head')
@@ -242,8 +242,9 @@ def animate(rig):
             obj.keyframe_insert('rotation_euler',frame=frame,group='ASQ facial expression')
     lower_lip=bpy.data.objects.get('ASQ | lower lip')
     if lower_lip:
+        lip_rest_z=lower_lip.location.z
         for frame,offset in [(1,0),(106,0),(116,-.003),(128,-.005),(142,-.002),(156,0),(288,0)]:
-            lower_lip.location.z=offset
+            lower_lip.location.z=lip_rest_z+offset
             lower_lip.keyframe_insert('location',frame=frame,group='ASQ micro-expression')
     # Small authored cloth-tail and loose strap motion; the heavy carrier stays mass-stable.
     for side in (-1,1):
@@ -953,6 +954,22 @@ def main():
     gpu_setup(s);(OUT/'frames').mkdir(exist_ok=True);s.render.filepath=str(OUT/'frames'/'asquare_');s.frame_set(1)
     blend=OUT/'ASquare_Intro_Production.blend';bpy.ops.wm.save_as_mainfile(filepath=str(blend));R.update({'blend_file':str(blend),'resolution':f'{s.render.resolution_x}x{s.render.resolution_y}','resolution_percent':s.render.resolution_percentage,'delivery_fps':FPS,'delivery_frames':FINAL_FRAMES,'delivery_seconds':round(FINAL_FRAMES/FPS,3),'setup_seconds':round(time.time()-t,1)})
     (OUT/'scene_build_report.json').write_text(json.dumps(R,indent=2));print('ASQUARE_SCENE_BUILD_REPORT='+json.dumps(R),flush=True)
+    if os.getenv('ASQ_REVIEW_STILLS','0')=='1':
+        s.render.engine='BLENDER_EEVEE'
+        s.render.resolution_x=1280;s.render.resolution_y=720;s.render.resolution_percentage=100
+        s.render.image_settings.file_format='PNG';s.render.image_settings.color_mode='RGB';s.render.image_settings.color_depth='8'
+        samples=sorted(set([1,max(1,FINAL_FRAMES//2),FINAL_FRAMES]))
+        for sample_frame in samples:
+            s.frame_set(sample_frame)
+            s.render.filepath=str(OUT/f'review_frame_{sample_frame:04d}.png')
+            bpy.ops.render.render(write_still=True)
+        R['review_stills']=samples
+        (OUT/'scene_build_report.json').write_text(json.dumps(R,indent=2))
+    if os.getenv('ASQ_BUILD_ONLY','0')=='1':
+        R['build_only']=True
+        (OUT/'scene_build_report.json').write_text(json.dumps(R,indent=2))
+        print('ASQUARE_BUILD_ONLY_COMPLETE='+json.dumps(R),flush=True)
+        return
     start=int(os.getenv('ASQ_START_FRAME','1'));end=min(FINAL_FRAMES,int(os.getenv('ASQ_END_FRAME',str(FINAL_FRAMES))))
     skipped=0
     for frame in range(start,end+1):
