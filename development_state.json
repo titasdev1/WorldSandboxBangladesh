@@ -239,5 +239,66 @@
       "limitation": "Hosted Blender 5.2.0 audit found MPFB module unavailable"
     },
     "paid_ai_video_generation": "not used"
+  },
+  "cinematic_track": {
+    "status": "BLENDER_BUILD_PASS__VISUAL_REVIEW_FAILED__CORRECTION_IN_PROGRESS",
+    "canonical_tool": "Blender 5.2.5 LTS",
+    "delivery_target": {
+      "duration_seconds": 12,
+      "fps": 60,
+      "frames": 720,
+      "master_resolution": "4K 3840x2160",
+      "optional_resolution": "8K after 4K QA",
+      "authoring_timeline": "24 fps / 288 frames retimed x2.5"
+    },
+    "current_source_commit": "914311f4fd2a1c27d03a335645ecc2324e359ab0",
+    "last_build_pass": {
+      "workflow_run_id": 46483768519,
+      "commit": "879ddad08c560111fbb8096faa6f626568807d4b",
+      "artifact_id": 15408327708,
+      "artifact_name": "A-Square-Blender-Scene-Review",
+      "review_blend": "ASquare_Intro_Production.blend",
+      "review_frames": [
+        1,
+        360,
+        720
+      ],
+      "review_resolution": "1280x720",
+      "expires_at": "2026-12-14T18:28:00Z"
+    },
+    "verified_build_facts": {
+      "blender": "5.2.5 LTS",
+      "mpfb": "2.0.18 enabled as Blender user_default extension",
+      "character": "MPFB anatomical mesh",
+      "character_vertices": 19158,
+      "rig": "Mixamo compatible 52 bone, 30 digit phalanges",
+      "editable_blend_created": true,
+      "cpu_cycles_review_stills_created": true,
+      "mp4_created": false,
+      "full_4k60_render_created": false
+    },
+    "visual_review_findings": [
+      "Opening camera composition shows the operator/hero occupying far too much of the frame; establish shot fails scale/depth hierarchy.",
+      "Loading review frame is an extreme close crop and does not present the river-market world with the intended data overlay.",
+      "Lobby review frame shows the left and right opaque UI panels merging into an oversized nearly full-width block, hiding most of the world."
+    ],
+    "corrections_committed": [
+      "Added a wide pull-back camera move for world-loading frames 142-192 at the 24fps authoring rate.",
+      "Reduced lobby profile and command panel dimensions and shifted them apart to preserve a central world/hero window.",
+      "Reduced deep-glass material alpha for the lobby plates.",
+      "Added diagnostics for body dimensions, rig scale, camera samples and UI panel geometry to the scene build report."
+    ],
+    "latest_review_run": {
+      "workflow_run_id": 46483998291,
+      "status": "in_progress",
+      "source_commit": "7f131d3b228dc5f295588811c630b22f4b05b359"
+    },
+    "next_build_run": {
+      "workflow_run_id": 46485282085,
+      "status": "pending",
+      "source_commit": "914311f4fd2a1c27d03a335645ecc2324e359ab0"
+    },
+    "compute_policy": "Do not consume Kaggle GPU quota for the full master until the CPU review stills pass visual review.",
+    "integration_policy": "Cinematic .blend and master MP4 remain separate from the Godot Android lobby until visual, animation and runtime asset QA pass."
   }
 }
