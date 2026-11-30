@@ -858,13 +858,16 @@ def camera_and_lobby(body):
         (48,(-1.4,-9,2.6),(0,0,1.3)),
         (88,(-.55,-5.8,2),(0,-.05,1.52)),
         (136,(1.15,-4.7,2),(0,-.04,1.53)),
-        (188,(4.2,-8.5,2.9),(0,1.3,1.7)),
+        # Pull out before the world-sync card; the operator must never fill the loading frame.
+        (142,(-1.2,-12.8,4.2),(0,5.0,1.7)),
+        (188,(-.6,-12.0,3.8),(0,7.0,1.9)),
+        (192,(2.0,-11.5,3.4),(0,3.0,1.65)),
         (240,(3.7,-9,2.6),(0,1,1.55)),
         (FRAMES,(3.7,-9,2.6),(0,1,1.55))]
     for frame,loc,tgt in shots:
         cam.location=loc;cam.keyframe_insert('location',frame=frame,group='ASQ camera choreography')
         target.location=tgt;target.keyframe_insert('location',frame=frame,group='ASQ camera target')
-    for f,lens in [(1,42),(70,52),(136,68),(188,48),(240,48),(FRAMES,48)]:
+    for f,lens in [(1,42),(70,52),(136,64),(142,40),(188,40),(192,44),(240,48),(FRAMES,48)]:
         data.lens=lens;data.keyframe_insert('lens',frame=f)
     for owner in (cam,target):
         act=owner.animation_data.action if owner.animation_data else None
@@ -878,6 +881,9 @@ def camera_and_lobby(body):
     white=mat('ASQ UI | ivory',(.8,.87,.9),.35,0,80,0,1.1)
     muted=mat('ASQ UI | muted cyan',(.28,.45,.52),.4,0,80,0,.9)
     dark=mat('ASQ UI | deep glass',(.012,.024,.036),.28,.30,80,.02)
+    dark_bsdf=dark.node_tree.nodes.get('Principled BSDF')
+    if dark_bsdf and dark_bsdf.inputs.get('Alpha'):
+        dark_bsdf.inputs['Alpha'].default_value=.72
     amber=mat('ASQ UI | active amber',(1,.40,.12),.28,.25,80,0,1.4)
     # A physical, extruded world title arrives after the character is revealed.
     logo=text_obj('ASQ title | extruded A-SQUARE','A-SQUARE',(-2.55,3.1,3.7),.92,M['metal'],.065,.012)
@@ -927,21 +933,21 @@ def camera_and_lobby(body):
     # BEAT 04 — lobby/command deck. All primary elements remain visible at the final frame.
     overlay('ASQ lobby | title','A-SQUARE',-1.58,.72,.34,gold,200)
     overlay('ASQ lobby | subtitle','BANGLADESH  /  OPEN-WORLD ACTION',-1.55,.50,.065,muted,204)
-    panel('ASQ lobby | profile panel',-.98,.10,1.82,.72,dark,208)
+    panel('ASQ lobby | profile panel',-1.22,.10,1.32,.62,dark,208)
     overlay('ASQ lobby | profile','PLAYER 01',-1.72,.26,.11,white,210)
     overlay('ASQ lobby | class','FIELD OPERATIVE  /  LV. 08',-1.72,.07,.061,muted,214)
     overlay('ASQ lobby | rank','SILVER III  /  2,450 CR',-1.72,-.13,.067,gold,218)
-    menu=panel('ASQ lobby | command panel',.94,-.05,2.05,1.26,dark,212)
-    edge=panel('ASQ lobby | command edge',-.07,-.05,.022,1.10,amber,212)
-    overlay('ASQ lobby | play','01   PLAY  /  STORY & OPEN WORLD',.13,.37,.087,gold,216)
-    overlay('ASQ lobby | Last Stand','02   LAST STAND  /  SOLO SURVIVAL',.13,.12,.064,white,224)
-    overlay('ASQ lobby | Strike Front','03   STRIKE FRONT  /  SQUAD OR SOLO',.13,-.12,.064,white,232)
-    overlay('ASQ lobby | secondary','LOADOUT     OPERATORS     EVENTS',.13,-.39,.056,muted,240)
-    overlay('ASQ lobby | world data','SHARIATPUR DISTRICT  /  WORLD DATA  64%',.13,-.66,.056,muted,246)
-    data_track=cube('ASQ lobby | download track',(.92,-.84,-5.035),(1.62,.024,.014),M['rubber'],.004);data_track.parent=cam;data_track.location=(.92,-.84,-5.035)
-    data_fill=cube('ASQ lobby | download fill',(.92,-.84,-5.015),(1.62,.018,.012),amber,.004);data_fill.parent=cam
+    menu=panel('ASQ lobby | command panel',1.02,-.05,1.70,1.10,dark,212)
+    edge=panel('ASQ lobby | command edge',.15,-.05,.022,.96,amber,212)
+    overlay('ASQ lobby | play','01   PLAY  /  STORY & OPEN WORLD',.24,.34,.078,gold,216)
+    overlay('ASQ lobby | Last Stand','02   LAST STAND  /  SOLO SURVIVAL',.24,.10,.058,white,224)
+    overlay('ASQ lobby | Strike Front','03   STRIKE FRONT  /  SQUAD OR SOLO',.24,-.13,.058,white,232)
+    overlay('ASQ lobby | secondary','LOADOUT     OPERATORS     EVENTS',.24,-.37,.051,muted,240)
+    overlay('ASQ lobby | world data','SHARIATPUR DISTRICT  /  WORLD DATA  64%',.24,-.60,.051,muted,246)
+    data_track=cube('ASQ lobby | download track',(.99,-.76,-5.035),(1.32,.020,.014),M['rubber'],.004);data_track.parent=cam;data_track.location=(.99,-.76,-5.035)
+    data_fill=cube('ASQ lobby | download fill',(.99,-.76,-5.015),(1.32,.015,.012),amber,.004);data_fill.parent=cam
     for frame,fraction in [(242,.001),(260,.64),(288,.64)]:
-        data_fill.scale=(fraction,1,1);data_fill.location=(.11+.81*fraction,-.84,-5.015)
+        data_fill.scale=(fraction,1,1);data_fill.location=(.33+.66*fraction,-.76,-5.015)
         data_fill.keyframe_insert('scale',frame=frame,group='ASQ lobby world data');data_fill.keyframe_insert('location',frame=frame,group='ASQ lobby world data')
     overlay('ASQ lobby | footer','WORLD MAP     SOCIAL     SETTINGS',.13,-1.04,.05,muted,252)
     # Editorial camera language: a wide world establish, hero/title angle, then a
