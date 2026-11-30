@@ -66,28 +66,45 @@ def bone_parent(o,rig,bone):
     world=o.matrix_world.copy();o.parent=rig;o.parent_type='BONE';o.parent_bone=bone;o.matrix_world=world
 
 def make_human():
-    src=os.getenv('MPFB_SOURCE',''); sys.path.insert(0,src) if src else None
-    try:
-        import mpfb
-        if getattr(mpfb, 'MPFB_CONTEXTUAL_INFORMATION', None) is None:
-            mpfb.register()
-        from mpfb.services.humanservice import HumanService
-        from mpfb.services.targetservice import TargetService
-    except Exception as first_error:
+    src=os.getenv('MPFB_SOURCE','')
+    if src:
+        sys.path.insert(0,src)
+    attempts=[]
+    # MPFB 2.x is a Blender Extension. Prefer an installed repository namespace so
+    # bpy.utils.extension_path_user receives a real extension package name.
+    for package in ('bl_ext.user_default.mpfb','bl_ext.blender_org.mpfb'):
         try:
-            import bl_ext.blender_org.mpfb as mpfb
-            if getattr(mpfb, 'MPFB_CONTEXTUAL_INFORMATION', None) is None:
+            mpfb=__import__(package,fromlist=['register'])
+            if getattr(mpfb,'MPFB_CONTEXTUAL_INFORMATION',None) is None:
                 mpfb.register()
-            from bl_ext.blender_org.mpfb.services.humanservice import HumanService
-            from bl_ext.blender_org.mpfb.services.targetservice import TargetService
-        except Exception as second_error:
-            raise RuntimeError(f'MPFB initialization failed: {first_error!r}; extension fallback failed: {second_error!r}')
-    macro=TargetService.get_default_macro_info_dict(); macro.update({'gender':.82,'age':.30,'muscle':.67,'weight':.46,'height':.55,'race':{'asian':.92,'caucasian':.04,'african':.04}})
+            services=package+'.services'
+            HumanService=__import__(services+'.humanservice',fromlist=['HumanService']).HumanService
+            TargetService=__import__(services+'.targetservice',fromlist=['TargetService']).TargetService
+            R['mpfb_package']=package
+            break
+        except Exception as exc:
+            attempts.append(f'{package}: {exc!r}')
+    else:
+        # Legacy-only fallback is permitted only for a genuine legacy install.
+        try:
+            import mpfb
+            if getattr(mpfb,'MPFB_CONTEXTUAL_INFORMATION',None) is None:
+                mpfb.register()
+            from mpfb.services.humanservice import HumanService
+            from mpfb.services.targetservice import TargetService
+            R['mpfb_package']='mpfb (legacy add-on)'
+        except Exception as exc:
+            raise RuntimeError('MPFB 2.0.18 extension is not installed in Blender. '+ '; '.join(attempts)+f'; legacy fallback: {exc!r}')
+    macro=TargetService.get_default_macro_info_dict()
+    macro.update({'gender':.82,'age':.30,'muscle':.67,'weight':.46,'height':.55,'race':{'asian':.92,'caucasian':.04,'african':.04}})
     body=HumanService.create_human(mask_helpers=True,detailed_helpers=True,extra_vertex_groups=True,feet_on_ground=True,scale=.1,macro_detail_dict=macro)
     rig=HumanService.add_builtin_rig(body,'mixamo',import_weights=True)
-    if rig is None: raise RuntimeError('MPFB failed to generate Mixamo-compatible rig')
-    body.name='ASQ_HERO_ANATOMICAL_MESH'; rig.name='ASQ_HERO_DEFORM_RIG'; body.data.materials.clear();body.data.materials.append(M['skin'])
-    for p in body.data.polygons:p.use_smooth=True
+    if rig is None:
+        raise RuntimeError('MPFB failed to generate Mixamo-compatible rig')
+    body.name='ASQ_HERO_ANATOMICAL_MESH'; rig.name='ASQ_HERO_DEFORM_RIG'
+    body.data.materials.clear();body.data.materials.append(M['skin'])
+    for p in body.data.polygons:
+        p.use_smooth=True
     R.update({'character':'MPFB full anatomical mesh','rig':'MPFB Mixamo-compatible rig','vertex_count':len(body.data.vertices)})
     return body,rig
 
