@@ -8,8 +8,13 @@ from pathlib import Path
 from mathutils import Vector
 
 OUT=Path(os.getenv('ASQ_OUTPUT','/kaggle/working/A-Square-Cinematic')).resolve(); OUT.mkdir(parents=True,exist_ok=True)
-FRAMES=max(48,min(int(os.getenv('ASQ_FRAMES','288')),288)); SAMPLES=max(8,min(int(os.getenv('ASQ_SAMPLES','16')),96)); FPS=24
-R={'blender':bpy.app.version_string,'frames':FRAMES,'fps':FPS,'samples':SAMPLES,'engine':'Cycles'}
+FRAMES=max(48,min(int(os.getenv('ASQ_FRAMES','288')),288))  # authoring timeline at 24 fps
+FPS=max(24,min(int(os.getenv('ASQ_FPS','60')),120))
+FRAME_SCALE=FPS/24.0
+FINAL_FRAMES=int(round(FRAMES*FRAME_SCALE))
+SAMPLES=max(8,min(int(os.getenv('ASQ_SAMPLES','32')),128))
+RESOLUTION=os.getenv('ASQ_RESOLUTION','4K').upper()
+R={'blender':bpy.app.version_string,'frames':FINAL_FRAMES,'authoring_frames':FRAMES,'fps':FPS,'samples':SAMPLES,'engine':'Cycles','resolution_preset':RESOLUTION}
 M={}
 BENGALI_FONT=None
 
@@ -485,6 +490,284 @@ def location():
     fog=cube('ASQ weather | atmosphere volume',(0,12,5),(36,44,18),M['cyan'],0);fog.data.materials.clear();fog.data.materials.append(fogmat)
     R['environment']='Original Shariatpur-inspired monsoon river market; fictionalized and not a surveyed replica'
 
+
+
+def iter_action_fcurves(action):
+    """Blender 5.x removed Action.fcurves; curves now live in slotted channelbags."""
+    if not action:
+        return
+    for layer in action.layers:
+        for strip in layer.strips:
+            if strip.type != 'KEYFRAME':
+                continue
+            for bag in strip.channelbags:
+                for fcurve in bag.fcurves:
+                    yield fcurve
+
+
+def retime_authored_animation(scene, factor):
+    """Retimes the authored 24 fps blocking to the delivery frame rate without speeding it up."""
+    if abs(factor-1.0) < 1e-8:
+        scene.frame_start=1
+        scene.frame_end=FINAL_FRAMES
+        return
+    for action in bpy.data.actions:
+        for fcurve in iter_action_fcurves(action):
+            for key in fcurve.keyframe_points:
+                key.co.x *= factor
+                key.handle_left.x *= factor
+                key.handle_right.x *= factor
+            fcurve.update()
+    for marker in scene.timeline_markers:
+        marker.frame=int(round(marker.frame*factor))
+    scene.frame_start=1
+    scene.frame_end=FINAL_FRAMES
+    scene.frame_set(1)
+    R['retime']={'authoring_fps':24,'delivery_fps':FPS,'factor':round(factor,4),'delivery_frames':FINAL_FRAMES}
+
+
+def _append_leaf(vertices, faces, origin, angle, length, width, lift, droop):
+    """Hand-modelled curved leaf blade with a raised midrib and tapered silhouette."""
+    ox,oy,oz=origin
+    dx,dy=math.cos(angle),math.sin(angle)
+    sx,sy=-dy,dx
+    base=len(vertices)
+    steps=14
+    for i in range(steps+1):
+        t=i/steps
+        envelope=max(0.0,math.sin(math.pi*t))**0.82
+        half=width*envelope
+        cx=ox+dx*length*t
+        cy=oy+dy*length*t
+        cz=oz+lift*math.sin(math.pi*t)-droop*t*t
+        ridge=0.055*envelope
+        vertices.extend([
+            (cx+sx*half,cy+sy*half,cz-ridge*.25),
+            (cx,cy,cz+ridge),
+            (cx-sx*half,cy-sy*half,cz-ridge*.25)
+        ])
+    for i in range(steps):
+        a=base+i*3
+        b=base+(i+1)*3
+        faces.append((a,b,b+1,a+1))
+        faces.append((a+1,b+1,b+2,a+2))
+
+
+def _leaf_batch(name, specifications, material):
+    vertices=[];faces=[]
+    for origin,angle,length,width,lift,droop in specifications:
+        _append_leaf(vertices,faces,origin,angle,length,width,lift,droop)
+    mesh=bpy.data.meshes.new(name+' | sculpted blade mesh')
+    mesh.from_pydata(vertices,[],faces)
+    mesh.materials.append(material)
+    mesh.update()
+    obj=bpy.data.objects.new(name,mesh)
+    bpy.context.collection.objects.link(obj)
+    for poly in mesh.polygons: poly.use_smooth=True
+    solid=obj.modifiers.new('thin natural leaf body','SOLIDIFY')
+    solid.thickness=.008
+    return obj
+
+
+def _tapered_trunk(name, base, height, radius, lean, material, rings=12, sides=12):
+    x,y,z=base
+    vertices=[];faces=[]
+    for ring in range(rings+1):
+        t=ring/rings
+        r=radius*(1-.72*t)
+        cx=x+lean[0]*t
+        cy=y+lean[1]*t
+        for j in range(sides):
+            a=math.tau*j/sides
+            vertices.append((cx+r*math.cos(a),cy+r*math.sin(a),z+height*t))
+    for i in range(rings):
+        for j in range(sides):
+            a=i*sides+j;b=i*sides+(j+1)%sides
+            faces.append((a,b,b+sides,a+sides))
+    faces.append(tuple(range(sides-1,-1,-1)))
+    faces.append(tuple(rings*sides+j for j in range(sides)))
+    mesh=bpy.data.meshes.new(name+' | tapered hand-built trunk')
+    mesh.from_pydata(vertices,[],faces);mesh.materials.append(material);mesh.update()
+    obj=bpy.data.objects.new(name,mesh);bpy.context.collection.objects.link(obj)
+    bevel=obj.modifiers.new('subtle bark smoothing','BEVEL');bevel.width=.018;bevel.segments=2
+    obj.modifiers.new('weighted natural normals','WEIGHTED_NORMAL')
+    return obj
+
+
+def _rain_tree(name, x, y, height, spread, leafmat):
+    trunk=_tapered_trunk(name+' | trunk',(x,y,0),height,.30,(.35,-.15),M['wood'],16,16)
+    bark=[]
+    for branch in range(7):
+        angle=math.tau*branch/7
+        start=(x+.25*math.cos(angle),y+.25*math.sin(angle),height*.48+branch*.045)
+        mid=(x+spread*.42*math.cos(angle),y+spread*.42*math.sin(angle),height*.82)
+        end=(x+spread*.78*math.cos(angle),y+spread*.78*math.sin(angle),height*.79+(branch%3)*.10)
+        curve(name+' | primary branch', [start,mid,end], M['wood'], .075-(branch%3)*.008)
+        for twig in range(3):
+            a=angle+(twig-1)*.32
+            tx=end[0]+spread*.22*math.cos(a)
+            ty=end[1]+spread*.22*math.sin(a)
+            tz=end[2]+.16+(twig%2)*.08
+            curve(name+' | secondary branch', [end,(end[0]+.12*math.cos(a),end[1]+.12*math.sin(a),end[2]+.16),(tx,ty,tz)], M['wood'], .024)
+            bark.append(((tx,ty,tz),a,spread*.42,.035,.12,.18))
+    _leaf_batch(name+' | layered monsoon canopy',bark,leafmat)
+    # Hundreds of manually generated leaf blades create a broken canopy edge, not a sphere.
+    leaves=[]
+    rng=__import__('random').Random(1700+int(abs(x)*13+abs(y)*7))
+    for i in range(180):
+        a=rng.random()*math.tau
+        r=spread*(.28+.70*rng.random())
+        ox=x+r*math.cos(a);oy=y+r*math.sin(a)
+        oz=height*(.68+.22*rng.random())
+        leaves.append(((ox,oy,oz),a+rng.uniform(-.7,.7),rng.uniform(.34,.78),rng.uniform(.07,.14),rng.uniform(.06,.22),rng.uniform(.03,.20)))
+    _leaf_batch(name+' | individual leaf clusters',leaves,leafmat)
+    return trunk
+
+
+def _banana_plant(name, x, y, scale, leafmat):
+    _tapered_trunk(name+' | pseudostem',(x,y,0),1.35*scale,.18*scale,(.08*scale,0),M['wood'],10,12)
+    leaves=[]
+    rng=__import__('random').Random(2400+int((x+30)*17+(y+30)*11))
+    for i in range(13):
+        a=math.tau*i/13+rng.uniform(-.16,.16)
+        h=1.15*scale+rng.uniform(-.12,.16)*scale
+        length=1.0*scale+rng.uniform(-.18,.26)*scale
+        width=.21*scale+rng.uniform(-.035,.04)*scale
+        start=(x,y,h)
+        leaves.append((start,a,length,width,.23*scale,.24*scale))
+        # Midrib is a separate, hand-shaped vein; blade mesh carries its own folded ridge.
+        curve(name+' | raised leaf midrib',[
+            (x,y,h),
+            (x+math.cos(a)*length*.48,y+math.sin(a)*length*.48,h+.13*scale),
+            (x+math.cos(a)*length,y+math.sin(a)*length,h-.20*scale)
+        ],M['wood'],.012*scale)
+    _leaf_batch(name+' | fan of folded banana leaves',leaves,leafmat)
+
+
+def _bamboo_grove(name, x, y, count, leafmat):
+    rng=__import__('random').Random(3300+int((x+30)*13+(y+30)*17))
+    for stalk in range(count):
+        px=x+rng.uniform(-.95,.95);py=y+rng.uniform(-.7,.7)
+        height=rng.uniform(5.8,8.6);lean=(rng.uniform(-.35,.35),rng.uniform(-.22,.22))
+        _tapered_trunk(name+f' | culm {stalk:02d}',(px,py,0),height,.075,lean,M['tin'],18,10)
+        for node in range(1,9):
+            z=height*node/9
+            curve(name+' | raised culm node',[(px-.08,py,z),(px+.08,py,z)],M['wood'],.017)
+        leaves=[]
+        for branch in range(5):
+            a=math.tau*branch/5+rng.uniform(-.2,.2)
+            z=height*rng.uniform(.66,.94)
+            leaves.append(((px,py,z),a,rng.uniform(.55,.90),.065,.16,.16))
+        _leaf_batch(name+f' | leaf spray {stalk:02d}',leaves,leafmat)
+
+
+def _palm(name, x, y, height, leafmat):
+    _tapered_trunk(name+' | ringed palm trunk',(x,y,0),height,.22,(.55,.06),M['wood'],22,14)
+    for i in range(18):
+        z=height*i/19
+        curve(name+' | trunk growth scar',[(x-.18+i*.006,y-.03,z),(x+.18-i*.006,y+.03,z+.025)],M['leather'],.012)
+    leaves=[]
+    for i in range(11):
+        a=math.tau*i/11
+        leaves.append(((x+.55,y+.06,height*.96),a,2.7,.17,.14,.34))
+        curve(name+' | palm rachis',[
+            (x+.55,y+.06,height*.96),
+            (x+.55+math.cos(a)*1.2,y+.06+math.sin(a)*1.2,height*1.02),
+            (x+.55+math.cos(a)*2.7,y+.06+math.sin(a)*2.7,height*.72)
+        ],M['wood'],.026)
+    _leaf_batch(name+' | layered pinnate fronds',leaves,leafmat)
+
+
+def handmade_river_market_detail():
+    """Original Bangladesh river-market dressing built as custom meshes, not a prefab kit."""
+    leaf_dark=mat('ASQ | deep wet foliage',(.018,.095,.034),.86,0,95,.24)
+    leaf_mid=mat('ASQ | rain-washed leaf tops',(.055,.205,.065),.72,0,110,.18)
+    leaf_light=mat('ASQ | new leaf growth',(.14,.28,.075),.68,0,125,.12)
+    bark=mat('ASQ | wet bark ridges',(.075,.041,.022),.88,0,145,.22)
+    soil=mat('ASQ | riverbank silt',(.075,.060,.043),.94,0,70,.30)
+    mud=mat('ASQ | compacted clay',(.13,.095,.062),.90,0,90,.27)
+    # Tree silhouettes frame the river and lane without hiding the operator or market frontage.
+    _rain_tree('ASQ | old riverside rain tree',-17.2,18.5,9.2,5.2,leaf_mid)
+    _rain_tree('ASQ | opposite bazar rain tree',17.0,20.0,10.4,5.6,leaf_dark)
+    _banana_plant('ASQ | west banana plant',-13.2,12.0,.92,leaf_mid)
+    _banana_plant('ASQ | east banana plant',13.4,14.0,1.05,leaf_light)
+    _banana_plant('ASQ | river banana plant',-14.0,29.0,1.12,leaf_dark)
+    _palm('ASQ | riverbank coconut palm',-16.5,27.2,8.8,leaf_mid)
+    _palm('ASQ | far bank coconut palm',16.3,29.0,9.6,leaf_dark)
+    _bamboo_grove('ASQ | hand-built bamboo thicket',-14.0,4.2,7,leaf_dark)
+    _bamboo_grove('ASQ | east bamboo thicket',14.3,9.5,6,leaf_mid)
+    # Layered silt tongues and eroded river-edge clumps give the bank real transitions.
+    for i in range(8):
+        x=-12.0+i*3.4
+        cube('ASQ | riverbank silt shelf',(x,20.8+(i%3)*.23,-.16),(3.0,.95,.11),soil,.10,rot=(0,0,(i%2-.5)*.06))
+        for j in range(8):
+            px=x+((j*37)%11)/10*1.9-.95
+            py=20.35+((j*19)%7)/10*.62
+            ball('ASQ | wet silt clod',(px,py,-.06),(.055,.09,.022),mud)
+    # Reeds and sedges break the otherwise straight waterline.
+    reed_specs=[]
+    for i in range(75):
+        x=-14.5+(i%25)*1.20
+        y=20.9+(i//25)*.42
+        a=(i*2.3999632297)%math.tau
+        reed_specs.append(((x,y,.05),a,.48+(i%5)*.075,.027,.16,.12))
+    _leaf_batch('ASQ | river reeds and sedges',reed_specs,leaf_dark)
+    # Foreground weed mats and scattered leaf litter use linked handcrafted mesh, not loose spheres.
+    rng=__import__('random').Random(42042)
+    ground_specs=[]
+    for i in range(180):
+        x=rng.uniform(-12.3,12.3);y=rng.uniform(-9.0,18.0)
+        if abs(x)<5.5 and -3<y<8: continue
+        ground_specs.append(((x,y,.045),rng.random()*math.tau,rng.uniform(.16,.42),rng.uniform(.025,.065),rng.uniform(.015,.05),rng.uniform(.015,.06)))
+    _leaf_batch('ASQ | fallen monsoon leaf litter',ground_specs,leaf_light)
+    for x,y in [(-9,-4),(-11,7),(11,2),(9,12),(-7,16),(7,18)]:
+        specs=[]
+        for k in range(25):
+            a=math.tau*k/25
+            specs.append(((x,y,.07),a,.42+(k%4)*.08,.085,.08,.12))
+        _leaf_batch(f'ASQ | ground fern clump {x}_{y}',specs,leaf_dark)
+    # A sagging, insulated service line, small junction boxes and pole hardware.
+    for x in (-13.8,13.5):
+        for z in (7.1,7.55,8.0,8.45):
+            curve('ASQ | ceramic cable insulator',[(x-.18,4,z),(x+.18,4,z)],M['glass'],.028)
+            cube('ASQ | pole junction bracket',(x,4,z),(.34,.10,.06),M['metal'],.015)
+    for z in (7.1,7.55,8.0,8.45):
+        curve('ASQ | long sagging power cable',[(-13.8,4,z),(0,4.4,z-.80),(13.5,4,z)],M['rubber'],.013)
+    # Hanging shop textiles, each cut from a custom, slightly folded sheet and moved by keyed wind.
+    for i in range(5):
+        x=-5.1+i*1.12
+        verts=[(x,4.8,2.9),(x+.82,4.8,2.9),(x+.82,4.85,1.65),(x+.62,4.80,1.58),(x+.41,4.86,1.66),(x+.20,4.80,1.57),(x,4.85,1.65)]
+        faces=[(0,1,2,3,4,5,6)]
+        mesh=bpy.data.meshes.new('ASQ market textile | cut cloth')
+        mesh.from_pydata(verts,[],faces);mesh.materials.append(M['cloth'])
+        cloth=bpy.data.objects.new('ASQ market textile | hanging fabric',mesh);bpy.context.collection.objects.link(cloth)
+        solid=cloth.modifiers.new('cloth edge thickness','SOLIDIFY');solid.thickness=.018
+        sub=cloth.modifiers.new('soft textile folds','SUBSURF');sub.levels=2;sub.render_levels=2
+        cloth.rotation_mode='XYZ'
+        for frame,angle in [(1,0),(72,.012),(144,-.018),(216,.014),(288,0)]:
+            cloth.rotation_euler.y=angle;cloth.keyframe_insert('rotation_euler',frame=frame,group='ASQ monsoon wind secondary')
+    # Fine water skin: a hand-built grid with broad ripples and crosswind displacement.
+    vertices=[];faces=[]
+    nx,ny=64,56
+    for j in range(ny+1):
+        for i in range(nx+1):
+            x=-24+i*48/nx;y=21+j*18/ny
+            z=-.265+.035*math.sin(x*.45+y*.31)+.018*math.sin(x*1.15-y*.62)
+            vertices.append((x,y,z))
+    for j in range(ny):
+        for i in range(nx):
+            a=j*(nx+1)+i
+            faces.append((a,a+1,a+nx+2,a+nx+1))
+    mesh=bpy.data.meshes.new('ASQ monsoon river | displaced grid')
+    mesh.from_pydata(vertices,[],faces);mesh.materials.append(M['water']);mesh.update()
+    water=bpy.data.objects.new('ASQ monsoon river | articulated water skin',mesh);bpy.context.collection.objects.link(water)
+    for p in mesh.polygons:p.use_smooth=True
+    for frame,offset in [(1,0),(288,math.tau)]:
+        water.location.z=offset*.003
+        water.keyframe_insert('location',frame=frame,group='ASQ river current')
+    R['manual_art_pass']={'rain_trees':2,'banana_plants':3,'coconut_palms':2,'bamboo_stalks':13,'sculpted_leaf_blades':True,'water_grid':[nx,ny],'market_textiles':5,'ground_leaf_scatter':len(ground_specs)}
+
+
 def light(name,loc,target,color,power,size):
     d=bpy.data.lights.new(name,'AREA');d.energy=power;d.color=color;d.shape='DISK';d.size=size;o=bpy.data.objects.new(name,d);bpy.context.collection.objects.link(o);o.location=loc;o.rotation_euler=(Vector(target)-o.location).to_track_quat('-Z','Y').to_euler()
 
@@ -514,8 +797,11 @@ def camera_and_lobby(body):
     for owner in (cam,target):
         act=owner.animation_data.action if owner.animation_data else None
         if act:
-            for fc in act.fcurves:
-                for key in fc.keyframe_points:key.interpolation='BEZIER'
+            for fc in iter_action_fcurves(act):
+                for key in fc.keyframe_points:
+                    key.interpolation='BEZIER'
+                    key.handle_left_type='AUTO_CLAMPED'
+                    key.handle_right_type='AUTO_CLAMPED'
     gold=mat('ASQ UI | champagne',(.88,.50,.17),.25,.2,80,.03,2.3)
     white=mat('ASQ UI | ivory',(.8,.87,.9),.35,0,80,0,1.1)
     muted=mat('ASQ UI | muted cyan',(.28,.45,.52),.4,0,80,0,.9)
@@ -612,15 +898,17 @@ def gpu_setup(scene):
 def main():
     t=time.time();bpy.ops.object.select_all(action='SELECT');bpy.ops.object.delete(use_global=False)
     for m in list(bpy.data.materials):bpy.data.materials.remove(m)
-    mats();body,rig=make_human();wardrobe(body,rig);animate(rig);location();camera_and_lobby(body)
-    s=bpy.context.scene;s.frame_start=1;s.frame_end=FRAMES;s.render.fps=FPS;s.render.engine='CYCLES';s.cycles.samples=SAMPLES;s.cycles.use_denoising=True;s.cycles.preview_samples=8;s.cycles.max_bounces=5;s.cycles.diffuse_bounces=2;s.cycles.glossy_bounces=2
-    s.render.resolution_x=1280;s.render.resolution_y=720;s.render.resolution_percentage=75;s.render.image_settings.file_format='PNG';s.render.image_settings.color_mode='RGB';s.render.image_settings.color_depth='8';s.render.use_motion_blur=True;s.render.motion_blur_shutter=.32;s.view_settings.view_transform='AgX';s.view_settings.look='AgX - Medium High Contrast'
+    mats();body,rig=make_human();wardrobe(body,rig);animate(rig);location();handmade_river_market_detail();camera_and_lobby(body)
+    s=bpy.context.scene;retime_authored_animation(s,FRAME_SCALE);s.frame_start=1;s.frame_end=FINAL_FRAMES;s.render.fps=FPS;s.render.engine='CYCLES';s.cycles.samples=SAMPLES;s.cycles.use_denoising=True;s.cycles.preview_samples=8;s.cycles.max_bounces=6;s.cycles.diffuse_bounces=3;s.cycles.glossy_bounces=3
+    dimensions={'1080P':(1920,1080),'4K':(3840,2160),'8K':(7680,4320)}
+    if RESOLUTION not in dimensions: raise ValueError('ASQ_RESOLUTION must be 1080P, 4K or 8K')
+    s.render.resolution_x,s.render.resolution_y=dimensions[RESOLUTION];s.render.resolution_percentage=max(25,min(int(os.getenv('ASQ_RESOLUTION_PERCENT','100')),100));s.render.image_settings.file_format='PNG';s.render.image_settings.color_mode='RGB';s.render.image_settings.color_depth='16' if RESOLUTION=='8K' else '8';s.render.use_motion_blur=True;s.render.motion_blur_shutter=.5;s.view_settings.view_transform='AgX';s.view_settings.look='AgX - High Contrast'
     w=bpy.data.worlds.new('ASQ | blue-hour monsoon') if not bpy.data.worlds else bpy.data.worlds[0];s.world=w;w.use_nodes=True;bg=w.node_tree.nodes.get('Background');bg.inputs['Color'].default_value=(.018,.032,.052,1);bg.inputs['Strength'].default_value=.28
     light('ASQ light | moonlit river key',(0,-4,8),(0,0,1.1),(.32,.56,.82),3200,7);light('ASQ light | warm shop bounce',(-9,1,4),(0,0,1.4),(1,.39,.16),1900,5);light('ASQ light | cyan rim',(5,3,5),(0,0,1.2),(.12,.55,.78),2600,3);light('ASQ light | face key',(-2,-3,3),(0,0,1.6),(.95,.72,.52),800,2);light('ASQ light | wet street',(1,-1,4),(0,3,0),(.15,.38,.54),1200,5)
     gpu_setup(s);(OUT/'frames').mkdir(exist_ok=True);s.render.filepath=str(OUT/'frames'/'asquare_');s.frame_set(1)
-    blend=OUT/'ASquare_Intro_Production.blend';bpy.ops.wm.save_as_mainfile(filepath=str(blend));R.update({'blend_file':str(blend),'resolution':'960x540','setup_seconds':round(time.time()-t,1)})
+    blend=OUT/'ASquare_Intro_Production.blend';bpy.ops.wm.save_as_mainfile(filepath=str(blend));R.update({'blend_file':str(blend),'resolution':f'{s.render.resolution_x}x{s.render.resolution_y}','resolution_percent':s.render.resolution_percentage,'delivery_fps':FPS,'delivery_frames':FINAL_FRAMES,'delivery_seconds':round(FINAL_FRAMES/FPS,3),'setup_seconds':round(time.time()-t,1)})
     (OUT/'scene_build_report.json').write_text(json.dumps(R,indent=2));print('ASQUARE_SCENE_BUILD_REPORT='+json.dumps(R),flush=True)
-    start=int(os.getenv('ASQ_START_FRAME','1'));end=min(FRAMES,int(os.getenv('ASQ_END_FRAME',str(FRAMES))))
+    start=int(os.getenv('ASQ_START_FRAME','1'));end=min(FINAL_FRAMES,int(os.getenv('ASQ_END_FRAME',str(FINAL_FRAMES))))
     skipped=0
     for frame in range(start,end+1):
         frame_path=OUT/'frames'/f'asquare_{frame:04d}.png'
@@ -629,7 +917,7 @@ def main():
         else:
             s.frame_set(frame);s.render.filepath=str(frame_path);bpy.ops.render.render(write_still=True)
         if frame%12==0 or frame==end:print(f'ASQ_RENDER_PROGRESS {frame}/{end} (reused {skipped})',flush=True)
-    R.update({'rendered_range':[start,end],'skipped_existing_frames':skipped,'render_complete':start==1 and end==FRAMES,'elapsed_seconds':round(time.time()-t,1)});(OUT/'scene_build_report.json').write_text(json.dumps(R,indent=2));print('ASQUARE_FINAL_REPORT='+json.dumps(R),flush=True)
+    R.update({'rendered_range':[start,end],'skipped_existing_frames':skipped,'render_complete':start==1 and end==FINAL_FRAMES,'elapsed_seconds':round(time.time()-t,1)});(OUT/'scene_build_report.json').write_text(json.dumps(R,indent=2));print('ASQUARE_FINAL_REPORT='+json.dumps(R),flush=True)
 
 if __name__=='__main__':
     try:main()
