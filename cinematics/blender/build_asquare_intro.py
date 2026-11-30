@@ -955,7 +955,11 @@ def main():
     blend=OUT/'ASquare_Intro_Production.blend';bpy.ops.wm.save_as_mainfile(filepath=str(blend));R.update({'blend_file':str(blend),'resolution':f'{s.render.resolution_x}x{s.render.resolution_y}','resolution_percent':s.render.resolution_percentage,'delivery_fps':FPS,'delivery_frames':FINAL_FRAMES,'delivery_seconds':round(FINAL_FRAMES/FPS,3),'setup_seconds':round(time.time()-t,1)})
     (OUT/'scene_build_report.json').write_text(json.dumps(R,indent=2));print('ASQUARE_SCENE_BUILD_REPORT='+json.dumps(R),flush=True)
     if os.getenv('ASQ_REVIEW_STILLS','0')=='1':
-        s.render.engine='BLENDER_EEVEE'
+        s.render.engine=os.getenv('ASQ_REVIEW_ENGINE','CYCLES')
+        if s.render.engine=='CYCLES':
+            s.cycles.samples=max(4,int(os.getenv('ASQ_REVIEW_SAMPLES','8')))
+            s.cycles.use_denoising=True
+            s.cycles.device='CPU'
         s.render.resolution_x=1280;s.render.resolution_y=720;s.render.resolution_percentage=100
         s.render.image_settings.file_format='PNG';s.render.image_settings.color_mode='RGB';s.render.image_settings.color_depth='8'
         samples=sorted(set([1,max(1,FINAL_FRAMES//2),FINAL_FRAMES]))
