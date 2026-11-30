@@ -30,10 +30,15 @@ def mat(name,color,rough=.5,metal=0,noise=100,bump=.1,emit=0):
         if bs.inputs.get('Specular IOR Level'): bs.inputs['Specular IOR Level'].default_value=.32
     if 'cloth' in name.lower() or 'vest' in name.lower():
         if bs.inputs.get('Sheen Weight'): bs.inputs['Sheen Weight'].default_value=.24
-    tex=n.new('ShaderNodeTexNoise'); tex.inputs['Scale'].default_value=noise; tex.inputs['Detail'].default_value=3
-    ramp=n.new('ShaderNodeValToRGB'); ramp.color_ramp.elements[0].color=(*(v*.8 for v in color),1); ramp.color_ramp.elements[1].color=(*(min(1,v*1.15+.006) for v in color),1)
-    coord=n.new('ShaderNodeTexCoord'); l.new(coord.outputs['Generated'],tex.inputs['Vector']); l.new(tex.outputs['Fac'],ramp.inputs['Fac']); l.new(ramp.outputs['Color'],bs.inputs['Base Color'])
-    b=n.new('ShaderNodeBump'); b.inputs['Strength'].default_value=bump; b.inputs['Distance'].default_value=.012; l.new(tex.outputs['Fac'],b.inputs['Height']); l.new(b.outputs[0],bs.inputs['Normal'])
+    tex=n.new('ShaderNodeTexNoise'); tex.inputs['Scale'].default_value=noise; tex.inputs['Detail'].default_value=4; tex.inputs['Roughness'].default_value=.72
+    fine=n.new('ShaderNodeTexNoise'); fine.inputs['Scale'].default_value=noise*3.7; fine.inputs['Detail'].default_value=2.5; fine.inputs['Roughness'].default_value=.68
+    vor=n.new('ShaderNodeTexVoronoi'); vor.inputs['Scale'].default_value=max(3.0,noise*.42); vor.inputs['Randomness'].default_value=.82
+    ramp=n.new('ShaderNodeValToRGB'); ramp.color_ramp.elements[0].color=(*(v*.76 for v in color),1); ramp.color_ramp.elements[1].color=(*(min(1,v*1.18+.009) for v in color),1)
+    coord=n.new('ShaderNodeTexCoord'); l.new(coord.outputs['Generated'],tex.inputs['Vector']); l.new(coord.outputs['Generated'],fine.inputs['Vector']); l.new(coord.outputs['Generated'],vor.inputs['Vector']); l.new(tex.outputs['Fac'],ramp.inputs['Fac']); l.new(ramp.outputs['Color'],bs.inputs['Base Color'])
+    rough=n.new('ShaderNodeValToRGB'); rough.color_ramp.elements[0].color=(max(.025,rough*.76),)*3+(1,); rough.color_ramp.elements[1].color=(min(.99,rough*1.22+.025),)*3+(1,); l.new(fine.outputs['Fac'],rough.inputs['Fac']); l.new(rough.outputs['Color'],bs.inputs['Roughness'])
+    micro=n.new('ShaderNodeMixRGB'); micro.blend_type='MULTIPLY'; micro.inputs[0].default_value=.22; l.new(fine.outputs['Fac'],micro.inputs[1]); l.new(vor.outputs['Distance'],micro.inputs[2])
+    b=n.new('ShaderNodeBump'); b.inputs['Strength'].default_value=bump; b.inputs['Distance'].default_value=.012; l.new(tex.outputs['Fac'],b.inputs['Height'])
+    b2=n.new('ShaderNodeBump'); b2.inputs['Strength'].default_value=min(.34,bump*1.45); b2.inputs['Distance'].default_value=.0025; l.new(micro.outputs['Color'],b2.inputs['Height']); l.new(b.outputs[0],b2.inputs['Normal']); l.new(b2.outputs[0],bs.inputs['Normal'])
     return m
 
 def mats():
@@ -148,6 +153,7 @@ def wardrobe(body,rig):
         # Curved upper/lower eyelid rims add facial definition without replacing the base topology.
         upper=curve('ASQ | upper eyelid',[(side*.034,-.177,1.602),(side*.065,-.192,1.611),(side*.096,-.179,1.602)],M['skin'],.006);bone_parent(upper,rig,'mixamorig:Head')
         lower=curve('ASQ | lower eyelid',[(side*.034,-.177,1.578),(side*.065,-.189,1.574),(side*.096,-.179,1.579)],M['skin'],.005);bone_parent(lower,rig,'mixamorig:Head')
+        lid=ball('ASQ | animated eyelid cover '+str(side),(side*.065,-.198,1.59),(.031,.012,.002),M['skin']);bone_parent(lid,rig,'mixamorig:Head')
     for x in (-.065,.065):
         a=ball('ASQ | eye',(x,-.17,1.59),(.032,.018,.017),eye);bone_parent(a,rig,'mixamorig:Head')
         b=ball('ASQ | iris',(x,-.187,1.59),(.012,.007,.012),iris);bone_parent(b,rig,'mixamorig:Head')
@@ -208,6 +214,45 @@ def animate(rig):
         if name not in P:continue
         pb=P[name];pb.rotation_mode='XYZ'
         for frame,rot in keys:pb.rotation_euler=rot;pb.keyframe_insert('rotation_euler',frame=frame,group='ASQ cinematic performance')
+
+    # Full-body counterbalance: the hero settles his stance instead of being a floating upper-body rig.
+    stance={
+        'mixamorig:Hips':[(1,(0,0,0)),(72,(.008,0,.012)),(112,(-.012,0,-.018)),(156,(.01,0,.014)),(212,(0,0,0)),(288,(0,0,0))],
+        'mixamorig:LeftUpLeg':[(1,(0,0,0)),(90,(.012,0,.018)),(132,(.018,0,.026)),(190,(0,0,0)),(288,(0,0,0))],
+        'mixamorig:LeftLeg':[(1,(0,0,0)),(90,(-.018,0,0)),(132,(-.025,0,0)),(190,(0,0,0)),(288,(0,0,0))],
+        'mixamorig:RightUpLeg':[(1,(0,0,0)),(90,(-.012,0,-.018)),(132,(-.018,0,-.026)),(190,(0,0,0)),(288,(0,0,0))],
+        'mixamorig:RightLeg':[(1,(0,0,0)),(90,(.014,0,0)),(132,(.020,0,0)),(190,(0,0,0)),(288,(0,0,0))]
+    }
+    for name,keys in stance.items():
+        pb=P.get(name)
+        if pb is None: continue
+        pb.rotation_mode='XYZ'
+        for frame,rot in keys:
+            pb.rotation_euler=rot
+            pb.keyframe_insert('rotation_euler',frame=frame,group='ASQ full-body weight transfer')
+    # Discrete blinks, eye focus and a small jaw/lip response give the close shot a human beat.
+    for obj in [o for o in bpy.data.objects if o.name.startswith('ASQ | animated eyelid cover')]:
+        for frame,scale_z in [(1,.002),(52,.002),(53,.026),(55,.002),(142,.002),(143,.026),(145,.002),(225,.002),(226,.026),(228,.002),(288,.002)]:
+            obj.scale.z=scale_z
+            obj.keyframe_insert('scale',frame=frame,group='ASQ facial blink performance')
+    for obj in [o for o in bpy.data.objects if o.name.startswith('ASQ | shaped eyebrow')]:
+        side=-1 if '.-1' in obj.name else 1
+        for frame,angle in [(1,0),(88,0),(112,side*.018),(142,side*.032),(188,side*.014),(240,0),(288,0)]:
+            obj.rotation_euler.y=angle
+            obj.keyframe_insert('rotation_euler',frame=frame,group='ASQ facial expression')
+    lower_lip=bpy.data.objects.get('ASQ | lower lip')
+    if lower_lip:
+        for frame,offset in [(1,0),(106,0),(116,-.003),(128,-.005),(142,-.002),(156,0),(288,0)]:
+            lower_lip.location.z=offset
+            lower_lip.keyframe_insert('location',frame=frame,group='ASQ micro-expression')
+    # Small authored cloth-tail and loose strap motion; the heavy carrier stays mass-stable.
+    for side in (-1,1):
+        strip=curve('ASQ | loose jacket hem '+str(side),[(side*.17,.025,.96),(side*.22,.02,.78),(side*.19,.015,.58)],M['cloth'],.025)
+        bone_parent(strip,rig,'mixamorig:Hips')
+        for frame,angle in [(1,0),(74,side*.035),(112,side*.075),(144,-side*.055),(190,side*.02),(240,0),(288,0)]:
+            strip.rotation_euler.y=angle
+            strip.keyframe_insert('rotation_euler',frame=frame,group='ASQ cloth secondary motion')
+
     for frame,angle in [(1,0),(72,0),(112,math.radians(-3)),(158,math.radians(-7)),(204,math.radians(-3)),(244,math.radians(-2)),(288,0)]:
         rig.rotation_euler.z=angle;rig.keyframe_insert('rotation_euler',frame=frame,index=2,group='ASQ body turn')
     def make_target(name,points,display='SPHERE'):
