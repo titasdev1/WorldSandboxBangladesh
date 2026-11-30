@@ -110,15 +110,16 @@ jobs:
           set -euo pipefail
           mkdir -p A-Square-Cinematic-Review
           cat > A-Square-Cinematic-Review/mpfb-extension-preflight.py <<'PY'
-          import bpy
+          import bpy, addon_utils
           repos=[{"module":r.module,"name":r.name,"directory":r.directory,"enabled":r.enabled} for r in bpy.context.preferences.extensions.repos]
           print("BLENDER_EXTENSION_REPOSITORIES="+str(repos),flush=True)
           repo=next((r for r in bpy.context.preferences.extensions.repos if r.module=="user_default"),None)
-          if repo is None:
-              raise RuntimeError("Blender has no user_default extension repository; cannot load the installed MPFB extension")
+          if repo is None or not repo.enabled:
+              raise RuntimeError("Blender user_default extension repository is missing or disabled")
+          module="bl_ext.user_default.mpfb"
+          addon_utils.enable(module,default_set=True,persistent=True)
           import bl_ext.user_default.mpfb as mpfb
           print("MPFB_EXTENSION_PACKAGE="+mpfb.__package__,flush=True)
-          mpfb.register()
           from bl_ext.user_default.mpfb.services.humanservice import HumanService
           from bl_ext.user_default.mpfb.services.targetservice import TargetService
           print("MPFB_EXTENSION_REGISTERED=PASS",flush=True)
