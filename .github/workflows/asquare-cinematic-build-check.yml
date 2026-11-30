@@ -60,7 +60,14 @@ jobs:
           unzip -q mpfb2.zip -d mpfb-unpack
           ROOT=$(find mpfb-unpack -mindepth 1 -maxdepth 1 -type d | head -1)
           test -f "${ROOT}/src/mpfb/services/humanservice.py"
+          test -f "${ROOT}/src/mpfb/blender_manifest.toml"
           echo "MPFB_SOURCE=${ROOT}/src" >> "${GITHUB_ENV}"
+          EXT_REPO="$HOME/.config/blender/5.2/extensions/user_default"
+          mkdir -p "$EXT_REPO"
+          rm -rf "$EXT_REPO/mpfb"
+          cp -a "${ROOT}/src/mpfb" "$EXT_REPO/mpfb"
+          test -f "$EXT_REPO/mpfb/blender_manifest.toml"
+          echo "Installed MPFB extension into Blender user_default repository: $EXT_REPO/mpfb"
 
       - name: Fetch Bengali font
         shell: bash
@@ -82,8 +89,27 @@ jobs:
           ASQ_REVIEW_STILLS: "1"
           ASQ_BUILD_ONLY: "1"
           PYTHONUNBUFFERED: "1"
+        shell: bash
         run: |
+          set -euo pipefail
           mkdir -p A-Square-Cinematic-Review
+          cat > A-Square-Cinematic-Review/mpfb-extension-preflight.py <<'PY'
+          import bpy
+          repos=[{"module":r.module,"name":r.name,"directory":r.directory,"enabled":r.enabled} for r in bpy.context.preferences.extensions.repos]
+          print("BLENDER_EXTENSION_REPOSITORIES="+str(repos),flush=True)
+          repo=next((r for r in bpy.context.preferences.extensions.repos if r.module=="user_default"),None)
+          if repo is None:
+              raise RuntimeError("Blender has no user_default extension repository; cannot load the installed MPFB extension")
+          import bl_ext.user_default.mpfb as mpfb
+          print("MPFB_EXTENSION_PACKAGE="+mpfb.__package__,flush=True)
+          mpfb.register()
+          from bl_ext.user_default.mpfb.services.humanservice import HumanService
+          from bl_ext.user_default.mpfb.services.targetservice import TargetService
+          print("MPFB_EXTENSION_REGISTERED=PASS",flush=True)
+          print("MPFB_HUMAN_SERVICE="+str(HumanService),flush=True)
+          print("MPFB_DEFAULT_MACRO_KEYS="+str(sorted(TargetService.get_default_macro_info_dict().keys())),flush=True)
+          PY
+          "${BLENDER_HOME}/blender" -b --threads 4 --python A-Square-Cinematic-Review/mpfb-extension-preflight.py 2>&1 | tee A-Square-Cinematic-Review/mpfb-preflight.log
           "${BLENDER_HOME}/blender" -b --threads 4 --python cinematics/blender/build_asquare_intro.py 2>&1 | tee A-Square-Cinematic-Review/build-check.log
 
       - name: Verify required outputs
