@@ -72,11 +72,13 @@ def make_human():
     attempts=[]
     # MPFB 2.x is a Blender Extension. Prefer an installed repository namespace so
     # bpy.utils.extension_path_user receives a real extension package name.
+    import addon_utils
     for package in ('bl_ext.user_default.mpfb','bl_ext.blender_org.mpfb'):
         try:
+            # Let Blender create the Addon preferences entry before MPFB.register()
+            # reads its extension-local settings during module initialization.
+            addon_utils.enable(package,default_set=True,persistent=True)
             mpfb=__import__(package,fromlist=['register'])
-            if getattr(mpfb,'MPFB_CONTEXTUAL_INFORMATION',None) is None:
-                mpfb.register()
             services=package+'.services'
             HumanService=__import__(services+'.humanservice',fromlist=['HumanService']).HumanService
             TargetService=__import__(services+'.targetservice',fromlist=['TargetService']).TargetService
@@ -87,9 +89,8 @@ def make_human():
     else:
         # Legacy-only fallback is permitted only for a genuine legacy install.
         try:
+            addon_utils.enable('mpfb',default_set=True,persistent=True)
             import mpfb
-            if getattr(mpfb,'MPFB_CONTEXTUAL_INFORMATION',None) is None:
-                mpfb.register()
             from mpfb.services.humanservice import HumanService
             from mpfb.services.targetservice import TargetService
             R['mpfb_package']='mpfb (legacy add-on)'
