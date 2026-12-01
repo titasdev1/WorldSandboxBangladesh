@@ -984,6 +984,7 @@ def _a2_weapon_cylinder_y(
     mat: bpy.types.Material,
     parent: bpy.types.Object,
     segments: int = 48,
+    center_z: float = 0.0,
 ) -> bpy.types.Object:
     """Turn a multi-step barrel, ring or optic tube around the weapon's +Y axis."""
     vertices = []
@@ -991,7 +992,7 @@ def _a2_weapon_cylinder_y(
     for y, radius in profile:
         for index in range(segments):
             angle = math.tau * index / segments
-            vertices.append((math.cos(angle) * radius, y, math.sin(angle) * radius))
+            vertices.append((math.cos(angle) * radius, y, math.sin(angle) * radius + center_z))
     for ring in range(len(profile) - 1):
         lower = ring * segments
         upper = (ring + 1) * segments
@@ -1070,7 +1071,9 @@ def add_handcrafted_operator_weapon(
     root.matrix_parent_inverse = Matrix.Identity(4)
     root.location = (0.0, 0.0, 0.0)
     root.rotation_euler = (0.0, 0.0, 0.0)
-    root.scale = (1.0, 1.0, 1.0)
+    # Bone-local gun dimensions are deliberately scaled independently:
+    # the weapon should read as a real 0.9–1.1 m carbine, not a giant prop.
+    root.scale = (0.72, 0.55, 0.72)
     root["asset_class"] = "original_A_Square_firearm"
     root["weapon_variant"] = variant
     root["socket_bone"] = "WeaponR"
@@ -1114,7 +1117,6 @@ def add_handcrafted_operator_weapon(
 
     # Angled pistol grip, trigger guard and separate trigger.
     grip = _a2_weapon_box(preview_name + "_Weapon_Pistol_Grip", (0.0, -0.035, -0.139), (0.055, 0.105, 0.175), polymer, root, 0.012)
-    grip.rotation_euler.x = math.radians(-11.0)
     local_path_curve(
         preview_name + "_Weapon_Trigger_Guard",
         [(0.042, -0.105, -0.060), (0.042, -0.045, -0.072),
@@ -1195,12 +1197,12 @@ def add_handcrafted_operator_weapon(
             [(-0.055, 0.030), (-0.040, 0.043), (0.105, 0.043),
              (0.125, 0.054), (0.150, 0.054), (0.165, 0.043),
              (0.305, 0.043), (0.330, 0.052), (0.350, 0.045)],
-            steel, root, 64,
+            steel, root, 64, 0.150,
         )
         for y, radius in ((-0.051, 0.036), (0.340, 0.046)):
             _a2_weapon_cylinder_y(preview_name + f"_Weapon_Scope_Lens_Ring_{int(y*1000)}",
-                                  [(y, radius), (y + 0.010, radius)], alloy, root, 48)
-        _a2_weapon_box(preview_name + "_Weapon_Scope_Glass", (0.0, 0.355, 0.0), (0.067, 0.004, 0.067), optic_glass, root, 0.001)
+                                  [(y, radius), (y + 0.010, radius)], alloy, root, 48, 0.150)
+        _a2_weapon_box(preview_name + "_Weapon_Scope_Glass", (0.0, 0.355, 0.150), (0.067, 0.004, 0.067), optic_glass, root, 0.001)
         _a2_weapon_box(preview_name + "_Weapon_Scope_Mount_Rear", (0.0, -0.015, 0.086), (0.043, 0.055, 0.040), alloy, root, 0.003)
         _a2_weapon_box(preview_name + "_Weapon_Scope_Mount_Front", (0.0, 0.215, 0.086), (0.043, 0.055, 0.040), alloy, root, 0.003)
         # Folded range bipod legs are tucked under the front handguard.
