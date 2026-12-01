@@ -957,7 +957,7 @@ def add_facade_building(
         sign_text = bpy.data.objects.new(name + f"_ShopSignText_{column}", text_data)
         bpy.context.collection.objects.link(sign_text)
         sign_text.location = (cx, front_y + 0.17, 2.34)
-        sign_text.rotation_euler = (-math.pi * 0.5, 0.0, 0.0)
+        sign_text.rotation_euler = (math.pi * 0.5, 0.0, math.pi)
         text_data.materials.append(mats["cream"])
         set_parent(sign_text, root)
         awning_mat = mats["canvas"] if style % 2 == 0 else mats["red"]
@@ -1835,7 +1835,7 @@ def add_crafted_riverfront_corner_store(
     sign_text = bpy.data.objects.new(name + "_Sign_Lettering", sign_data)
     bpy.context.collection.objects.link(sign_text)
     sign_text.location = (-0.04, front + 0.27, 3.29)
-    sign_text.rotation_euler = (-math.pi * 0.5, 0.0, 0.0)
+    sign_text.rotation_euler = (math.pi * 0.5, 0.0, math.pi)
     sign_data.materials.append(mats["cream"])
     set_parent_local(sign_text, root)
 
