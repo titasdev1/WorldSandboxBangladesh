@@ -1299,6 +1299,7 @@ def add_leaf_cluster(name: str, center: Vector, radius: float, mat: bpy.types.Ma
     mesh.from_pydata(verts, [], faces)
     mesh.materials.append(mat)
     mesh.update()
+    ensure_a2_projected_uvs(mesh)
     obj = bpy.data.objects.new(name, mesh)
     bpy.context.collection.objects.link(obj)
     return set_parent(obj, parent)
