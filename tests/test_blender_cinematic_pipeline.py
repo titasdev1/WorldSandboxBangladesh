@@ -200,6 +200,12 @@ class CinematicPipelineRegressionTests(unittest.TestCase):
         for helper in ("box", "cylinder", "sphere"):
             self.assertIn("ensure_a2_projected_uvs(obj.data)", self.function_text(helper))
 
+    def test_leaf_card_meshes_receive_uvs_for_foliage_surface_detail(self) -> None:
+        body = self.function_text("add_leaf_cluster")
+        self.assertIn("mesh.from_pydata(verts, [], faces)", body)
+        self.assertIn("ensure_a2_projected_uvs(mesh)", body)
+        self.assertLess(body.index("mesh.update()"), body.index("ensure_a2_projected_uvs(mesh)"))
+
     def test_pbr_material_nodes_sample_the_authored_uv_channel(self) -> None:
         body = self.function_text("material")
         self.assertIn('texcoord.outputs["UV"]', body)
