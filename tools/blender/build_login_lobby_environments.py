@@ -3221,6 +3221,145 @@ def add_launch_wake(
     return wakes
 
 
+
+def add_far_meghna_bank(
+    mats: dict[str, bpy.types.Material],
+    seed: int = 417,
+) -> dict:
+    """Hand-model the opposite Meghna shore with a sculpted silt slope and reed line."""
+    rng = random.Random(seed)
+    columns = 81
+    rows = 8
+    x_min, x_max = -42.0, 42.0
+    shore_y = -38.1
+
+    def bank_profile(row: int, x: float) -> tuple[float, float]:
+        u = row / (rows - 1)
+        edge_wave = (
+            0.36 * math.sin(x * 0.105)
+            + 0.18 * math.sin(x * 0.29 + 1.6)
+            + 0.08 * math.sin(x * 0.61)
+        )
+        y = shore_y - u * 8.7 + edge_wave * (0.30 + u * 0.72)
+        z = (
+            -0.26 + 0.18 * math.sin(u * math.pi * 0.55)
+            + 0.72 * u
+            + 0.08 * math.sin(x * 0.17 + u * 4.0) * u
+            + 0.035 * math.sin(x * 0.41 + u * 9.0)
+        )
+        return y, z
+
+    vertices: list[tuple[float, float, float]] = []
+    faces: list[tuple[int, int, int, int]] = []
+    for row in range(rows):
+        for column in range(columns):
+            x = x_min + (x_max - x_min) * column / (columns - 1)
+            y, z = bank_profile(row, x)
+            z += 0.018 * math.sin(x * 0.73 + row * 1.9)
+            vertices.append((x, y, z))
+    for row in range(rows - 1):
+        for column in range(columns - 1):
+            a = row * columns + column
+            b = a + 1
+            d = (row + 1) * columns + column
+            c = d + 1
+            faces.append((a, b, c, d))
+
+    bank = authored_mesh(
+        "Meghna_Opposite_Bank_Sculpted_Silt_And_Grass",
+        vertices, faces, mats["stone"], None, True,
+    )
+    bank.data.materials.append(mats["sand"])
+    bank.data.materials.append(mats["leaf_a"])
+    for polygon in bank.data.polygons:
+        row = polygon.index // (columns - 1)
+        polygon.material_index = 0 if row <= 1 else (1 if row <= 3 else 2)
+    bank["terrain_method"] = "81x8 hand-profiled silt shelf with layered material bands"
+    bank["shoreline_width_m"] = 8.7
+
+    wet_edge = []
+    grass_edge = []
+    for sample in range(81):
+        x = x_min + (x_max - x_min) * sample / 80.0
+        y, z = bank_profile(0, x)
+        wet_edge.append((x, y - 0.05, z + 0.015))
+        gy, gz = bank_profile(4, x)
+        grass_edge.append((x, gy, gz + 0.025))
+    path_curve("Meghna_Opposite_Bank_Wet_Silt_Edge", wet_edge, mats["wood"], 0.075)
+    path_curve("Meghna_Opposite_Bank_Grass_Edge", grass_edge, mats["leaf_b"], 0.055)
+
+    reed_count = 62
+    reed_vertices = []
+    reed_faces = []
+    for index in range(reed_count):
+        x = rng.uniform(x_min + 0.6, x_max - 0.6)
+        row = rng.choice((0, 1, 2, 3))
+        y, z = bank_profile(row, x)
+        y += rng.uniform(-0.30, 0.30)
+        z += rng.uniform(-0.025, 0.04)
+        height = rng.uniform(0.42, 1.25)
+        lean = rng.uniform(-0.28, 0.28)
+        stem = [
+            (x, y, z),
+            (x + lean * 0.38, y - 0.04, z + height * 0.55),
+            (x + lean, y - 0.10, z + height),
+        ]
+        path_curve(f"Meghna_Reed_Stem_{index:02d}", stem, mats["bark"], rng.uniform(0.009, 0.016))
+        for blade in range(2):
+            angle = rng.uniform(-math.pi, math.pi)
+            direction = Vector((math.cos(angle), math.sin(angle), 0.0))
+            side = Vector((-direction.y, direction.x, 0.0))
+            start = Vector(stem[1]) + direction * rng.uniform(0.04, 0.13)
+            length = rng.uniform(0.28, 0.63)
+            width = rng.uniform(0.025, 0.050)
+            tip = start + direction * length + Vector((lean * 0.16, -0.035, length * 0.50))
+            base_index = len(reed_vertices)
+            reed_vertices.extend([
+                tuple(start - side * width * 0.30),
+                tuple(start + side * width * 0.30),
+                tuple(start + direction * length * 0.56 + side * width),
+                tuple(tip),
+                tuple(start + direction * length * 0.56 - side * width),
+            ])
+            reed_faces.extend([
+                (base_index, base_index + 1, base_index + 2, base_index + 4),
+                (base_index + 2, base_index + 3, base_index + 4),
+            ])
+    reeds = authored_mesh(
+        "Meghna_Opposite_Bank_Hand_Placed_Reed_Blade_Mesh",
+        reed_vertices, reed_faces, mats["leaf_b"], None, True,
+    )
+    reeds.data.materials.append(mats["leaf_a"])
+    for index, polygon in enumerate(reeds.data.polygons):
+        polygon.material_index = 1 if index % 5 == 0 else 0
+    reeds["reed_stems"] = reed_count
+    reeds["leaf_blades"] = reed_count * 2
+
+    tree_specs = [
+        (-32.0, -43.0, 7.4, 51),
+        (-18.0, -45.2, 8.8, 67),
+        (-2.5, -43.8, 6.9, 83),
+        (14.5, -45.5, 9.2, 101),
+        (30.5, -43.7, 7.7, 127),
+    ]
+    for name_index, (x, y, height, tree_seed) in enumerate(tree_specs):
+        add_banyan_or_palm(
+            f"Meghna_Opposite_Bank_Tree_{name_index + 1}",
+            x, y, height, mats, tree_seed,
+        )
+
+    report = {
+        "terrain_vertices": len(vertices),
+        "terrain_faces": len(faces),
+        "reed_stems": reed_count,
+        "reed_blades": reed_count * 2,
+        "tree_count": len(tree_specs),
+        "method": "original_blender_meshes_curves_and_handplaced_vegetation",
+    }
+    print("MEGHNA_OPPOSITE_BANK_PASS:", json.dumps(report, sort_keys=True))
+    return report
+
+
 def build_login(scene: bpy.types.Scene, mats: dict[str, bpy.types.Material], operator_glb: pathlib.Path) -> bpy.types.Object:
     scene["scene_role"] = "A-Square Login — Shariatpur Riverfront"
     world_and_lighting(scene, True)
@@ -3239,6 +3378,8 @@ def build_login(scene: bpy.types.Scene, mats: dict[str, bpy.types.Material], ope
             box(f"Pavement_Joint_{i}", (x, -0.2, 0.215), (0.025, 2.25, 0.008), mats["dark"], 0.002)
     # River and stepped ghat with wet stone and mooring hardware.
     river_plane(mats, -21.5, 70, 34)
+    opposite_bank_report = add_far_meghna_bank(mats)
+    scene["meghna_opposite_bank_report"] = json.dumps(opposite_bank_report, sort_keys=True)
     for tier in range(5):
         z = -0.08 - tier * 0.22
         y = -3.1 - tier * 0.86
@@ -3296,10 +3437,13 @@ def build_login(scene: bpy.types.Scene, mats: dict[str, bpy.types.Material], ope
     # Start above the Meghna water, looking diagonally across the ghat into
     # the inhabited shopfronts. The previous camera sat on the land side of
     # the buildings and looked through a nearby rear wall.
-    cam = camera(scene, "Login_Cinematic_Camera", (12.0, -29.0, 7.2), (0.0, -10.7, 2.0), 35.0)
+    # High crane/drone establishing shot from the road-side quadrant. It clears
+    # the roofline, opens the full river plane and reveals the sculpted opposite
+    # bank instead of staring into the rear wall of the market row.
+    cam = camera(scene, "Login_Cinematic_Camera", (28.0, 18.0, 58.0), (-4.0, -23.0, -0.15), 35.0)
     animate_camera_path(cam, "Login_Riverfront_Establishing_Move", [
-        (1, (13.0, -29.0, 7.2), (0.0, -10.7, 2.0)),
-        (58, (10.0, -27.0, 6.4), (-1.0, -10.2, 2.1)),
+        (1, (28.0, 18.0, 58.0), (-4.0, -23.0, -0.15)),
+        (58, (22.0, 12.0, 52.0), (-3.0, -22.0, -0.22)),
         (227, (0.0, 20.0, 7.5), (-4.0, -18.0, 1.2)),
         (288, (0.0, 18.0, 6.0), (-1.8, -3.0, 2.0)),
     ])
@@ -3314,10 +3458,12 @@ def build_login(scene: bpy.types.Scene, mats: dict[str, bpy.types.Material], ope
 
     # Waterline shot lives over the river and follows the moving launch from
     # its near-side quarter, rather than looking down into the hull.
-    launch_cut = camera(scene, "Login_Launch_Waterline_Camera", (14.5, -25.0, 2.3), (9.4, -17.0, 1.25), 42.0)
+    # Lateral waterline tracking shot: the lens runs along the hull and across
+    # open water, keeping the market wall out of the launch's silhouette.
+    launch_cut = camera(scene, "Login_Launch_Waterline_Camera", (-20.0, -27.0, 3.6), (8.5, -17.0, 1.15), 46.0)
     animate_camera_path(launch_cut, "Login_Launch_Tracking_Pass", [
-        (109, (14.5, -25.0, 2.3), (9.4, -17.0, 1.25)),
-        (160, (11.5, -23.8, 2.0), (7.8, -17.0, 1.2)),
+        (109, (-20.0, -27.0, 3.6), (8.5, -17.0, 1.15)),
+        (160, (-17.5, -25.5, 3.35), (7.8, -17.0, 1.10)),
     ])
 
     # Give the full operator upper-body silhouette breathing room while
