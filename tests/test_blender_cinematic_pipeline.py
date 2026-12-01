@@ -188,6 +188,30 @@ class CinematicPipelineRegressionTests(unittest.TestCase):
         self.assertIn('facial_performance_channels', body)
 
 
+    def test_handcrafted_meshes_receive_uvs_for_pbr_material_sampling(self) -> None:
+        body = self.function_text("ensure_a2_projected_uvs")
+        self.assertIn("mesh.uv_layers.new(name=\"A_Square_Projected_PBR_UV\")", body)
+        self.assertIn("polygon.loop_indices", body)
+        self.assertIn("dominant_axis", body)
+        self.assertIn("uv_layer.data[loop_index].uv", body)
+        self.assertIn('mesh["a2_uv_mapping"]', body)
+        authored = self.function_text("authored_mesh")
+        self.assertLess(authored.index("mesh.update()"), authored.index("ensure_a2_projected_uvs(mesh)"))
+        for helper in ("box", "cylinder", "sphere"):
+            self.assertIn("ensure_a2_projected_uvs(obj.data)", self.function_text(helper))
+
+    def test_leaf_card_meshes_receive_uvs_for_foliage_surface_detail(self) -> None:
+        body = self.function_text("add_leaf_cluster")
+        self.assertIn("mesh.from_pydata(verts, [], faces)", body)
+        self.assertIn("ensure_a2_projected_uvs(mesh)", body)
+        self.assertLess(body.index("mesh.update()"), body.index("ensure_a2_projected_uvs(mesh)"))
+
+    def test_pbr_material_nodes_sample_the_authored_uv_channel(self) -> None:
+        body = self.function_text("material")
+        self.assertIn('texcoord.outputs["UV"]', body)
+        self.assertIn('links.new(texcoord.outputs["UV"], image_node.inputs["Vector"])', body)
+        self.assertIn('"PBR Base Colour"', body)
+
     def test_river_surface_is_tessellated_and_has_looped_shape_key_waves(self) -> None:
         body = self.function_text("river_plane")
         self.assertIn("mesh.from_pydata", body)
