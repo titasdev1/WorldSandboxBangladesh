@@ -1,10 +1,10 @@
 # README3 — A-Square Animation, Cinematic Art & Asset Production Toolchain
 
-**Record date:** 2026-11-25  
+**Record date:** 2026-12-01  
 **Canonical project:** [WorldSandboxBangladesh](https://github.com/titasdev1/WorldSandboxBangladesh)  
 **Parent production record:** [Issue #81 — Project A-Square master knowledge register](https://github.com/titasdev1/WorldSandboxBangladesh/issues/81)  
 **Active visual-production workstream:** [Issue #82 — Cinematic production upgrade](https://github.com/titasdev1/WorldSandboxBangladesh/issues/82)  
-**Baseline used for this record:** Godot 4.4.1 Android; Blender CI currently pins 5.2.4 LTS.  
+**Baseline used for this record:** Godot 4.4.1 Android; the active visual-art CI uses Blender 5.2.5 LTS.  
 **Purpose:** one persistent, version-aware reference for the animation, rigging, mocap, camera, scene-building, environment, color, and cutscene tools that may be used by A-Square.
 
 > This is a curated production register, not a claim that every add-on has been installed, tested, or integrated. A repository link, green CI check, downloaded model, or exported GLB is not proof of an acceptable game asset. Every adoption requires a license check, pinned version, import/runtime validation, and evidence.
@@ -76,6 +76,7 @@ Status definitions:
 | [Blosm / Blender-OSM](https://github.com/vvoovv/blosm) | Imports OSM footprints/roads/water/vegetation and terrain into Blender | README lists a free base edition and a paid Pro edition; repository metadata has no SPDX license. It also advertises Google 3D Cities, which is **not** an approved A-Square asset source. Base terrain is described as roughly 30 m resolution. | **Restricted candidate.** Only consider independently licensed OSM/terrain features with ODbL/source attribution preserved. Do not use Google 3D City extraction, provider imagery or restricted satellite tiles. No paid Pro purchase without approval. OSM-derived blockout is not photorealistic facade art. |
 | [Building Tools](https://github.com/ranjian0/building_tools) | Procedural floorplans, floors, doors, windows, roofs, stairs and balconies | MIT; README identifies version 1.0.13 and says Blender 4.0 compatible. It does not establish Blender 5.2.4 support. | **Candidate / compatibility hold.** Use for varied building structure and editability after a pinned Blender smoke test. Every building still needs a distinct authored facade/material/signage pass; do not stamp the same generic building over Shariatpur. |
 | [LUTs for Blender / LUTNode](https://github.com/soykhaler/Luts-for-Blender) | Adds an Apply LUT node to the Blender compositor | MIT add-on code; repository provides no current Blender-version compatibility statement. Each external `.cube` LUT has its own license. | **Optional candidate.** Test on Blender 5.2.4/5.2.5 before use. Prefer Blender's built-in color management when sufficient; do not redistribute unlicensed LUT packs. Match Blender preview grade to Godot's runtime environment. |
+| [Quixel Megascans on Fab](https://www.fab.com/sellers/Quixel%20Megascans) | Photogrammetry-derived surfaces, material maps, decals and selected static props for film/game art | Quixel's 2026-11-05 announcement says the full Megascans library is free again on Fab. Fab's Standard License summary allows modifying assets and distributing a commercial project containing them, and use in compatible tools; it forbids standalone asset redistribution. Check the exact license shown on every individual listing. Quixel's old Bridge is being replaced by Fab; Mixer is discontinued. | **Approved source candidate for selective, edited use only.** Prefer PBR surfaces, decals and a small number of background props; build A-Square hero buildings, vehicles, characters, signs and set layouts as original work. Alter scans via authored UV placement, material layering, decals, geometry edits, weathering and local color treatment. Never ship a raw scan as a standalone pack. Store source URL, Fab asset ID, version, listed license, download date, modified `.blend` source and export hash in the asset manifest. Do not use Megaplants `.uasset` as a Godot/Blender asset; the current product page documents those as Unreal procedural-vegetation assets. |
 
 ### Godot animation, combat, cinematics and terrain
 
@@ -91,6 +92,7 @@ Status definitions:
 ## 5. What can be used immediately vs what must wait
 
 **Safe immediate production methods (built into the baseline):**
+- For a Fab listing explicitly marked with the Fab Standard License, use permitted Megascans content as a source surface/decal/edited component. Retain its provenance, check the listing-specific terms, and never distribute the original scan by itself. Quixel announced the full Megascans library free again on Fab on 2026-11-05; this removes the old blanket assumption that the current source must be paid, but does not remove per-listing license checks.
 - Blender keyframes, Graph Editor, Dope Sheet, NLA, constraints, armatures, shape keys, cameras, lights, material nodes and compositor.
 - Blender EEVEE for fast iteration and preview; use heavier offline rendering only when the output justifies the cloud cost and delivery format.
 - Godot 4.4.1 `AnimationPlayer` for authored tracks and `AnimationTree` for runtime blend/state logic.
