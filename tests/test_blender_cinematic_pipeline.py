@@ -92,6 +92,29 @@ class CinematicPipelineRegressionTests(unittest.TestCase):
         self.assertLess(still_render, removal)
         self.assertLess(removal, export)
 
+
+    def test_cut_review_renders_marker_bound_cameras_before_optional_film(self) -> None:
+        camera_helper = self.function_text("camera_for_timeline_frame")
+        review = self.function_text("render_cut_review_frames")
+        main = self.function_text("main")
+        self.assertIn("scene.timeline_markers", camera_helper)
+        self.assertIn("marker.camera", camera_helper)
+        self.assertIn("scene.frame_set(frame)", review)
+        self.assertIn("scene.camera = camera_obj", review)
+        self.assertIn("A_SQUARE_CUT_REVIEW_FRAME", review)
+        self.assertIn("cut_review_manifest.json", review)
+        self.assertIn('parser.add_argument("--review-frames"', self.source)
+        review_render = main.index("render_cut_review_frames(scene")
+        film_render = main.index("render_film_preview(scene, args.film_output)")
+        self.assertLess(review_render, film_render)
+
+    def test_film_render_is_not_enabled_by_the_default_review_workflow(self) -> None:
+        workflow = Path(".github/workflows/validate-lobby-art.yml").read_text(encoding="utf-8")
+        self.assertIn("--review-frames", workflow)
+        self.assertNotIn("--film-output", workflow)
+        self.assertIn("cut-review", workflow)
+        self.assertIn("visual approval", workflow.lower())
+
     def test_login_and_lobby_use_distinct_character_performance_choices(self) -> None:
         login = self.function_text("build_login")
         lobby = self.function_text("build_lobby")
