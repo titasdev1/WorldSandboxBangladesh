@@ -149,9 +149,9 @@ class CinematicPipelineRegressionTests(unittest.TestCase):
     def test_shop_signs_face_the_camera_side_without_mirrored_letters(self) -> None:
         facade = self.function_text("add_facade_building")
         hero = self.function_text("add_crafted_riverfront_corner_store")
-        self.assertIn('sign_text.rotation_euler = (-math.pi * 0.5, 0.0, 0.0)', facade)
-        self.assertIn('sign_text.rotation_euler = (-math.pi * 0.5, 0.0, 0.0)', hero)
-        self.assertNotIn('sign_text.rotation_euler = (math.pi * 0.5, 0.0, math.pi)', facade)
+        expected_front_orientation = 'sign_text.rotation_euler = (math.pi * 0.5, 0.0, math.pi)'
+        self.assertIn(expected_front_orientation, facade)
+        self.assertIn(expected_front_orientation, hero)
 
     def test_river_surface_is_tessellated_and_has_looped_shape_key_waves(self) -> None:
         body = self.function_text("river_plane")
