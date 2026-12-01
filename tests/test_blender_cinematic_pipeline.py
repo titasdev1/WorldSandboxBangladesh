@@ -59,6 +59,7 @@ class CinematicPipelineRegressionTests(unittest.TestCase):
         self.assertNotIn("(scene.frame_end", body)
         self.assertIn("canonical_action_name", body)
         self.assertIn("preferred_key = canonical_action_name(preferred_action)", body)
+        self.assertLess(body.index("armatures = [obj for obj in imported"), body.index("if armatures and selected_action is None"))
         self.assertIn('"head-load"', body)
         self.assertIn("PREVIEW_ANIMATION_GATE", body)
         self.assertIn('strip.blend_type = "REPLACE"', body)
