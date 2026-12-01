@@ -212,6 +212,34 @@ class CinematicPipelineRegressionTests(unittest.TestCase):
         self.assertIn('links.new(texcoord.outputs["UV"], image_node.inputs["Vector"])', body)
         self.assertIn('"PBR Base Colour"', body)
 
+    def test_original_firearms_are_parented_to_the_real_weaponr_socket(self) -> None:
+        body = self.function_text("add_handcrafted_operator_weapon")
+        self.assertIn('armature.data.bones.get("WeaponR")', body)
+        self.assertIn('root.parent_type = "BONE"', body)
+        self.assertIn('root.parent_bone = "WeaponR"', body)
+        self.assertIn('root["source_policy"] = "hand-authored_geometry_no_imported_weapon_mesh"', body)
+        self.assertIn('root["muzzle_axis"] = "+Y"', body)
+        self.assertIn("authored_xz_prism(", body)
+        self.assertIn("_a2_weapon_cylinder_y(", body)
+        self.assertIn("_a2_weapon_box(", body)
+        self.assertIn("_Weapon_Original_Sling", body)
+
+    def test_each_operator_role_gets_a_distinct_a_square_weapon_variant(self) -> None:
+        body = self.function_text("add_handcrafted_operator_weapon")
+        self.assertIn('"ASQ-11 Compact Carbine"', body)
+        self.assertIn('"ASQ-19 Field Carbine"', body)
+        self.assertIn('"ASQ-27 River Marksman"', body)
+        self.assertIn('optic_kind = "reflex"', body)
+        self.assertIn('optic_kind = "holo"', body)
+        self.assertIn('optic_kind = "scope"', body)
+
+    def test_operator_preview_requires_and_records_handcrafted_weapon_props(self) -> None:
+        body = self.function_text("add_operator_preview")
+        self.assertIn("WEAPON_SOCKET_GATE", body)
+        self.assertIn("add_handcrafted_operator_weapon(armatures[0], name, glb_path)", body)
+        self.assertIn('wrapper["weapon_variant"]', body)
+        self.assertIn('"weapon": weapon_report', body)
+
     def test_river_surface_is_tessellated_and_has_looped_shape_key_waves(self) -> None:
         body = self.function_text("river_plane")
         self.assertIn("mesh.from_pydata", body)
