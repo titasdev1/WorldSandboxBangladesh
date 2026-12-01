@@ -373,6 +373,50 @@ def set_parent(obj: bpy.types.Object, parent: bpy.types.Object | None) -> bpy.ty
     return obj
 
 
+def ensure_a2_projected_uvs(mesh: bpy.types.Mesh) -> bool:
+    """Assign deterministic continuous object-space planar UVs to hand-authored meshes.
+
+    The cinematic PBR materials sample the UV channel for albedo, roughness and
+    tangent normals. Meshes created with from_pydata have no UV layer unless we
+    explicitly provide one; without it, those materials collapse to a single
+    undefined sample and the sculpted surface reads flat. This dominant-axis
+    projection maps each face using the shared local mesh bounds, preserving
+    continuity across adjacent faces without running an expensive unwrap
+    operator for every authored prop.
+    """
+    if mesh is None or len(mesh.vertices) == 0 or len(mesh.polygons) == 0:
+        return False
+    if len(mesh.uv_layers) > 0:
+        return False
+
+    coordinates = [vertex.co for vertex in mesh.vertices]
+    minimum = [min(float(co[axis]) for co in coordinates) for axis in range(3)]
+    maximum = [max(float(co[axis]) for co in coordinates) for axis in range(3)]
+    extent = [max(1.0e-6, maximum[axis] - minimum[axis]) for axis in range(3)]
+    uv_layer = mesh.uv_layers.new(name="A_Square_Projected_PBR_UV")
+
+    for polygon in mesh.polygons:
+        normal = polygon.normal
+        dominant_axis = max(range(3), key=lambda axis: abs(float(normal[axis])))
+        if dominant_axis == 0:
+            u_axis, v_axis = 1, 2
+        elif dominant_axis == 1:
+            u_axis, v_axis = 0, 2
+        else:
+            u_axis, v_axis = 0, 1
+
+        for loop_index in polygon.loop_indices:
+            vertex_index = mesh.loops[loop_index].vertex_index
+            coordinate = mesh.vertices[vertex_index].co
+            u = (float(coordinate[u_axis]) - minimum[u_axis]) / extent[u_axis]
+            v = (float(coordinate[v_axis]) - minimum[v_axis]) / extent[v_axis]
+            uv_layer.data[loop_index].uv = (u, v)
+
+    mesh.update()
+    mesh["a2_uv_mapping"] = "dominant_axis_projected_local_bounds"
+    return True
+
+
 def box(
     name: str,
     location: tuple[float, float, float],
@@ -384,6 +428,7 @@ def box(
     bpy.ops.mesh.primitive_cube_add(size=1.0, location=location)
     obj = bpy.context.object
     obj.name = name
+    ensure_a2_projected_uvs(obj.data)
     obj.dimensions = size
     bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
     if bevel > 0.0:
@@ -416,6 +461,7 @@ def cylinder(
     bpy.ops.mesh.primitive_cylinder_add(vertices=vertices, radius=radius, depth=depth, location=location, rotation=rotation)
     obj = bpy.context.object
     obj.name = name
+    ensure_a2_projected_uvs(obj.data)
     obj.data.materials.append(mat)
     bevel = obj.modifiers.new(name + "_EdgeSoftening", "BEVEL")
     bevel.width = min(radius * 0.08, depth * 0.12)
@@ -441,6 +487,7 @@ def sphere(
     bpy.ops.mesh.primitive_uv_sphere_add(segments=segments, ring_count=rings, location=location)
     obj = bpy.context.object
     obj.name = name
+    ensure_a2_projected_uvs(obj.data)
     obj.scale = scale
     bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
     obj.data.materials.append(mat)
@@ -1749,6 +1796,7 @@ def authored_mesh(
     mesh.from_pydata(vertices, [], faces)
     mesh.validate(clean_customdata=False)
     mesh.update()
+    ensure_a2_projected_uvs(mesh)
     obj = bpy.data.objects.new(name, mesh)
     bpy.context.collection.objects.link(obj)
     mesh.materials.append(mat)
