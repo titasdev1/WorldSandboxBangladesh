@@ -354,7 +354,12 @@ class CinematicPipelineRegressionTests(unittest.TestCase):
         self.assertIn("CNG_Front_Steering", body)
         self.assertIn("CNG_Suspension_Body_Performance", body)
         self.assertIn("name_text.location = (-0.24, 0.625, 0.85)", body)
-        self.assertIn("name_text.rotation_euler = (-math.pi * 0.5, 0.0, 0.0)", body)
+        self.assertIn("name_text.rotation_euler = (math.pi * 0.5, 0.0, math.pi)", body)
+
+    def test_cng_side_branding_faces_the_portrait_camera_and_reads_left_to_right(self) -> None:
+        body = self.function_text("add_handcrafted_cng")
+        self.assertIn('name_text.rotation_euler = (math.pi * 0.5, 0.0, math.pi)', body)
+        self.assertIn('name_data.body = "SHARIATPUR"', body)
 
     def test_cng_canopy_has_custom_cloth_topology_and_gust_animation(self) -> None:
         body = self.function_text("add_handcrafted_cng")
