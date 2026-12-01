@@ -1,4 +1,5 @@
 name: Validate authored login and lobby art
+# Visual approval is a manual gate: this workflow renders cut stills and contact sheets, never the final film.
 
 on:
   push:
