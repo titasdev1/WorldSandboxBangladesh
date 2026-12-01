@@ -380,8 +380,8 @@ def ensure_a2_projected_uvs(mesh: bpy.types.Mesh) -> bool:
     tangent normals. Meshes created with from_pydata have no UV layer unless we
     explicitly provide one; without it, those materials collapse to a single
     undefined sample and the sculpted surface reads flat. This dominant-axis
-    projection maps each face using the shared local mesh bounds, preserving
-    continuity across adjacent faces without running an expensive unwrap
+    projection maps each face using the shared local mesh bounds, keeping
+    dominant-axis face projections consistent without an expensive unwrap
     operator for every authored prop.
     """
     if mesh is None or len(mesh.vertices) == 0 or len(mesh.polygons) == 0:
