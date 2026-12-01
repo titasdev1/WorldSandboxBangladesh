@@ -733,6 +733,8 @@ def add_operator_preview(
     # Only use actions imported with this exact roster member. A global action
     # lookup can accidentally bind a previous character's take to the next rig.
     imported_actions = [action for action in bpy.data.actions if action not in actions_before]
+    armatures = [obj for obj in imported if obj.type == "ARMATURE"]
+
     def canonical_action_name(value: str) -> str:
         """Remove Blender's duplicate datablock suffix without changing the clip identity."""
         result = value.lower().strip()
@@ -781,7 +783,6 @@ def add_operator_preview(
             f"PREVIEW_ANIMATION_GATE: no approved standing idle clip found in {glb_path.name}; "
             "refusing to render a T-pose or an unrelated gesture."
         )
-    armatures = [obj for obj in imported if obj.type == "ARMATURE"]
     if armatures and selected_action:
         for armature in armatures:
             armature.animation_data_create()
