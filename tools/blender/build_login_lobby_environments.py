@@ -3263,7 +3263,8 @@ def add_far_meghna_bank(
             b = a + 1
             d = (row + 1) * columns + column
             c = d + 1
-            faces.append((a, b, c, d))
+            # Reverse the x/y grid winding so the terrain normals point upward.
+            faces.append((a, d, c, b))
 
     bank = authored_mesh(
         "Meghna_Opposite_Bank_Sculpted_Silt_And_Grass",
@@ -3419,13 +3420,13 @@ def build_login(scene: bpy.types.Scene, mats: dict[str, bpy.types.Material], ope
         (216, (7.0, 3.3, 0.0)),
         (288, (15.0, 3.3, 0.0)),
     ], True)
-    boat = add_handcrafted_launch("River_Launch_Hero", 7.0, -17.0, 0.10, mats)
+    boat = add_handcrafted_launch("River_Launch_Hero", 7.0, -24.5, 0.10, mats)
     launch_motion = [
-        (1, (10.0, -17.0, 0.10)),
-        (72, (9.2, -17.0, 0.17)),
-        (144, (8.2, -17.0, 0.10)),
-        (216, (7.1, -17.0, 0.16)),
-        (288, (6.0, -17.0, 0.10)),
+        (1, (10.0, -24.5, 0.10)),
+        (72, (9.2, -24.5, 0.17)),
+        (144, (8.2, -24.5, 0.10)),
+        (216, (7.1, -24.5, 0.16)),
+        (288, (6.0, -24.5, 0.10)),
     ]
     animate_location(boat, "River_Launch_Glide", launch_motion, True)
     launch_wakes = add_launch_wake("River_Launch_Stern_Wake", launch_motion, mats)
@@ -3458,12 +3459,12 @@ def build_login(scene: bpy.types.Scene, mats: dict[str, bpy.types.Material], ope
 
     # Waterline shot lives over the river and follows the moving launch from
     # its near-side quarter, rather than looking down into the hull.
-    # Lateral waterline tracking shot: the lens runs along the hull and across
-    # open water, keeping the market wall out of the launch's silhouette.
-    launch_cut = camera(scene, "Login_Launch_Waterline_Camera", (-20.0, -27.0, 3.6), (8.5, -17.0, 1.15), 46.0)
+    # Low side-on waterline shot, moving alongside the full hull. The boat is
+    # placed farther into open water so the shop wall no longer fills the backplane.
+    launch_cut = camera(scene, "Login_Launch_Waterline_Camera", (14.5, -32.0, 3.0), (9.2, -24.5, 1.15), 45.0)
     animate_camera_path(launch_cut, "Login_Launch_Tracking_Pass", [
-        (109, (-20.0, -27.0, 3.6), (8.5, -17.0, 1.15)),
-        (160, (-17.5, -25.5, 3.35), (7.8, -17.0, 1.10)),
+        (109, (14.5, -32.0, 3.0), (9.2, -24.5, 1.15)),
+        (160, (11.5, -31.0, 2.7), (7.8, -24.5, 1.10)),
     ])
 
     # Give the full operator upper-body silhouette breathing room while
