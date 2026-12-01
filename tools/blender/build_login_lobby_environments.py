@@ -931,6 +931,328 @@ def animate_operator_facial_performance(
     print("OPERATOR_FACIAL_PERFORMANCE_PASS:", json.dumps(report, sort_keys=True))
     return report
 
+
+def _a2_weapon_material(name: str, colour: tuple[float, float, float, float], roughness: float, metallic: float) -> bpy.types.Material:
+    """Reuse a named A-Square surface or create one original weapon finish."""
+    existing = bpy.data.materials.get(name)
+    if existing is not None:
+        return existing
+    return material(name, colour, roughness, metallic, 16.0, 0.08)
+
+
+def _a2_weapon_box(
+    name: str,
+    center: tuple[float, float, float],
+    size: tuple[float, float, float],
+    mat: bpy.types.Material,
+    parent: bpy.types.Object,
+    bevel: float = 0.003,
+) -> bpy.types.Object:
+    """Hand-built six-sided part with editable topology and softened machined edges."""
+    cx, cy, cz = center
+    hx, hy, hz = (value * 0.5 for value in size)
+    vertices = [
+        (cx - hx, cy - hy, cz - hz),
+        (cx + hx, cy - hy, cz - hz),
+        (cx + hx, cy + hy, cz - hz),
+        (cx - hx, cy + hy, cz - hz),
+        (cx - hx, cy - hy, cz + hz),
+        (cx + hx, cy - hy, cz + hz),
+        (cx + hx, cy + hy, cz + hz),
+        (cx - hx, cy + hy, cz + hz),
+    ]
+    faces = [
+        (0, 3, 2, 1), (4, 5, 6, 7),
+        (0, 1, 5, 4), (3, 7, 6, 2),
+        (1, 2, 6, 5), (0, 4, 7, 3),
+    ]
+    obj = authored_mesh(name, vertices, faces, mat, parent, False)
+    if bevel > 0.0:
+        edge = obj.modifiers.new(name + "_CNC_Edge_Radii", "BEVEL")
+        edge.width = min(bevel, min(size) * 0.20)
+        edge.segments = 3
+        edge.profile = 0.5
+        normals = obj.modifiers.new(name + "_Weighted_Face_Normals", "WEIGHTED_NORMAL")
+        normals.keep_sharp = True
+        normals.weight = 45
+    return obj
+
+
+def _a2_weapon_cylinder_y(
+    name: str,
+    profile: list[tuple[float, float]],
+    mat: bpy.types.Material,
+    parent: bpy.types.Object,
+    segments: int = 48,
+    center_z: float = 0.0,
+) -> bpy.types.Object:
+    """Turn a multi-step barrel, ring or optic tube around the weapon's +Y axis."""
+    vertices = []
+    faces = []
+    for y, radius in profile:
+        for index in range(segments):
+            angle = math.tau * index / segments
+            vertices.append((math.cos(angle) * radius, y, math.sin(angle) * radius + center_z))
+    for ring in range(len(profile) - 1):
+        lower = ring * segments
+        upper = (ring + 1) * segments
+        for index in range(segments):
+            nxt = (index + 1) % segments
+            faces.append((lower + index, upper + index, upper + nxt, lower + nxt))
+    faces.append(tuple(reversed(range(segments))))
+    faces.append(tuple((len(profile) - 1) * segments + index for index in range(segments)))
+    return authored_mesh(name, vertices, faces, mat, parent, True)
+
+
+def add_handcrafted_operator_weapon(
+    armature: bpy.types.Object,
+    preview_name: str,
+    glb_path: pathlib.Path,
+) -> dict:
+    """Build original A-Square firearms and attach them to the real WeaponR bone socket.
+
+    Weapon geometry is authored in socket-local coordinates: +Y is the muzzle
+    direction, +Z is the upper receiver and -Z is the grip/magazine direction.
+    No complete third-party weapon asset is imported.
+    """
+    if armature is None or armature.type != "ARMATURE":
+        raise RuntimeError(f"WEAPON_SOCKET_GATE: {preview_name} has no armature.")
+    if armature.data.bones.get("WeaponR") is None:
+        raise RuntimeError(f"WEAPON_SOCKET_GATE: {glb_path.name} has no WeaponR socket bone.")
+
+    lowered = (preview_name + " " + glb_path.name).lower()
+    if "delta" in lowered:
+        role = "delta_recon"
+        variant = "ASQ-11 Compact Carbine"
+        barrel_end = 0.79
+        handguard_end = 0.53
+        polymer_colour = (0.055, 0.075, 0.092, 1.0)
+        optic_kind = "reflex"
+        magazine_length = 0.16
+    elif "river" in lowered:
+        role = "river_scout"
+        variant = "ASQ-27 River Marksman"
+        barrel_end = 1.06
+        handguard_end = 0.70
+        polymer_colour = (0.19, 0.15, 0.095, 1.0)
+        optic_kind = "scope"
+        magazine_length = 0.20
+    else:
+        role = "field_ranger"
+        variant = "ASQ-19 Field Carbine"
+        barrel_end = 0.91
+        handguard_end = 0.62
+        polymer_colour = (0.075, 0.105, 0.052, 1.0)
+        optic_kind = "holo"
+        magazine_length = 0.18
+
+    steel = bpy.data.materials.get("Graphite_Ceramic") or _a2_weapon_material(
+        "ASQ_Blackened_Weapon_Steel", (0.035, 0.045, 0.052, 1.0), 0.34, 0.82
+    )
+    alloy = bpy.data.materials.get("Anodised_Aluminium") or _a2_weapon_material(
+        "ASQ_Anodised_Weapon_Alloy", (0.25, 0.30, 0.32, 1.0), 0.28, 0.88
+    )
+    rubber = bpy.data.materials.get("Tyre_Rubber") or _a2_weapon_material(
+        "ASQ_Weapon_Elastomer", (0.018, 0.021, 0.022, 1.0), 0.88, 0.02
+    )
+    polymer = _a2_weapon_material(
+        f"ASQ_{role}_Weapon_Composite", polymer_colour, 0.62, 0.08
+    )
+    optic_glass = bpy.data.materials.get("Smoked_River_Glass") or material(
+        "ASQ_Weapon_Optic_Glass", (0.018, 0.075, 0.11, 1.0), 0.16, 0.24, emission=0.035
+    )
+    accent = bpy.data.materials.get("Brushed_Antique_Brass") or steel
+
+    root = bpy.data.objects.new(preview_name + "_Original_Weapon_Root", None)
+    bpy.context.collection.objects.link(root)
+    root.parent = armature
+    root.parent_type = "BONE"
+    root.parent_bone = "WeaponR"
+    root.matrix_parent_inverse = Matrix.Identity(4)
+    root.location = (0.0, 0.0, 0.0)
+    root.rotation_euler = (0.0, 0.0, 0.0)
+    # Bone-local gun dimensions are deliberately scaled independently:
+    # the weapon should read as a real 0.9–1.1 m carbine, not a giant prop.
+    root.scale = (0.72, 0.55, 0.72)
+    root["asset_class"] = "original_A_Square_firearm"
+    root["weapon_variant"] = variant
+    root["socket_bone"] = "WeaponR"
+    root["muzzle_axis"] = "+Y"
+    root["source_policy"] = "hand-authored_geometry_no_imported_weapon_mesh"
+
+    # Upper and lower receiver are separate shaped extrusions with a stepped
+    # dust-cover line, raised top spine and machined bevels.
+    authored_xz_prism(
+        preview_name + "_Weapon_Upper_Receiver",
+        [(-0.046, -0.012), (-0.047, 0.026), (-0.032, 0.050),
+         (0.031, 0.050), (0.048, 0.025), (0.047, -0.014),
+         (0.028, -0.029), (-0.028, -0.029)],
+        0.205, -0.155, steel, root, 0.004,
+    )
+    authored_xz_prism(
+        preview_name + "_Weapon_Lower_Receiver",
+        [(-0.040, -0.020), (-0.038, -0.066), (-0.022, -0.084),
+         (0.025, -0.084), (0.043, -0.058), (0.040, -0.018)],
+        0.125, -0.125, polymer, root, 0.003,
+    )
+    _a2_weapon_box(preview_name + "_Weapon_Receiver_Dust_Cover", (0.0, 0.105, 0.043), (0.070, 0.15, 0.012), alloy, root, 0.002)
+    _a2_weapon_box(preview_name + "_Weapon_Ejection_Port_Recess", (0.049, 0.050, 0.012), (0.004, 0.095, 0.022), rubber, root, 0.001)
+    _a2_weapon_box(preview_name + "_Weapon_Bolt_Carrier_Handle", (0.063, -0.015, 0.030), (0.028, 0.045, 0.020), steel, root, 0.003)
+    _a2_weapon_box(preview_name + "_Weapon_Dust_Cover_Lip", (0.052, 0.064, 0.025), (0.010, 0.105, 0.006), alloy, root, 0.001)
+
+    # Rear stock with an adjustable cheek rest and textured elastomer butt pad.
+    authored_xz_prism(
+        preview_name + "_Weapon_Adjustable_Stock",
+        [(-0.043, -0.030), (-0.046, 0.040), (-0.028, 0.058),
+         (0.025, 0.055), (0.047, 0.020), (0.045, -0.055),
+         (0.022, -0.073), (-0.030, -0.065)],
+        -0.135, -0.475, polymer, root, 0.005,
+    )
+    _a2_weapon_box(preview_name + "_Weapon_Butt_Pad", (0.0, -0.490, -0.004), (0.086, 0.040, 0.130), rubber, root, 0.006)
+    _a2_weapon_box(preview_name + "_Weapon_Cheek_Riser", (0.0, -0.335, 0.067), (0.075, 0.190, 0.030), rubber, root, 0.007)
+    _a2_weapon_box(preview_name + "_Weapon_Stock_Adjustment_Rail", (0.0, -0.275, 0.006), (0.018, 0.155, 0.030), alloy, root, 0.002)
+    for index in range(5):
+        y = -0.405 + index * 0.052
+        _a2_weapon_box(preview_name + f"_Weapon_Stock_Lock_Notch_{index}", (0.044, y, 0.0), (0.003, 0.014, 0.052), rubber, root, 0.001)
+
+    # Angled pistol grip, trigger guard and separate trigger.
+    grip = _a2_weapon_box(preview_name + "_Weapon_Pistol_Grip", (0.0, -0.035, -0.139), (0.055, 0.105, 0.175), polymer, root, 0.012)
+    local_path_curve(
+        preview_name + "_Weapon_Trigger_Guard",
+        [(0.042, -0.105, -0.060), (0.042, -0.045, -0.072),
+         (0.042, 0.035, -0.066), (0.042, 0.052, -0.108),
+         (0.042, -0.010, -0.126), (0.042, -0.095, -0.112)],
+        alloy, 0.0045, root, True,
+    )
+    _a2_weapon_box(preview_name + "_Weapon_Trigger_Blade", (0.0, 0.020, -0.088), (0.010, 0.018, 0.052), accent, root, 0.003)
+
+    # Curved detachable magazine with formed ribs, floor plate and release catch.
+    magazine_depth = magazine_length
+    authored_xz_prism(
+        preview_name + "_Weapon_Curved_Magazine",
+        [(-0.030, -0.072), (-0.032, -0.115), (-0.028, -0.205),
+         (-0.020, -0.235), (0.022, -0.226), (0.030, -0.191),
+         (0.028, -0.100), (0.026, -0.072)],
+        0.096, 0.096 - magazine_depth, steel, root, 0.002,
+    )
+    _a2_weapon_box(preview_name + "_Weapon_Magazine_Floor_Plate", (0.0, 0.096 - magazine_depth - 0.006, -0.150), (0.064, 0.018, 0.032), rubber, root, 0.003)
+    for index in range(4):
+        _a2_weapon_box(preview_name + f"_Weapon_Magazine_Rib_{index}", (0.031, 0.047 - index * 0.034, -0.151), (0.003, 0.010, 0.105), alloy, root, 0.001)
+    _a2_weapon_box(preview_name + "_Weapon_Mag_Release", (0.054, -0.035, -0.045), (0.014, 0.030, 0.022), alloy, root, 0.002)
+
+    # Free-floated handguard with ventilated side panels, M-LOK recesses and
+    # a continuous top Picatinny spine with individually modeled transverse lugs.
+    handguard_start = 0.165
+    handguard_length = handguard_end - handguard_start
+    _a2_weapon_box(preview_name + "_Weapon_Handguard_Core", (0.0, (handguard_start + handguard_end) * 0.5, 0.001),
+                   (0.078, handguard_length, 0.074), polymer, root, 0.007)
+    _a2_weapon_box(preview_name + "_Weapon_Left_Handguard_Rail", (-0.046, (handguard_start + handguard_end) * 0.5, 0.0),
+                   (0.014, handguard_length * 0.78, 0.038), steel, root, 0.002)
+    _a2_weapon_box(preview_name + "_Weapon_Right_Handguard_Rail", (0.046, (handguard_start + handguard_end) * 0.5, 0.0),
+                   (0.014, handguard_length * 0.78, 0.038), steel, root, 0.002)
+    for side in (-1, 1):
+        for index in range(6):
+            y = 0.225 + index * (handguard_length - 0.10) / 5.0
+            _a2_weapon_box(
+                preview_name + f"_Weapon_MLOK_Recess_{side}_{index}",
+                (side * 0.0535, y, -0.001), (0.003, 0.028, 0.012),
+                rubber, root, 0.001,
+            )
+    _a2_weapon_box(preview_name + "_Weapon_Upper_Rail_Base", (0.0, 0.385, 0.054), (0.036, 0.705, 0.015), steel, root, 0.002)
+    for index in range(27):
+        y = -0.005 + index * 0.025
+        _a2_weapon_box(
+            preview_name + f"_Weapon_Picatinny_Ridge_{index:02d}",
+            (0.0, y, 0.065), (0.039, 0.012, 0.012), alloy, root, 0.001,
+        )
+
+    # Turned barrel, gas block, front collar and a ventilated flash hider.
+    _a2_weapon_cylinder_y(
+        preview_name + "_Weapon_Free_Float_Barrel",
+        [(0.475, 0.020), (0.505, 0.019), (barrel_end - 0.085, 0.018),
+         (barrel_end - 0.052, 0.020), (barrel_end - 0.030, 0.018)],
+        steel, root, 64,
+    )
+    _a2_weapon_cylinder_y(
+        preview_name + "_Weapon_Front_Barrel_Collar",
+        [(barrel_end - 0.105, 0.025), (barrel_end - 0.090, 0.027),
+         (barrel_end - 0.072, 0.022)],
+        alloy, root, 48,
+    )
+    _a2_weapon_cylinder_y(
+        preview_name + "_Weapon_Muzzle_Device",
+        [(barrel_end - 0.025, 0.029), (barrel_end - 0.012, 0.033),
+         (barrel_end + 0.045, 0.029), (barrel_end + 0.052, 0.025)],
+        steel, root, 48,
+    )
+    _a2_weapon_box(preview_name + "_Weapon_Gas_Block", (0.0, 0.515, 0.027), (0.050, 0.065, 0.062), alloy, root, 0.004)
+    _a2_weapon_box(preview_name + "_Weapon_Front_Sight_Post", (0.0, barrel_end - 0.125, 0.062), (0.012, 0.038, 0.070), steel, root, 0.002)
+    _a2_weapon_box(preview_name + "_Weapon_Front_Sight_Hood_Left", (-0.024, barrel_end - 0.125, 0.090), (0.010, 0.038, 0.014), alloy, root, 0.003)
+    _a2_weapon_box(preview_name + "_Weapon_Front_Sight_Hood_Right", (0.024, barrel_end - 0.125, 0.090), (0.010, 0.038, 0.014), alloy, root, 0.003)
+
+    # Variant-specific optical sight. Every lens is a separate tinted surface.
+    if optic_kind == "scope":
+        _a2_weapon_cylinder_y(
+            preview_name + "_Weapon_River_Scope_Tube",
+            [(-0.055, 0.030), (-0.040, 0.043), (0.105, 0.043),
+             (0.125, 0.054), (0.150, 0.054), (0.165, 0.043),
+             (0.305, 0.043), (0.330, 0.052), (0.350, 0.045)],
+            steel, root, 64, 0.150,
+        )
+        for y, radius in ((-0.051, 0.036), (0.340, 0.046)):
+            _a2_weapon_cylinder_y(preview_name + f"_Weapon_Scope_Lens_Ring_{int(y*1000)}",
+                                  [(y, radius), (y + 0.010, radius)], alloy, root, 48, 0.150)
+        _a2_weapon_box(preview_name + "_Weapon_Scope_Glass", (0.0, 0.355, 0.150), (0.067, 0.004, 0.067), optic_glass, root, 0.001)
+        _a2_weapon_box(preview_name + "_Weapon_Scope_Mount_Rear", (0.0, -0.015, 0.086), (0.043, 0.055, 0.040), alloy, root, 0.003)
+        _a2_weapon_box(preview_name + "_Weapon_Scope_Mount_Front", (0.0, 0.215, 0.086), (0.043, 0.055, 0.040), alloy, root, 0.003)
+        # Folded range bipod legs are tucked under the front handguard.
+        for side in (-1, 1):
+            leg = _a2_weapon_box(preview_name + f"_Weapon_Bipod_Leg_{side}", (side * 0.037, 0.60, -0.075), (0.012, 0.20, 0.020), steel, root, 0.002)
+    else:
+        _a2_weapon_box(preview_name + "_Weapon_Optic_Mount", (0.0, 0.015, 0.095), (0.056, 0.105, 0.040), alloy, root, 0.004)
+        housing = authored_xz_prism(
+            preview_name + "_Weapon_Optic_Housing",
+            [(-0.035, 0.075), (-0.032, 0.155), (-0.022, 0.169),
+             (0.022, 0.169), (0.032, 0.155), (0.035, 0.075)],
+            0.070, -0.045, polymer, root, 0.004,
+        )
+        _a2_weapon_box(preview_name + "_Weapon_Optic_Window", (0.0, 0.071, 0.125), (0.050, 0.003, 0.085), optic_glass, root, 0.002)
+        if optic_kind == "holo":
+            _a2_weapon_box(preview_name + "_Weapon_Holographic_Hood", (0.0, 0.070, 0.176), (0.066, 0.012, 0.014), steel, root, 0.003)
+        else:
+            _a2_weapon_box(preview_name + "_Weapon_Reflex_Shade", (0.0, 0.075, 0.180), (0.050, 0.010, 0.008), accent, root, 0.002)
+
+    # Tactile selector, pivot pins, anti-slip panels and sling loops.
+    for x in (-0.052, 0.052):
+        for y in (-0.085, 0.080):
+            _a2_weapon_box(preview_name + f"_Weapon_Receiver_Pin_{x}_{y}", (x, y, -0.002), (0.008, 0.014, 0.014), alloy, root, 0.002)
+    _a2_weapon_box(preview_name + "_Weapon_Safety_Selector", (0.054, -0.080, -0.030), (0.012, 0.045, 0.014), accent, root, 0.002)
+    _a2_weapon_box(preview_name + "_Weapon_Sling_Loop_Rear", (0.038, -0.365, 0.030), (0.010, 0.035, 0.060), alloy, root, 0.003)
+    _a2_weapon_box(preview_name + "_Weapon_Sling_Loop_Front", (0.038, 0.580, 0.020), (0.010, 0.030, 0.052), alloy, root, 0.003)
+    local_path_curve(
+        preview_name + "_Weapon_Original_Sling",
+        [(0.050, -0.360, 0.060), (0.080, -0.250, 0.115),
+         (0.088, -0.030, 0.140), (0.088, 0.300, 0.120),
+         (0.060, 0.570, 0.065)],
+        polymer, 0.0065, root, False,
+    )
+
+    root["component_count"] = len(root.children_recursive)
+    root["weapon_review_gate"] = "WEAPONR_BONE_PARENTED_ORIGINAL_MESH"
+    report = {
+        "role": role,
+        "variant": variant,
+        "socket": "WeaponR",
+        "component_count": root["component_count"],
+        "barrel_end": barrel_end,
+        "optic": optic_kind,
+        "mesh_components": sum(1 for obj in root.children_recursive if obj.type == "MESH"),
+        "curve_components": sum(1 for obj in root.children_recursive if obj.type == "CURVE"),
+    }
+    print("A_SQUARE_HANDCRAFTED_WEAPON:", json.dumps(report, sort_keys=True))
+    return report
+
+
 def add_operator_preview(
     glb_path: pathlib.Path,
     location: tuple[float, float, float],
@@ -1054,6 +1376,11 @@ def add_operator_preview(
     bpy.context.scene["operator_preview_sha256"] = wrapper["source_sha256"]
     bpy.context.scene["operator_preview_only"] = True
     facial_report = animate_operator_facial_performance(wrapper, bpy.context.scene)
+    if len(armatures) != 1:
+        raise RuntimeError(f"WEAPON_SOCKET_GATE: expected one armature for {glb_path.name}, found {len(armatures)}")
+    weapon_report = add_handcrafted_operator_weapon(armatures[0], name, glb_path)
+    wrapper["weapon_variant"] = weapon_report["variant"]
+    wrapper["weapon_component_count"] = weapon_report["component_count"]
     source_records = json.loads(str(bpy.context.scene.get("operator_preview_sources_json", "[]")))
     source_records.append({
         "preview_name": name,
@@ -1061,6 +1388,7 @@ def add_operator_preview(
         "sha256": wrapper["source_sha256"],
         "selected_action": selected_action.name if selected_action else "",
         "facial_performance_channels": facial_report["channels"],
+        "weapon": weapon_report,
     })
     bpy.context.scene["operator_preview_sources_json"] = json.dumps(source_records, sort_keys=True)
     print("OPERATOR_PREVIEW_IMPORTED:", json.dumps({
@@ -1072,6 +1400,8 @@ def add_operator_preview(
         "selected_action": selected_action.name if selected_action else "",
         "imported_action_count": len(imported_actions),
         "neutral_idle_actions": [action.name for action in neutral_idle_actions],
+        "weapon_variant": weapon_report["variant"],
+        "weapon_component_count": weapon_report["component_count"],
     }, sort_keys=True))
     return wrapper
 
