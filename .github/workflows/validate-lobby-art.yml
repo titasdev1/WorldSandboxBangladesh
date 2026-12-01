@@ -33,7 +33,7 @@ concurrency:
 jobs:
   build-and-inspect:
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 60
     steps:
       - name: Checkout Project A-Square
         uses: actions/checkout@v5
@@ -209,6 +209,7 @@ jobs:
             --preview build/lobby-art/a_square_login_riverside.png \
             --blend-output build/lobby-art/a_square_login_riverside.blend \
             --preview-frame 1 \
+            --review-frames "1,58,59,108,109,160,161,226,227,288" \
             > build/lobby-art/login-authoring.log 2>&1; then
             cat build/lobby-art/login-authoring.log
             exit 1
@@ -221,6 +222,31 @@ jobs:
             --kind login \
             --glb build/lobby-art/a_square_login_riverside.glb \
             --out build/lobby-art/login-verification.json
+          python3 - <<'PY'
+          from pathlib import Path
+          from PIL import Image, ImageDraw, ImageOps
+          root = Path("build/lobby-art/login-cut-reviews")
+          files = sorted(root.glob("login_cut_*_frame_*.png"))
+          if len(files) != 10:
+              raise SystemExit(f"LOGIN_CUT_REVIEW_GATE: expected 10 images, found {len(files)}")
+          tile_w, tile_h, label_h = 600, 338, 34
+          columns = 2
+          rows = (len(files) + columns - 1) // columns
+          sheet = Image.new("RGB", (columns * tile_w, rows * (tile_h + label_h)), (12, 18, 24))
+          draw = ImageDraw.Draw(sheet)
+          for i, path in enumerate(files):
+              with Image.open(path) as source:
+                  thumb = ImageOps.fit(source.convert("RGB"), (tile_w, tile_h))
+              x = (i % columns) * tile_w
+              y = (i // columns) * (tile_h + label_h)
+              sheet.paste(thumb, (x, y))
+              draw.text((x + 10, y + tile_h + 8), path.stem, fill=(235, 235, 235))
+          output = Path("build/lobby-art/a_square_login_cut_contact_sheet.jpg")
+          sheet.save(output, quality=94, subsampling=0)
+          print("LOGIN_CUT_REVIEW_GATE:PASS", len(files), "frames", output, output.stat().st_size)
+          PY
+          test -s build/lobby-art/a_square_login_cut_contact_sheet.jpg
+          test -s build/lobby-art/login-cut-reviews/login_cut_review_manifest.json
 
       - name: Preserve login scene candidate for visual review
         if: always()
@@ -231,6 +257,8 @@ jobs:
             build/lobby-art/a_square_login_riverside.glb
             build/lobby-art/a_square_login_riverside.blend
             build/lobby-art/a_square_login_riverside.png
+            build/lobby-art/a_square_login_cut_contact_sheet.jpg
+            build/lobby-art/login-cut-reviews/
             build/lobby-art/a_square_login_cinematic.mp4
             build/lobby-art/login-verification.json
             build/lobby-art/login-authoring.log
@@ -250,6 +278,7 @@ jobs:
             --preview build/lobby-art/a_square_delta_command_lobby.png \
             --blend-output build/lobby-art/a_square_delta_command_lobby.blend \
             --preview-frame 1 \
+            --review-frames "1,48,49,86,87,124,125,162,163,220,221,288" \
             > build/lobby-art/lobby-authoring.log 2>&1; then
             cat build/lobby-art/lobby-authoring.log
             exit 1
@@ -262,6 +291,31 @@ jobs:
             --kind lobby \
             --glb build/lobby-art/a_square_delta_command_lobby.glb \
             --out build/lobby-art/lobby-verification.json
+          python3 - <<'PY'
+          from pathlib import Path
+          from PIL import Image, ImageDraw, ImageOps
+          root = Path("build/lobby-art/lobby-cut-reviews")
+          files = sorted(root.glob("lobby_cut_*_frame_*.png"))
+          if len(files) != 12:
+              raise SystemExit(f"LOBBY_CUT_REVIEW_GATE: expected 12 images, found {len(files)}")
+          tile_w, tile_h, label_h = 600, 338, 34
+          columns = 3
+          rows = (len(files) + columns - 1) // columns
+          sheet = Image.new("RGB", (columns * tile_w, rows * (tile_h + label_h)), (12, 18, 24))
+          draw = ImageDraw.Draw(sheet)
+          for i, path in enumerate(files):
+              with Image.open(path) as source:
+                  thumb = ImageOps.fit(source.convert("RGB"), (tile_w, tile_h))
+              x = (i % columns) * tile_w
+              y = (i // columns) * (tile_h + label_h)
+              sheet.paste(thumb, (x, y))
+              draw.text((x + 10, y + tile_h + 8), path.stem, fill=(235, 235, 235))
+          output = Path("build/lobby-art/a_square_lobby_cut_contact_sheet.jpg")
+          sheet.save(output, quality=94, subsampling=0)
+          print("LOBBY_CUT_REVIEW_GATE:PASS", len(files), "frames", output, output.stat().st_size)
+          PY
+          test -s build/lobby-art/a_square_lobby_cut_contact_sheet.jpg
+          test -s build/lobby-art/lobby-cut-reviews/lobby_cut_review_manifest.json
 
       - name: Preserve lobby scene candidate for visual review
         if: always()
@@ -272,6 +326,8 @@ jobs:
             build/lobby-art/a_square_delta_command_lobby.glb
             build/lobby-art/a_square_delta_command_lobby.blend
             build/lobby-art/a_square_delta_command_lobby.png
+            build/lobby-art/a_square_lobby_cut_contact_sheet.jpg
+            build/lobby-art/lobby-cut-reviews/
             build/lobby-art/a_square_lobby_cinematic.mp4
             build/lobby-art/lobby-verification.json
             build/lobby-art/lobby-authoring.log
@@ -322,6 +378,8 @@ jobs:
             build/lobby-art/*.glb
             build/lobby-art/*.blend
             build/lobby-art/*.png
+            build/lobby-art/*cut_contact_sheet.jpg
+            build/lobby-art/*-cut-reviews/
             build/lobby-art/*.mp4
             build/lobby-art/*.json
             build/lobby-art/*.txt
