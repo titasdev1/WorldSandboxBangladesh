@@ -210,7 +210,7 @@ class CinematicPipelineRegressionTests(unittest.TestCase):
         body = self.function_text("material")
         self.assertIn('texcoord.outputs["UV"]', body)
         self.assertIn('links.new(texcoord.outputs["UV"], image_node.inputs["Vector"])', body)
-        self.assertIn('"PBR Albedo"', body) if '"PBR Albedo"' in body else self.assertIn('"PBR Base Colour"', body)
+        self.assertIn('"PBR Base Colour"', body)
 
     def test_river_surface_is_tessellated_and_has_looped_shape_key_waves(self) -> None:
         body = self.function_text("river_plane")
