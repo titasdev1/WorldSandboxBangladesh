@@ -51,6 +51,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--preview", type=pathlib.Path, required=True)
     parser.add_argument("--blend-output", type=pathlib.Path, help="Optional packed editable Blender scene saved with all preview rigs before GLB cleanup.")
     parser.add_argument("--preview-frame", type=int, default=1, help="Frame to open and render as the first still preview (default: first establishing shot).")
+    parser.add_argument("--review-frames", default="", help="Comma-separated camera-cut frames to render as a visual contact-sheet set before any film render.")
     parser.add_argument("--film-output", type=pathlib.Path, help="Optional H.264 cinematic review film rendered with the actual rigged operators present.")
     parser.add_argument("--operator-glb", type=pathlib.Path, required=True, help="Exact roster-matched rigged Field Ranger GLB used for preview only.")
     parser.add_argument("--operator-glb-delta", type=pathlib.Path, help="Roster-matched Delta Recon high-LOD GLB for lobby review.")
@@ -3578,6 +3579,97 @@ def render_film_preview(scene: bpy.types.Scene, output: pathlib.Path) -> pathlib
     scene.frame_set(144)
     return expected_output
 
+
+def camera_for_timeline_frame(scene: bpy.types.Scene, frame: int) -> bpy.types.Object | None:
+    """Resolve the last camera-bound editorial marker at or before a frame."""
+    candidates = [
+        marker for marker in scene.timeline_markers
+        if marker.camera is not None and marker.frame <= frame
+    ]
+    if not candidates:
+        return scene.camera
+    return max(candidates, key=lambda marker: marker.frame).camera
+
+
+def render_cut_review_frames(
+    scene: bpy.types.Scene,
+    raw_frames: str,
+    output_dir: pathlib.Path,
+    sequence_name: str,
+) -> list[dict]:
+    """Render one still for every requested edit beat while the real preview rig is present."""
+    tokens = [item.strip() for item in raw_frames.split(",") if item.strip()]
+    if not tokens:
+        return []
+    frames: list[int] = []
+    for token in tokens:
+        try:
+            frame = int(token)
+        except ValueError as exc:
+            raise ValueError(f"Invalid --review-frames value {token!r}; expected comma-separated integers.") from exc
+        if frame < scene.frame_start or frame > scene.frame_end:
+            raise ValueError(
+                f"Review frame {frame} is outside the authored timeline "
+                f"{scene.frame_start}-{scene.frame_end}."
+            )
+        if frame not in frames:
+            frames.append(frame)
+    output_dir.mkdir(parents=True, exist_ok=True)
+    original_frame = scene.frame_current
+    original_camera = scene.camera
+    original_filepath = scene.render.filepath
+    original_percent = scene.render.resolution_percentage
+    original_file_format = scene.render.image_settings.file_format
+    scene.render.image_settings.file_format = "PNG"
+    scene.render.image_settings.color_mode = "RGB"
+    scene.render.resolution_percentage = 75
+    results: list[dict] = []
+    try:
+        for index, frame in enumerate(frames, start=1):
+            scene.frame_set(frame)
+            camera_obj = camera_for_timeline_frame(scene, frame)
+            if camera_obj is None:
+                raise RuntimeError(f"No camera is bound to {sequence_name} review frame {frame}.")
+            # Explicit camera assignment makes still review deterministic even
+            # in headless Blender; the same marker bindings remain on the saved timeline.
+            scene.camera = camera_obj
+            path = output_dir / f"{sequence_name}_cut_{index:02d}_frame_{frame:04d}.png"
+            scene.render.filepath = str(path)
+            bpy.ops.render.render(write_still=True)
+            if not path.is_file() or path.stat().st_size < 10_000:
+                raise RuntimeError(f"CUT_REVIEW_GATE: missing or unexpectedly small image: {path}")
+            results.append({
+                "sequence": sequence_name,
+                "cut_index": index,
+                "frame": frame,
+                "camera": camera_obj.name,
+                "path": path.name,
+                "bytes": path.stat().st_size,
+            })
+            print("A_SQUARE_CUT_REVIEW_FRAME:", json.dumps(results[-1], sort_keys=True))
+    finally:
+        scene.frame_set(original_frame)
+        scene.camera = original_camera
+        scene.render.filepath = original_filepath
+        scene.render.resolution_percentage = original_percent
+        scene.render.image_settings.file_format = original_file_format
+    manifest = {
+        "sequence": sequence_name,
+        "frame_range": [scene.frame_start, scene.frame_end],
+        "requested_frames": frames,
+        "rendered_count": len(results),
+        "frames": results,
+        "visual_approval": "PENDING_HUMAN_REVIEW",
+    }
+    manifest_path = output_dir / f"{sequence_name}_cut_review_manifest.json"
+    manifest_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    print("A_SQUARE_CUT_REVIEW_PASS:", json.dumps({
+        "sequence": sequence_name,
+        "rendered_count": len(results),
+        "manifest": str(manifest_path),
+    }, sort_keys=True))
+    return results
+
 def triangulate_all_meshes(scene: bpy.types.Scene) -> None:
     """Triangulate only static meshes; preserve rigging and facial shape keys."""
     for obj in list(scene.objects):
@@ -3683,10 +3775,15 @@ def main() -> int:
             "preview_camera": scene.camera.name if scene.camera else "",
             "frame_range": [scene.frame_start, scene.frame_end],
         }, sort_keys=True))
+    review_dir = args.preview.parent / f"{args.kind}-cut-reviews"
+    if args.review_frames.strip():
+        render_cut_review_frames(scene, args.review_frames, review_dir, args.kind)
     if args.film_output is not None:
+        # Film rendering is deliberately downstream of the still/contact-sheet gate.
         render_film_preview(scene, args.film_output)
     scene.camera = preview_camera
     scene.frame_set(preview_frame)
+    scene.camera = camera_for_timeline_frame(scene, preview_frame) or preview_camera
     scene.render.filepath = str(args.preview)
     bpy.ops.render.render(write_still=True)
     # Operator model is a render subject only; the engine scene uses the actual
