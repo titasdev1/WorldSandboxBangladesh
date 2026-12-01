@@ -2731,7 +2731,7 @@ def add_handcrafted_cng(
     name_text = bpy.data.objects.new(name + "_Side_Brand_Lettering", name_data)
     bpy.context.collection.objects.link(name_text)
     name_text.location = (-0.24, 0.625, 0.85)
-    name_text.rotation_euler = (-math.pi * 0.5, 0.0, 0.0)
+    name_text.rotation_euler = (math.pi * 0.5, 0.0, math.pi)
     name_data.materials.append(mats["blue"])
     set_parent_local(name_text, root)
 
