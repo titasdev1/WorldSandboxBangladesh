@@ -733,35 +733,56 @@ def add_operator_preview(
     # Only use actions imported with this exact roster member. A global action
     # lookup can accidentally bind a previous character's take to the next rig.
     imported_actions = [action for action in bpy.data.actions if action not in actions_before]
+    armatures = [obj for obj in imported if obj.type == "ARMATURE"]
+
+    def canonical_action_name(value: str) -> str:
+        """Remove Blender's duplicate datablock suffix without changing the clip identity."""
+        result = value.lower().strip()
+        suffix = result.rfind(".")
+        if suffix >= 0 and len(result) - suffix == 4 and result[suffix + 1:].isdigit():
+            result = result[:suffix]
+        return result
+
     all_idle_actions = [
         action for action in imported_actions
-        if "idle" in action.name.lower()
+        if "idle" in canonical_action_name(action.name)
     ]
+    # These are gestures, furniture/vehicle actions or non-combat poses, not
+    # safe fallbacks for a standing lobby operator.
     excluded_idle_tokens = (
-        "crouch", "cover", "carry", "aim", "wall", "vehicle",
-        "swim", "sprint", "reload", "injured"
+        "head-load", "sit", "sword", "crouch", "cover", "carry", "aim", "wall",
+        "vehicle", "swim", "sprint", "reload", "injured", "prone", "jump",
+        "climb", "interact", "walk", "run",
     )
     neutral_idle_actions = [
         action for action in all_idle_actions
-        if not any(token in action.name.lower() for token in excluded_idle_tokens)
+        if not any(token in canonical_action_name(action.name) for token in excluded_idle_tokens)
     ]
+    preferred_key = canonical_action_name(preferred_action)
     preferred = next(
-        (
-            action for action in imported_actions
-            if action.name.lower().strip() == preferred_action.lower().strip()
-        ),
+        (action for action in imported_actions
+         if canonical_action_name(action.name) == preferred_key),
         None,
     )
-    if preferred is None:
-        preferred = next(
-            (
-                action for action in neutral_idle_actions
-                if action.name.lower().strip() in {"idle", "standing idle", "unarmed idle"}
-            ),
-            None,
+    idle_priority = (
+        "Rifle idle (low ready)",
+        "Pistol idle (low ready)",
+        "Idle",
+        "Standing idle",
+        "Unarmed idle",
+    )
+    safe_fallback = next(
+        (action for label in idle_priority
+         for action in neutral_idle_actions
+         if canonical_action_name(action.name) == canonical_action_name(label)),
+        None,
+    )
+    selected_action = preferred or safe_fallback
+    if armatures and selected_action is None:
+        raise RuntimeError(
+            f"PREVIEW_ANIMATION_GATE: no approved standing idle clip found in {glb_path.name}; "
+            "refusing to render a T-pose or an unrelated gesture."
         )
-    selected_action = preferred or (neutral_idle_actions[0] if neutral_idle_actions else None)
-    armatures = [obj for obj in imported if obj.type == "ARMATURE"]
     if armatures and selected_action:
         for armature in armatures:
             armature.animation_data_create()
@@ -773,11 +794,16 @@ def add_operator_preview(
                 animation_data.action = None
                 track = animation_data.nla_tracks.new()
                 track.name = "A_Square_Cinematic_Performance"
+                track.mute = False
                 strip = track.strips.new(selected_action.name, 1, selected_action)
                 source_span = max(1.0, float(selected_action.frame_range[1] - selected_action.frame_range[0]))
                 strip.repeat = max(1.0, (bpy.context.scene.frame_end - bpy.context.scene.frame_start + 1) / source_span)
-                strip.blend_in = min(10.0, source_span * 0.12)
-                strip.blend_out = min(10.0, source_span * 0.12)
+                strip.blend_type = "REPLACE"
+                strip.influence = 1.0
+                # No fade from the imported bind/T-pose: the first delivered
+                # frame must already have a deliberate operator silhouette.
+                strip.blend_in = 0.0
+                strip.blend_out = 0.0
             except (AttributeError, TypeError, RuntimeError) as exc:
                 print(f"OPERATOR_PREVIEW_ANIMATION_WARNING: {exc}")
                 try:
@@ -853,9 +879,15 @@ def animate_camera_path(
     obj.rotation_mode = "QUATERNION"
     for frame, location, target in keys:
         obj.location = location
-        obj.rotation_quaternion = (Vector(target) - Vector(location)).to_track_quat("-Z", "Y")
+        direction = Vector(target) - Vector(location)
+        obj.rotation_quaternion = direction.to_track_quat("-Z", "Y")
         obj.keyframe_insert(data_path="location", frame=frame, group=name)
         obj.keyframe_insert(data_path="rotation_quaternion", frame=frame, group=name)
+        # The camera moves between editorial cuts. Keep the focus plane on the
+        # authored subject instead of retaining the distance from its setup pose.
+        if getattr(obj.data, "dof", None) is not None:
+            obj.data.dof.focus_distance = max(0.1, direction.length)
+            obj.data.keyframe_insert(data_path="dof.focus_distance", frame=frame, group=name)
     if obj.animation_data and obj.animation_data.action:
         obj.animation_data.action.name = name
 
@@ -1804,7 +1836,7 @@ def add_crafted_riverfront_corner_store(
     sign_text = bpy.data.objects.new(name + "_Sign_Lettering", sign_data)
     bpy.context.collection.objects.link(sign_text)
     sign_text.location = (-0.04, front + 0.27, 3.29)
-    sign_text.rotation_euler = (math.pi * 0.5, 0.0, 0.0)
+    sign_text.rotation_euler = (math.pi * 0.5, 0.0, math.pi)
     sign_data.materials.append(mats["cream"])
     set_parent_local(sign_text, root)
 
@@ -3069,30 +3101,39 @@ def build_login(scene: bpy.types.Scene, mats: dict[str, bpy.types.Material], ope
     # has its own lens and subject distance; timeline markers perform real cuts.
     # The camera never tries to show the river, street, launch, actor and title
     # all at once.
-    cam = camera(scene, "Login_Cinematic_Camera", (0.0, 20.0, 7.5), (-4.0, -18.0, 1.2), 42.0)
+    # Start above the Meghna water, looking diagonally across the ghat into
+    # the inhabited shopfronts. The previous camera sat on the land side of
+    # the buildings and looked through a nearby rear wall.
+    cam = camera(scene, "Login_Cinematic_Camera", (12.0, -29.0, 7.2), (0.0, -10.7, 2.0), 35.0)
     animate_camera_path(cam, "Login_Riverfront_Establishing_Move", [
-        (1, (13.0, -7.8, 5.2), (6.0, -22.0, 0.1)),
-        (58, (10.5, -8.6, 4.6), (6.8, -22.5, 0.05)),
+        (1, (13.0, -29.0, 7.2), (0.0, -10.7, 2.0)),
+        (58, (10.0, -27.0, 6.4), (-1.0, -10.2, 2.1)),
         (227, (0.0, 20.0, 7.5), (-4.0, -18.0, 1.2)),
         (288, (0.0, 18.0, 6.0), (-1.8, -3.0, 2.0)),
     ])
 
-    cng_cut = camera(scene, "Login_CNG_Street_Portrait_Camera", (-12.4, 10.4, 3.15), (-9.4, 3.3, 1.25), 58.0)
+    # Frame the complete three-wheeler, its local roadway and the street set;
+    # don't crop the vehicle to a close-up of its body panels.
+    cng_cut = camera(scene, "Login_CNG_Street_Portrait_Camera", (-14.5, 12.5, 4.1), (-9.8, 3.3, 1.2), 50.0)
     animate_camera_path(cng_cut, "Login_CNG_Tracking_Pass", [
-        (59, (-12.4, 10.4, 3.15), (-9.4, 3.3, 1.25)),
-        (108, (-8.8, 9.4, 2.85), (-5.2, 3.3, 1.15)),
+        (59, (-14.5, 12.5, 4.1), (-9.8, 3.3, 1.2)),
+        (108, (-8.8, 11.5, 3.8), (-5.2, 3.3, 1.15)),
     ])
 
-    launch_cut = camera(scene, "Login_Launch_Waterline_Camera", (15.2, -8.8, 3.75), (8.6, -17.0, 0.88), 58.0)
+    # Waterline shot lives over the river and follows the moving launch from
+    # its near-side quarter, rather than looking down into the hull.
+    launch_cut = camera(scene, "Login_Launch_Waterline_Camera", (14.5, -25.0, 2.3), (9.4, -17.0, 1.25), 42.0)
     animate_camera_path(launch_cut, "Login_Launch_Tracking_Pass", [
-        (109, (15.2, -8.8, 3.75), (8.6, -17.0, 0.88)),
-        (160, (13.5, -9.6, 3.45), (7.8, -17.0, 0.95)),
+        (109, (14.5, -25.0, 2.3), (9.4, -17.0, 1.25)),
+        (160, (11.5, -23.8, 2.0), (7.8, -17.0, 1.2)),
     ])
 
-    ranger_cut = camera(scene, "Login_Field_Ranger_Portrait_Camera", (-4.7, 12.6, 2.55), (-3.0, 8.0, 1.32), 66.0)
+    # Give the full operator upper-body silhouette breathing room while
+    # retaining a premium medium-long portrait, not a cropped face.
+    ranger_cut = camera(scene, "Login_Field_Ranger_Portrait_Camera", (-5.6, 15.2, 3.0), (-3.0, 8.0, 1.65), 52.0)
     animate_camera_path(ranger_cut, "Login_Field_Ranger_Portrait_Dolly", [
-        (161, (-4.9, 12.9, 2.62), (-3.0, 8.0, 1.34)),
-        (226, (-4.2, 12.2, 2.48), (-3.0, 8.0, 1.34)),
+        (161, (-5.8, 15.2, 3.0), (-3.0, 8.0, 1.65)),
+        (226, (-5.2, 14.5, 2.8), (-3.0, 8.0, 1.65)),
     ])
 
     # Original A-Square delta/river mark: an authored three-tributary motif,
@@ -3188,7 +3229,7 @@ def build_login(scene: bpy.types.Scene, mats: dict[str, bpy.types.Material], ope
     scene.render.filepath = "//login_preview.png"
     operator_preview = add_operator_preview(
         operator_glb, (-3.0, 8.0, 0.05), "Login_Field_Ranger_Preview",
-        "Look around",
+        "Rifle idle (low ready)",
     )
     face_operator_to_camera(operator_preview, ranger_cut)
     return operator_preview
@@ -3204,9 +3245,9 @@ def build_lobby(
     scene["scene_role"] = "A-Square Delta Command — Operator Lobby"
     world_and_lighting(scene, False)
     # Dedicated face/equipment lighting; the operators must read clearly against the hall.
-    add_area_light(scene, "Operator_Hero_Key", (-3.0, -7.0, 8.0), (0.0, 0.0, 1.5), 9200, (1.0, 0.82, 0.66), 7.0)
-    add_area_light(scene, "Operator_Hero_Fill", (6.0, -5.0, 5.0), (0.0, 0.0, 1.5), 5100, (0.48, 0.70, 0.88), 8.5)
-    add_area_light(scene, "Operator_Hero_Rim", (0.0, 8.0, 9.0), (0.0, 0.0, 1.5), 6500, (1.0, 0.55, 0.32), 6.5)
+    add_area_light(scene, "Operator_Hero_Key", (-3.0, -7.0, 8.0), (0.0, 0.0, 1.5), 2800, (1.0, 0.78, 0.60), 7.0)
+    add_area_light(scene, "Operator_Hero_Fill", (6.0, -5.0, 5.0), (0.0, 0.0, 1.5), 850, (0.40, 0.60, 0.78), 8.5)
+    add_area_light(scene, "Operator_Hero_Rim", (0.0, 8.0, 9.0), (0.0, 0.0, 1.5), 1650, (1.0, 0.48, 0.26), 6.5)
     # A river-facing command terminal with a real roof profile, glass curtain wall and structural rhythm.
     box("Command_Terminal_Foundation", (0.0, 0.0, -0.28), (38.0, 25.0, 0.60), mats["dark"], 0.12)
     box("Command_Hall_Interior_Deck", (0.0, 0.0, 0.04), (30.0, 18.0, 0.18), mats["concrete"], 0.04)
@@ -3427,7 +3468,7 @@ def build_lobby(
     previews.append(delta_preview)
     river_preview = add_operator_preview(
         river_operator_glb, (3.35, 0.0, 0.24), "Lobby_River_Scout_Preview",
-        "Look around",
+        "Rifle idle (low ready)",
     )
     river_preview.scale = (0.88, 0.88, 0.88)
     face_operator_to_camera(river_preview, cam)
@@ -3620,9 +3661,15 @@ def render_cut_review_frames(
     original_filepath = scene.render.filepath
     original_percent = scene.render.resolution_percentage
     original_file_format = scene.render.image_settings.file_format
+    eevee = getattr(scene, "eevee", None)
+    original_samples = getattr(eevee, "taa_render_samples", None) if eevee is not None else None
     scene.render.image_settings.file_format = "PNG"
     scene.render.image_settings.color_mode = "RGB"
     scene.render.resolution_percentage = 75
+    # A review contact sheet needs composition/focus evidence, not final-film
+    # sampling cost. The saved Blender master keeps its original sample budget.
+    if eevee is not None and original_samples is not None:
+        eevee.taa_render_samples = 12
     results: list[dict] = []
     try:
         for index, frame in enumerate(frames, start=1):
@@ -3653,6 +3700,8 @@ def render_cut_review_frames(
         scene.render.filepath = original_filepath
         scene.render.resolution_percentage = original_percent
         scene.render.image_settings.file_format = original_file_format
+        if eevee is not None and original_samples is not None:
+            eevee.taa_render_samples = original_samples
     manifest = {
         "sequence": sequence_name,
         "frame_range": [scene.frame_start, scene.frame_end],

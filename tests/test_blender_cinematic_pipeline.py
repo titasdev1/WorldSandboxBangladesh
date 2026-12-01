@@ -57,6 +57,15 @@ class CinematicPipelineRegressionTests(unittest.TestCase):
         self.assertIn("strip.repeat", body)
         self.assertIn("bpy.context.scene.frame_end", body)
         self.assertNotIn("(scene.frame_end", body)
+        self.assertIn("canonical_action_name", body)
+        self.assertIn("preferred_key = canonical_action_name(preferred_action)", body)
+        self.assertLess(body.index("armatures = [obj for obj in imported"), body.index("if armatures and selected_action is None"))
+        self.assertIn('"head-load"', body)
+        self.assertIn("PREVIEW_ANIMATION_GATE", body)
+        self.assertIn('strip.blend_type = "REPLACE"', body)
+        self.assertIn("strip.influence = 1.0", body)
+        self.assertIn("strip.blend_in = 0.0", body)
+        self.assertIn("strip.blend_out = 0.0", body)
 
     def test_live_rig_gate_is_required_for_every_preview_actor(self) -> None:
         body = self.function_text("validate_preview_rigs")
@@ -118,11 +127,32 @@ class CinematicPipelineRegressionTests(unittest.TestCase):
     def test_login_and_lobby_use_distinct_character_performance_choices(self) -> None:
         login = self.function_text("build_login")
         lobby = self.function_text("build_lobby")
-        self.assertIn('"Look around"', login)
+        self.assertIn('"Rifle idle (low ready)"', login)
         self.assertIn('"Rifle idle (low ready)"', lobby)
         self.assertIn('"Pistol idle (low ready)"', lobby)
-        self.assertIn('"Look around"', lobby)
+        self.assertNotIn('"Look around"', login)
+        self.assertNotIn('"Look around"', lobby)
 
+
+    def test_camera_focus_tracks_each_animated_camera_subject(self) -> None:
+        body = self.function_text("animate_camera_path")
+        self.assertIn("direction.length", body)
+        self.assertIn('obj.data.keyframe_insert(data_path="dof.focus_distance"', body)
+
+    def test_login_camera_positions_show_river_vehicle_launch_and_operator(self) -> None:
+        body = self.function_text("build_login")
+        self.assertIn('(13.0, -29.0, 7.2)', body)
+        self.assertIn('(0.0, -10.7, 2.0)', body)
+        self.assertIn('(-14.5, 12.5, 4.1)', body)
+        self.assertIn('(14.5, -25.0, 2.3)', body)
+        self.assertIn('(-5.6, 15.2, 3.0)', body)
+
+    def test_shop_signs_face_the_camera_side_without_mirrored_letters(self) -> None:
+        facade = self.function_text("add_facade_building")
+        hero = self.function_text("add_crafted_riverfront_corner_store")
+        expected_front_orientation = 'sign_text.rotation_euler = (math.pi * 0.5, 0.0, math.pi)'
+        self.assertIn(expected_front_orientation, facade)
+        self.assertIn(expected_front_orientation, hero)
 
     def test_river_surface_is_tessellated_and_has_looped_shape_key_waves(self) -> None:
         body = self.function_text("river_plane")
