@@ -188,6 +188,25 @@ class CinematicPipelineRegressionTests(unittest.TestCase):
         self.assertIn('facial_performance_channels', body)
 
 
+    def test_login_builds_a_hand_sculpted_opposite_meghna_bank(self) -> None:
+        body = self.function_text("add_far_meghna_bank")
+        self.assertIn("columns = 81", body)
+        self.assertIn("rows = 8", body)
+        self.assertIn("bank_profile", body)
+        self.assertIn("Meghna_Opposite_Bank_Hand_Placed_Reed_Blade_Mesh", body)
+        self.assertIn("Meghna_Opposite_Bank_Tree_", body)
+        login = self.function_text("build_login")
+        self.assertIn("opposite_bank_report = add_far_meghna_bank(mats)", login)
+        self.assertIn('"meghna_opposite_bank_report"', login)
+
+    def test_river_establishing_camera_clears_roofline_and_launch_cut_tracks_hull_laterally(self) -> None:
+        login = self.function_text("build_login")
+        self.assertIn('(28.0, 18.0, 58.0)', login)
+        self.assertIn('(-4.0, -23.0, -0.15)', login)
+        self.assertIn('(-20.0, -27.0, 3.6)', login)
+        self.assertIn('(8.5, -17.0, 1.15)', login)
+        self.assertNotIn('(12.0, -29.0, 7.2)', login)
+
     def test_river_surface_is_tessellated_and_has_looped_shape_key_waves(self) -> None:
         body = self.function_text("river_plane")
         self.assertIn("mesh.from_pydata", body)
