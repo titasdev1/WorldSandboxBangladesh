@@ -193,6 +193,7 @@ class CinematicPipelineRegressionTests(unittest.TestCase):
         self.assertIn("columns = 81", body)
         self.assertIn("rows = 8", body)
         self.assertIn("bank_profile", body)
+        self.assertIn("faces.append((a, d, c, b))", body)
         self.assertIn("Meghna_Opposite_Bank_Hand_Placed_Reed_Blade_Mesh", body)
         self.assertIn("Meghna_Opposite_Bank_Tree_", body)
         login = self.function_text("build_login")
@@ -203,8 +204,9 @@ class CinematicPipelineRegressionTests(unittest.TestCase):
         login = self.function_text("build_login")
         self.assertIn('(28.0, 18.0, 58.0)', login)
         self.assertIn('(-4.0, -23.0, -0.15)', login)
-        self.assertIn('(-20.0, -27.0, 3.6)', login)
-        self.assertIn('(8.5, -17.0, 1.15)', login)
+        self.assertIn('(14.5, -32.0, 3.0)', login)
+        self.assertIn('(9.2, -24.5, 1.15)', login)
+        self.assertIn('add_handcrafted_launch("River_Launch_Hero", 7.0, -24.5, 0.10, mats)', login)
         self.assertNotIn('(12.0, -29.0, 7.2)', login)
 
     def test_river_surface_is_tessellated_and_has_looped_shape_key_waves(self) -> None:
