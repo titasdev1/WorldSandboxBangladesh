@@ -2,7 +2,7 @@ name: A-Square Blender cinematic build check
 
 on:
   push:
-    branches: [main]
+    branches: [main, art/character-isolation-diagnostic]
     paths:
       - "cinematics/blender/**"
       - ".github/workflows/asquare-cinematic-build-check.yml"
@@ -136,6 +136,7 @@ jobs:
           test -s A-Square-Cinematic-Review/review_frame_0001.png
           test -s A-Square-Cinematic-Review/review_frame_0360.png
           test -s A-Square-Cinematic-Review/review_frame_0720.png
+          test -s A-Square-Cinematic-Review/character_isolated_review.png
           python - <<'PY'
           import json
           from pathlib import Path
@@ -143,6 +144,11 @@ jobs:
           assert r.get("delivery_fps")==60, r
           assert r.get("delivery_frames")==720, r
           assert r.get("build_only") is True, r
+          diagnostic = r.get("character_diagnostic", {})
+          assert diagnostic.get("body_vertices", 0) > 1000, diagnostic
+          assert diagnostic.get("rig_bones", 0) >= 50, diagnostic
+          assert diagnostic.get("rig_bound_mesh_count", 0) >= 1, diagnostic
+          assert diagnostic.get("image") == "character_isolated_review.png", diagnostic
           print(json.dumps(r, indent=2))
           PY
 
