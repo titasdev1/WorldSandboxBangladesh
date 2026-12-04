@@ -94,7 +94,7 @@ Construct is useful for named, measured, modular props, mechanical joints, assem
 ### Craft Anything — not a 3D art/texture tool
 
 Upstream: https://github.com/storytold/craft-anything  
-The inspected repository is a software reverse-engineering / recreation workbench, not a mesh sculptor, PBR painter, rigging system or Blender authoring extension. Do not add it to the A-Square art pipeline just because of its name.
+The inspected repository is primarily a software reverse-engineering / clean-room recreation workbench for websites, apps and games, not a dedicated mesh sculptor, PBR painter, rigging system or Blender authoring extension. Its README also lists opt-in generated 3D models through fal.ai using the user's own key. That is a separate AI-generation route, not a replacement for hand-authored sculpting, garment construction, retopology, PBR texture painting or character rigging. Do not add it to the canonical character art pipeline just because of its name.
 
 ## Character production sequence
 
