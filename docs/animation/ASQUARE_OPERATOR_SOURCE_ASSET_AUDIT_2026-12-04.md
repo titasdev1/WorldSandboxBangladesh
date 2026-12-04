@@ -61,7 +61,9 @@ Official app: https://getartcraft.com/apps/texturecraft
 Browser app: https://app.getartcraft.com/  
 License: MIT OR Apache-2.0.
 
-The official project documentation lists GLB/glTF, FBX, COLLADA, USD, Alembic, OBJ, PLY and STL import; 8/16/32-bit texture export; layer-based PBR painting, masks, mesh-map baking and material export. It also documents CLI, JSON control-channel and MCP automation. The browser/WebAssembly app can be launched without an account but requires a modern browser with WebGPU or WebGL2. Its project files are local; do not assume cloud sync.
+The official project documentation lists GLB/glTF, FBX, COLLADA, USD, Alembic, OBJ, PLY and STL import; 8/16/32-bit texture export; layer-based PBR painting, masks, mesh-map baking and material export. It also documents CLI, JSON control-channel and MCP automation. A standalone WebAssembly static-site ZIP is published for self-hosting; it requires a modern browser with WebGPU or WebGL2. The generic ArtCraft launcher URL is a different suite landing page and is not a verified guest TextureCraft editor. A live browser attempt through that launcher reached a sign-in gate and did not import the local file. The exact TextureCraft static web build has not been installed or launched in this ChatGPT session. Its project files are local; do not assume cloud sync.
+
+The TextureCraft AI-agent guide documents the texturecraft-cli mcp command with explicit --read-root / --write-root paths, and a bridge to a running desktop app via --control. That is a real automation interface, but it needs the TextureCraft executable and an MCP client connection. This ChatGPT session does not currently have a TextureCraft MCP endpoint connected. Therefore no texture repaint, bake or .tcraft project has yet been produced here.
 
 Use it after semantic surface zones are understood. Rebuild clean PBR layers and masks for skin, cloth, leather, rubber, metal and hair. Bake AO, curvature, thickness and normal detail after a clean bake cage/retopology is available. Do not simply paint a new global colour over the old crowded atlas and call the character complete.
 
