@@ -6,6 +6,10 @@ The canonical project is this repository. It has two linked deliverables: (1) th
 
 Read **PRODUCTION_MASTER_DIRECTIVE.md** and **MAP_PIPELINE.md** before substantial work. Real OSM geometry is not photorealistic imagery; use verified licensed imagery where available, preserve Bangla place identity, keep each building distinct, and never label a generated or inferred exterior as a 100% real-world replica.
 
+## Current development strategy (2026-12-17)
+
+See [A-Square Game Flow, Systems-First Development and Replaceable-Asset Master Plan](docs/ASQUARE_GAME_FLOW_AND_SYSTEMS_FIRST_MASTER_PLAN_2026-12-17.md). This records the current strategy: build complete gameplay, story, mission, world, UI and cinematic logic with replaceable lightweight proxies first; defer expensive final asset production and rendering until suitable compute is available. It is a planning record, not a completion claim.
+
 ## Production contract
 
 Read **PRODUCTION_MASTER_DIRECTIVE.md** before making substantial development changes. It defines the production rules for real models/assets/animation/audio, gameplay integration, AI, world streaming, performance, testing, Android signing, asset licensing, regression protection, and final release criteria.
