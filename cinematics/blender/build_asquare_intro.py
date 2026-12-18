@@ -1021,6 +1021,137 @@ def gpu_setup(scene):
         else:scene.cycles.device='CPU';R['gpu']='No CUDA/OptiX device exposed; CPU fallback'
     except Exception as e:scene.cycles.device='CPU';R['gpu_setup_error']=repr(e)
 
+
+def render_character_isolated_review(body, rig):
+    """Render the actual rigged hero alone so anatomy/rig failures cannot hide in the set."""
+    scene = bpy.context.scene
+    original_objects = set(bpy.data.objects)
+    original_visibility = {obj: obj.hide_render for obj in bpy.data.objects}
+    original_camera = scene.camera
+    original_world = scene.world
+    original_frame = scene.frame_current
+    original_render = {
+        "engine": scene.render.engine, "resolution_x": scene.render.resolution_x,
+        "resolution_y": scene.render.resolution_y, "resolution_percentage": scene.render.resolution_percentage,
+        "filepath": scene.render.filepath, "film_transparent": scene.render.film_transparent,
+        "motion_blur": scene.render.use_motion_blur, "samples": scene.cycles.samples,
+        "denoise": scene.cycles.use_denoising, "device": scene.cycles.device,
+    }
+    actor_objects = {body, rig}
+    actor_objects.update(obj for obj in bpy.data.objects if obj.parent == rig)
+    temporary_world = None
+    output = OUT / "character_isolated_review.png"
+
+    def aimed_rotation(origin, target):
+        return (Vector(target) - Vector(origin)).to_track_quat("-Z", "Y").to_euler()
+
+    def area_light(name, location, target, energy, color, size):
+        data = bpy.data.lights.new(name, "AREA")
+        data.energy = energy
+        data.color = color
+        data.shape = "DISK"
+        data.size = size
+        obj = bpy.data.objects.new(name, data)
+        scene.collection.objects.link(obj)
+        obj.location = location
+        obj.rotation_euler = aimed_rotation(location, target)
+        return obj
+
+    try:
+        for obj in bpy.data.objects:
+            obj.hide_render = obj not in actor_objects
+        for obj in actor_objects:
+            obj.hide_render = False
+
+        camera_data = bpy.data.cameras.new("ASQ diagnostic | full-body 55mm")
+        camera = bpy.data.objects.new("ASQ diagnostic | full-body camera", camera_data)
+        scene.collection.objects.link(camera)
+        camera.location = (1.65, -5.6, 1.88)
+        camera_data.lens = 55
+        camera.rotation_euler = aimed_rotation(camera.location, (0.0, 0.0, 0.82))
+        scene.camera = camera
+
+        bpy.ops.mesh.primitive_plane_add(size=5.0, location=(0.0, 0.0, -0.015))
+        floor = bpy.context.object
+        floor.name = "ASQ diagnostic | neutral grounding plane"
+        floor.data.materials.append(M["concrete"])
+
+        area_light("ASQ diagnostic | soft key", (-2.8, -3.2, 3.9), (0.0, 0.0, 0.9), 1150, (1.0, 0.86, 0.72), 3.2)
+        area_light("ASQ diagnostic | cool fill", (3.0, -2.0, 2.2), (0.0, 0.0, 0.9), 700, (0.62, 0.78, 1.0), 3.0)
+        area_light("ASQ diagnostic | rim", (0.0, 2.4, 3.0), (0.0, 0.0, 1.0), 950, (0.42, 0.68, 1.0), 2.0)
+
+        temporary_world = bpy.data.worlds.new("ASQ diagnostic | neutral studio")
+        temporary_world.use_nodes = True
+        background = temporary_world.node_tree.nodes.get("Background")
+        background.inputs["Color"].default_value = (0.055, 0.065, 0.078, 1.0)
+        background.inputs["Strength"].default_value = 0.45
+        scene.world = temporary_world
+
+        scene.render.engine = "CYCLES"
+        scene.cycles.device = "CPU"
+        scene.cycles.samples = max(16, int(os.getenv("ASQ_CHARACTER_REVIEW_SAMPLES", "24")))
+        scene.cycles.use_denoising = True
+        scene.render.resolution_x = 900
+        scene.render.resolution_y = 1200
+        scene.render.resolution_percentage = 100
+        scene.render.film_transparent = False
+        scene.render.use_motion_blur = False
+        scene.render.image_settings.file_format = "PNG"
+        scene.render.image_settings.color_mode = "RGBA"
+        scene.render.image_settings.color_depth = "8"
+        scene.frame_set(max(1, FINAL_FRAMES - 24))
+        scene.render.filepath = str(output)
+        bpy.ops.render.render(write_still=True)
+
+        armature_modifiers = [
+            modifier.object.name for modifier in body.modifiers
+            if modifier.type == "ARMATURE" and modifier.object is not None
+        ]
+        R["character_diagnostic"] = {
+            "image": output.name,
+            "purpose": "isolated anatomy, wardrobe, rig and silhouette review; not an approved final character",
+            "pose_frame": scene.frame_current,
+            "body_vertices": len(body.data.vertices),
+            "body_polygons": len(body.data.polygons),
+            "body_vertex_groups": len(body.vertex_groups),
+            "body_armature_modifier_targets": armature_modifiers,
+            "body_dimensions_m": [round(value, 4) for value in body.dimensions],
+            "rig_bones": len(rig.data.bones),
+            "rig_bound_object_count": len(actor_objects),
+            "rig_bound_mesh_count": sum(1 for obj in actor_objects if obj.type == "MESH"),
+            "render_resolution": "900x1200",
+            "render_samples": scene.cycles.samples,
+        }
+        print("ASQUARE_CHARACTER_DIAGNOSTIC=" + json.dumps(R["character_diagnostic"]), flush=True)
+    finally:
+        scene.camera = original_camera
+        scene.world = original_world
+        for obj, hidden in original_visibility.items():
+            if obj.name in bpy.data.objects:
+                obj.hide_render = hidden
+        for obj in list(bpy.data.objects):
+            if obj not in original_objects:
+                bpy.data.objects.remove(obj, do_unlink=True)
+        for datablock in list(bpy.data.cameras):
+            if datablock.name.startswith("ASQ diagnostic |"):
+                bpy.data.cameras.remove(datablock)
+        for datablock in list(bpy.data.lights):
+            if datablock.name.startswith("ASQ diagnostic |"):
+                bpy.data.lights.remove(datablock)
+        if temporary_world is not None and temporary_world.users == 0:
+            bpy.data.worlds.remove(temporary_world)
+        scene.render.engine = original_render["engine"]
+        scene.render.resolution_x = original_render["resolution_x"]
+        scene.render.resolution_y = original_render["resolution_y"]
+        scene.render.resolution_percentage = original_render["resolution_percentage"]
+        scene.render.filepath = original_render["filepath"]
+        scene.render.film_transparent = original_render["film_transparent"]
+        scene.render.use_motion_blur = original_render["motion_blur"]
+        scene.cycles.samples = original_render["samples"]
+        scene.cycles.use_denoising = original_render["denoise"]
+        scene.cycles.device = original_render["device"]
+        scene.frame_set(original_frame)
+
 def main():
     t=time.time();bpy.ops.object.select_all(action='SELECT');bpy.ops.object.delete(use_global=False)
     for m in list(bpy.data.materials):bpy.data.materials.remove(m)
@@ -1074,6 +1205,7 @@ def main():
             s.render.filepath=str(OUT/f'review_frame_{sample_frame:04d}.png')
             bpy.ops.render.render(write_still=True)
         R['review_stills']=samples
+        render_character_isolated_review(body, rig)
         (OUT/'scene_build_report.json').write_text(json.dumps(R,indent=2))
     if os.getenv('ASQ_BUILD_ONLY','0')=='1':
         R['build_only']=True
