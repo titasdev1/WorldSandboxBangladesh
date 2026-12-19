@@ -41,6 +41,11 @@ A separate creative track starts from a clean slate and designs the complete pla
 - [Fresh Cycle B revision log, counts 0021–0040](docs/ASQUARE_STORY_SCENE_REVIEW_LOG_CYCLE_B_COUNTS_0021_0040_2026-12-19.md)
 - The 40 Missions-mode missions are the central story campaign. JibonJatra's Deshi and Vice City-/GTA-style urban mission families are separate open-world content, not counted among those 40.
 
+## Mission 01 — full scene treatment (Draft 07, 2026-12-19)
+
+- [Mission 01: Two Addresses — Full Scene Treatment](docs/ASQUARE_MISSION_01_TWO_ADDRESSES_FULL_SCENE_TREATMENT_DRAFT_07_2026-12-19.md): seven playable scenes, dialogue intentions, controls, atlas permissions, failure/recovery logic, Mission 02 handoff and acceptance tests.
+- [Fresh Cycle B revisions, counts 0111–0120](docs/ASQUARE_STORY_SCENE_REVIEW_LOG_CYCLE_B_COUNTS_0111_0120_2026-12-19.md)
+
 ## Central story and first five Missions-mode missions — Draft 06 (2026-12-19)
 
 - [Story, Atlas System and Missions 01–05 — Draft 06](docs/ASQUARE_STORY_AND_MISSIONS_01_05_DEEP_DEVELOPMENT_DRAFT_06_2026-12-19.md): expands the provisional premise, defines the consent-controlled atlas, fictional stakeholder conflict, opening beat sheet and first five connected Missions-mode missions at sequence level.
