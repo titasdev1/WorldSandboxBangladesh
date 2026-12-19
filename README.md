@@ -39,7 +39,7 @@ A separate creative track starts from a clean slate and designs the complete pla
 - [Story, Scene and Mission Architecture — Draft 03](docs/ASQUARE_STORY_SCENE_AND_MISSION_ARCHITECTURE_DRAFT_03_2026-12-19.md): separates the JibonJatra long-form campaign, Deshi missions, Vice City-/GTA-style urban missions, and the separate Missions mode with 40 authored signature missions; expands the opening and full scene-production workflow.
 - [Fresh Cycle B revision log, counts 0001–0020](docs/ASQUARE_STORY_SCENE_1000_COUNT_REVIEW_LOG_CYCLE_B_2026-12-19.md)
 - [Fresh Cycle B revision log, counts 0021–0040](docs/ASQUARE_STORY_SCENE_REVIEW_LOG_CYCLE_B_COUNTS_0021_0040_2026-12-19.md)
-- The 40 Missions-mode entries are separate from JibonJatra's 40–50 main-story planning target and from Deshi procedural jobs/catalogues.
+- The 40 Missions-mode missions are the central story campaign. JibonJatra's Deshi and Vice City-/GTA-style urban mission families are separate open-world content, not counted among those 40.
 
 Read **PRODUCTION_MASTER_DIRECTIVE.md** before making substantial development changes. It defines the production rules for real models/assets/animation/audio, gameplay integration, AI, world streaming, performance, testing, Android signing, asset licensing, regression protection, and final release criteria.
 
