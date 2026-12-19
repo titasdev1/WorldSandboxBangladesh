@@ -15,6 +15,12 @@ See [A-Square Game Flow, Systems-First Development and Replaceable-Asset Master 
 - [Player Experience Flow — Draft 01](docs/ASQUARE_PLAYER_EXPERIENCE_FLOW_DRAFT_2026-12-18.md): concise player-visible journey from trailer and first launch through the three experience families, missions/matches, campaign ending, post-game and exit.
 - [1,000-Point Player-Flow Review Register](docs/ASQUARE_1000_POINT_PLAYER_FLOW_REVIEW_REGISTER_2026-12-18.md): exactly 1,000 distinct numbered design-review checkpoints. These are planning questions, not a claim of 1,000 playtests.
 
+## Iterative player-flow work (2026-12-19)
+
+- [Actual Iterative Player-Flow Revision Log](docs/ASQUARE_ITERATIVE_PLAYER_FLOW_REVISION_LOG_2026-12-19.md): 73 completed cumulative editorial passes, each with a research revisit, weakness, concrete rewrite, check and comparison. This is a partial record, not 1,000 completed rounds.
+- [Player Experience Flow — Draft 02](docs/ASQUARE_PLAYER_EXPERIENCE_FLOW_DRAFT_02_2026-12-19.md): reconstructed player journey after those passes.
+- The prior 1,000-point review register is a checklist only; it does not count as the requested iterative rewriting process.
+
 ## Production contract
 
 Read **PRODUCTION_MASTER_DIRECTIVE.md** before making substantial development changes. It defines the production rules for real models/assets/animation/audio, gameplay integration, AI, world streaming, performance, testing, Android signing, asset licensing, regression protection, and final release criteria.
