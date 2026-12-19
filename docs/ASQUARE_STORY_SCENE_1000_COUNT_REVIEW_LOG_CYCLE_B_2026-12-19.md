@@ -270,89 +270,11 @@ There is no additional 40–50-mission central campaign. JibonJatra's existing g
 - **JibonJatra Vice City-/GTA-style urban missions:** a separate high-stakes city open-world mission family.
 - **Strikefront and Greenwake:** distinct experience families.
 
-There is no additional 40–50-mission central campaign. Deshi generated jobs and JibonJatra side-mission catalogues remain separate open-world activities and do not count toward the 40.
+There is no additional 40–50-mission central campaign. JibonJatra's generated Deshi jobs and other side-mission catalogues are separate open-world activities and do not count toward the central 40.
 
-## Full player journey and long-form writing hierarchy
-## A. The player's journey, from download to the first playable minute
+## Full player journey and long-form story development
+The player journey remains discovery/download → first launch → original opening event → playable prologue → Missions mode's central 40-mission story → JibonJatra open-world life and its two mission families → Strikefront/Greenwake → finale/post-game → save and return.
 
-The store page tells the truth about the game, hardware, size and available content. The base install includes the first playable sequence and the minimum starting world. On first launch the game validates actual files, restores or creates a profile, and asks for language, subtitle, controls and accessibility settings. The player then enters an authored opening event. No long account form, fake loading percentage, empty online population or static logo screen should stand between the player and the experience.
+The 40-mission story must be developed as premise → world rules → protagonist/cast → causal plot → acts → chapters → each mission's plot → sequences → full scenes → dialogue/performance → camera/audio/gameplay → prototype/animatic → final production and QA.
 
-## B. Opening film and first playable scene — a production brief, not a random montage
-
-The opening must be designed after the premise is chosen, but its formal requirements are now clear:
-
-1. **Sound before explanation.** Introduce a distinctive A-Square sound signature before showing a broad establishing shot. Use locally researched ambience, spatial depth and a carefully composed musical idea.
-2. **A specific human situation.** Begin with a particular event already in progress. The scene must give the audience a person to observe and a question to ask.
-3. **Cause-and-effect camera path.** Every shot or camera movement reveals information, follows an action or changes the audience's understanding. No disconnected beauty montage.
-4. **A signature disruption.** The ordinary situation changes in a surprising but understandable way. Its physical, social and emotional consequences create the first objective.
-5. **Early player agency.** Give control back at the moment the player can affect the event. The first control lesson should be needed by the scene.
-6. **Playable cinematic escalation.** Build pressure through clear phases. Use camera choreography, character performance, environmental reaction, sound and music to amplify what the player is doing.
-7. **Earned identity reveal.** The A-SQUARE title is staged as the culmination of the opening's original visual/audio motif—not a flat title card over random scenery.
-8. **Seamless continuation.** The title's final sound/image transitions into the actual game state, first safe objective and next story lead.
-
-A working production idea is **The Unbroken Consequence**: an ordinary Shariatpur event is followed through a continuous chain of human actions until one disruption makes the player responsible for what happens next. This is a scene-form proposal, not the final plot or a locked opening script.
-
-## C. JibonJatra — three layers inside one world
-
-### 1. Main story campaign
-This is the continuous long-form narrative, with the prior 40–50 substantial main-story missions remaining a planning target. Its structure is built from premise → story bible → acts → chapter arcs → missions → sequences → scenes → dialogue and performance scripts. The user should be able to follow one dramatic golden thread while optional exploration remains available.
-
-### 2. Deshi open-world missions
-These arise from Bangladeshi life and specific people/places: family and neighbourhood situations, local transport, market life, work, festivals and public events, rescue, conflict, investigation and unexpected personal stories. They must be grounded in researched local details and avoid caricature.
-
-### 3. Vice City-/GTA-style urban missions
-These are the higher-stakes urban mission family: criminal and business networks, pursuit, infiltration, heists where appropriate, dangerous negotiations, investigations and large cinematic action. They live in JibonJatra's open world and obey its shared world rules. They take inspiration from the genre's freedom and escalation, not another game's plot or map.
-
-Existing procedural Deshi job variants and side-mission catalogues can support world activity, but never substitute for authored campaign or signature missions.
-
-## D. Missions mode — exactly 40 signature authored missions
-
-This is a separate mode, not a synonym for JibonJatra side missions or the main campaign. It is a curated set of 40 premium mission experiences. Every entry must have:
-- A unique premise and dramatic hook.
-- A distinct location identity and cast.
-- A core mechanic / player verb that makes this mission different.
-- A clear escalation and a meaningful reversal or discovery.
-- A signature playable set piece.
-- A memorable emotional or dramatic payoff.
-- A satisfying ending, reward and honest replay/mastery option.
-
-No mission is accepted because the count needs filling. Two missions that produce the same player memory are not distinct enough. The framing story or anthology link for the full 40 is intentionally not locked until all concepts have been tested for originality and coherence.
-
-## E. Strikefront and Greenwake
-
-Strikefront keeps combat training, loadout, deployment, objective, result and progression in its own rhythm. Greenwake has its own adventure premise, cast, exploration/traversal language and chapter payoffs. Both may contain references to wider A-Square themes but neither should be required to understand the other's core story.
-
-## F. Long-form story production hierarchy
-
-The campaign will be built in layers, never compressed into a short summary:
-1. Premise and central dramatic question.
-2. World rules, themes and tone.
-3. Protagonist's external goal, inner conflict and personal destination.
-4. Core cast, opposing forces and independent motives.
-5. Full cause-and-effect plot and timeline.
-6. Act and chapter outlines.
-7. Main-story mission cards (target scale 40–50, subject to quality).
-8. Mission-by-mission plot and character changes.
-9. Sequence-by-sequence scene lists.
-10. Full scene scripts: action, dialogue, camera, performance, audio, gameplay, consequences, transitions and recovery.
-11. Cinematic/storyboard/animatic and playable blockout.
-12. Final animation, art, lighting, VFX, sound, music, integration and QA.
-
-A short premise is only the seed; it is never the final story deliverable.
-
-## G. Scene approval card
-
-Every substantial scene must record:
-- Scene purpose and what changes.
-- Point of view and whose knowledge is limited.
-- Location and locally specific details.
-- Player objective and controls.
-- Action/blocking and camera movement.
-- Dialogue intent, subtext and performance.
-- Soundscape, music, silence and transition cues.
-- Environmental and systemic reactions.
-- Reveal, choice or consequence.
-- Failure/retry and save recovery.
-- What the next scene inherits.
-- Technical dependencies and QA evidence.
-
+A short synopsis is only a navigation aid, never the full story.
