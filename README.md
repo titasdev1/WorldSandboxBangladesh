@@ -36,7 +36,7 @@ A separate creative track starts from a clean slate and designs the complete pla
 
 ## Current corrected story and mission architecture — Draft 03 (2026-12-19)
 
-- [Story, Scene and Mission Architecture — Draft 03](docs/ASQUARE_STORY_SCENE_AND_MISSION_ARCHITECTURE_DRAFT_03_2026-12-19.md): separates the JibonJatra long-form campaign, Deshi missions, Vice City-/GTA-style urban missions, and the separate Missions mode with 40 authored signature missions; expands the opening and full scene-production workflow.
+- [Story, Scene and Mission Architecture — Draft 03](docs/ASQUARE_STORY_SCENE_AND_MISSION_ARCHITECTURE_DRAFT_03_2026-12-19.md): establishes Missions mode as the central continuous 40-mission story campaign; JibonJatra's Deshi and Vice City-/GTA-style urban missions are separate open-world content.
 - [Fresh Cycle B revision log, counts 0001–0020](docs/ASQUARE_STORY_SCENE_1000_COUNT_REVIEW_LOG_CYCLE_B_2026-12-19.md)
 - [Fresh Cycle B revision log, counts 0021–0040](docs/ASQUARE_STORY_SCENE_REVIEW_LOG_CYCLE_B_COUNTS_0021_0040_2026-12-19.md)
 - The 40 Missions-mode missions are the central story campaign. JibonJatra's Deshi and Vice City-/GTA-style urban mission families are separate open-world content, not counted among those 40.
