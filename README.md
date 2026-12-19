@@ -27,7 +27,12 @@ A separate creative track starts from a clean slate and designs the complete pla
 - [Scene and Story Workflow — Download to Ending, Draft 01](docs/ASQUARE_SCENE_STORY_WORKFLOW_FROM_DOWNLOAD_TO_ENDING_DRAFT_01_2026-12-19.md)
 - [Fresh Scene-Story Iteration Log](docs/ASQUARE_SCENE_STORY_ITERATION_LOG_2026-12-19.md): 12 sequential whole-flow writing/review rounds, each with a research lens, rewrite, quality check and comparison. This is a genuine partial editorial record, not a playtest/build claim or a finished screenplay.
 
-## Production contract
+## Corrected story, opening and mission architecture (2026-12-19)
+
+- [Complete Player Journey and Mission Architecture — Draft 02](docs/ASQUARE_COMPLETE_PLAYER_JOURNEY_AND_MISSION_ARCHITECTURE_DRAFT_02_2026-12-19.md): corrected separation of the JibonJatra main story campaign, its Deshi and Vice City-/GTA-style urban missions, and the separate Missions mode with 40 individually authored signature missions. Also defines the opening sequence and long-form scene-writing pipeline.
+- [Fresh 1,000-Count Story and Scene Revision Log — Cycle B](docs/ASQUARE_STORY_SCENE_1000_COUNT_REVIEW_LOG_CYCLE_B_2026-12-19.md): a new independent sequence; counts 0001–0020 have complete research focus, diagnosis, whole-flow rewrite, check, comparison and improvement decision. Earlier iteration records are not counted in this new series.
+- The earlier [Scene and Story Workflow — Draft 01](docs/ASQUARE_SCENE_STORY_WORKFLOW_FROM_DOWNLOAD_TO_ENDING_DRAFT_01_2026-12-19.md) is superseded for mission architecture; Draft 02 is authoritative for the corrected structure.
+
 
 Read **PRODUCTION_MASTER_DIRECTIVE.md** before making substantial development changes. It defines the production rules for real models/assets/animation/audio, gameplay integration, AI, world streaming, performance, testing, Android signing, asset licensing, regression protection, and final release criteria.
 
