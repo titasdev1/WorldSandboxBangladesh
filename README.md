@@ -41,6 +41,15 @@ A separate creative track starts from a clean slate and designs the complete pla
 - [Fresh Cycle B revision log, counts 0021–0040](docs/ASQUARE_STORY_SCENE_REVIEW_LOG_CYCLE_B_COUNTS_0021_0040_2026-12-19.md)
 - The 40 Missions-mode missions are the central story campaign. JibonJatra's Deshi and Vice City-/GTA-style urban mission families are separate open-world content, not counted among those 40.
 
+## Current story and scene blueprint — Draft 04 (2026-12-19)
+
+- [Story, Scene and Mission Architecture — Draft 04](docs/ASQUARE_STORY_SCENE_AND_MISSION_ARCHITECTURE_DRAFT_04_2026-12-19.md): Missions mode is the central connected 40-mission story; JibonJatra separately contains Deshi and Vice City-/GTA-style urban open-world missions. Includes downloader journey, opening-scene principles, 40-mission structural map, mission/scene packet and production gates.
+- [Fresh Cycle B revisions, counts 0001–0020](docs/ASQUARE_STORY_SCENE_1000_COUNT_REVIEW_LOG_CYCLE_B_2026-12-19.md)
+- [Fresh Cycle B revisions, counts 0021–0040](docs/ASQUARE_STORY_SCENE_REVIEW_LOG_CYCLE_B_COUNTS_0021_0040_2026-12-19.md)
+- [Fresh Cycle B revisions, counts 0041–0050](docs/ASQUARE_STORY_SCENE_REVIEW_LOG_CYCLE_B_COUNTS_0041_0050_2026-12-19.md)
+
+The 40 Missions-mode missions form one continuous central narrative. JibonJatra's Deshi and Vice City-/GTA-style mission families are separate open-world content, not included in the 40.
+
 Read **PRODUCTION_MASTER_DIRECTIVE.md** before making substantial development changes. It defines the production rules for real models/assets/animation/audio, gameplay integration, AI, world streaming, performance, testing, Android signing, asset licensing, regression protection, and final release criteria.
 
 Current systems include a procedural 3D city, third-person player movement, touch movement and camera drag, missions, economy, fare bargaining, traffic prototypes, NPCs, police/wanted, combat prototype, day/night, rain toggle, and save/load foundation. These are development foundations, not a claim that the final game is complete.
