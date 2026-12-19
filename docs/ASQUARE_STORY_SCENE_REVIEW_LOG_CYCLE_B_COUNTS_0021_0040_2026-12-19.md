@@ -1,3 +1,5 @@
+> **AUTHORITATIVE ARCHITECTURE CORRECTION:** Missions mode contains the central, continuous story campaign of exactly 40 connected, individually authored missions. This is the long-form story that needs novel-scale development. JibonJatra separately contains Deshi local-life open-world missions and Vice City-/GTA-style urban open-world missions. There is no second 40–50-mission central campaign. JibonJatra's generated Deshi jobs and side activities do not count toward the central 40.
+
 # A-Square — Fresh Cycle B, Continuation: Counts 0021–0040
 **Date:** 19 December 2026  
 **Sequence:** This continues directly from [Cycle B counts 0001–0020](ASQUARE_STORY_SCENE_1000_COUNT_REVIEW_LOG_CYCLE_B_2026-12-19.md). It is the same fresh series, not a new count reset.
@@ -9,7 +11,7 @@ Each count repeats the requested working pattern: web research lens → analysis
 **Thinking and analysing — count 21:** a logo reveal needs an emotional placement; it must not interrupt the story randomly.  
 **Writing — count 21:**
 
-> A-Square begins with a human event whose emotional meaning is clear before its full cause is known. The player follows its consequences through a specific Shariatpur environment and takes control before the central moment is over. Only after making a meaningful contribution does the scene breathe, allowing its sound and image motif to resolve into the title. The title then hands directly into the next playable beat. JibonJatra contains its continuous campaign, Deshi and Vice City-style urban missions; Missions mode holds 40 separate signature missions; Strikefront and Greenwake remain distinct experiences.
+> A-Square begins with a human event whose emotional meaning is clear before its full cause is known. The player follows its consequences through a specific Shariatpur environment and takes control before the central moment is over. Only after making a meaningful contribution does the scene breathe, allowing its sound and image motif to resolve into the title. The title hands directly into Missions mode's central 40-mission story. JibonJatra separately offers Deshi and Vice City-style open-world missions; Strikefront and Greenwake remain distinct experiences.
 
 **Checking — count 21:** the title follows player participation, but the actual emotional beat must come from the eventual premise.  
 **Analysis and compare — count 21:** Naughty Dog described using the title sequence to create emotional space after a powerful prologue event.  
@@ -75,7 +77,7 @@ Each count repeats the requested working pattern: web research lens → analysis
 **Thinking and analysing — count 27:** optional play can pull the player away from the central emotional promise.  
 **Writing — count 27:**
 
-> JibonJatra's campaign carries a clear emotional thread through a wide world. At every chapter boundary, the player knows what the protagonist wants now, what threatens it and which relationship matters most. Optional discoveries can interrupt the journey, but the story resumes through an in-world lead and an evidence record. Deshi and Vice City-style missions deepen city life without becoming compulsory chapters. Missions mode offers 40 separate premium experiences. Strikefront and Greenwake remain understandable on their own. The finale pays off the campaign's established emotional question.
+> Missions mode's 40-mission central campaign carries a clear emotional thread through the story. At every chapter boundary, the player knows what the protagonist wants, what threatens it and which relationship matters most. Optional JibonJatra discoveries can interrupt the journey, but the central story resumes through an in-world lead and evidence record. Deshi and Vice City-style missions deepen city life without being counted among the central 40. Strikefront and Greenwake remain self-contained. The finale pays off the campaign's established emotional question.
 
 **Checking — count 27:** the emotional thread can be recovered; a useful recap/lead system is required.  
 **Analysis and compare — count 27:** RDR2's developers describe the tension between openness and carefully authored character investment.  
@@ -108,7 +110,7 @@ Each count repeats the requested working pattern: web research lens → analysis
 **Thinking and analysing — count 30:** the 40 missions need a collection-level rhythm as well as individual identities.  
 **Writing — count 30:**
 
-> The 40 Missions-mode entries form a deliberate collection. Their order balances intense and quiet, intimate and expansive, tactical and expressive, familiar and surprising experiences. Each mission has one dominant player experience supported by secondary verbs. The collection's opening teaches its promise, the middle expands expectations and later entries use learned systems in new ways. Its finale should complete the collection's own identity, not feel like an unrelated bonus. The JibonJatra campaign remains a separate long-form narrative.
+> The 40 Missions-mode missions form one continuous campaign, not a disconnected anthology. Their order balances intense and quiet, intimate and expansive, tactical and expressive experiences while maintaining causal story progression. Each mission has its own dominant player experience, but recurring people, clues and consequences connect them. The opening establishes the central question, the middle reinterprets earlier events and the finale pays off the campaign's identity. JibonJatra's Deshi and urban missions remain separate optional open-world content.
 
 **Checking — count 30:** collection rhythm is present; its framing story and exact order should wait until the 40 concepts exist.  
 **Analysis and compare — count 30:** Astro Bot prioritises fresh gameplay ideas and playtesting; Hitman builds replay value from designed spaces and alternate approaches.  
@@ -174,7 +176,7 @@ Each count repeats the requested working pattern: web research lens → analysis
 **Thinking and analysing — count 36:** the hub must reveal multiple experiences without becoming a wall of unrelated tiles.  
 **Writing — count 36:**
 
-> The first hub presents the next meaningful action clearly. Continue enters the JibonJatra campaign; Explore opens its Deshi and Vice City-style urban mission discovery; Missions launches the separate 40-entry signature collection; Strikefront and Greenwake open their own experiences. The active save and mode remain visible. Returning players can continue immediately, change experiences deliberately or download optional content. No feature is shown as live when unavailable, and one mode's plot is not required to understand another's core story.
+> The first hub presents the next meaningful action clearly. Continue enters Missions mode's central 40-mission story; JibonJatra opens its Deshi and Vice City-style urban mission discovery; Strikefront and Greenwake open their own experiences. The active save and mode remain visible. Returning players can continue immediately, change experiences deliberately or download optional content. No feature is shown as live when unavailable, and one separate experience's plot is not required to understand another's core story.
 
 **Checking — count 36:** the hub reflects the architecture; actual mobile navigation still needs testing.  
 **Analysis and compare — count 36:** Rockstar's goal of unifying mission/free-roam play can coexist with clear mode promises at A-Square's hub.  
@@ -218,7 +220,7 @@ Each count repeats the requested working pattern: web research lens → analysis
 **Thinking and analysing — count 40:** the architecture must preserve all mission layers, long-form depth, an original opening and the full downloader-to-ending journey.  
 **Writing — count 40 (reconstructed whole-flow script):**
 
-> A-Square welcomes the player through an original playable event whose sound, camera, human stakes and earned title reveal establish its identity. JibonJatra carries a novel-scale campaign, Deshi local-life missions and Vice City-style urban missions in one coherent world. A separate Missions mode contains 40 premium, individually authored signature missions. Strikefront and Greenwake deliver their own complete experiences. The campaign unfolds through chapters, sequences and fully developed scenes, not a short synopsis. Relationships and choices shape consequences; the climax resolves the central human question. The player then explores a changed world and can return freely.
+> A-Square welcomes the player through an original playable event whose sound, camera, human stakes and earned title reveal establish its identity. Missions mode carries the central, continuous 40-mission story, developed through chapters, sequences and fully realised scenes rather than a short synopsis. JibonJatra contains separate Deshi local-life missions and Vice City-style urban missions in one coherent open world. Strikefront and Greenwake deliver their own complete experiences. Relationships and choices shape consequences across the 40 story missions; the climax resolves the central human question. The player then explores a changed world and can return freely.
 
 **Checking — count 40:** the corrected architecture is consistent across the player journey, mission types, opening and production process.  
 **Analysis and compare — count 40:** the reference set supports a combination of authored identity, player agency, distinct missions, emotional characters and rigorous iteration—not copying.  
@@ -226,31 +228,15 @@ Each count repeats the requested working pattern: web research lens → analysis
 
 ## Reconstructed current workflow after Count 0040
 
-### Three mission layers
-- **JibonJatra main story campaign:** continuous long-form story; prior 40–50 main-mission planning target remains separate.
-- **JibonJatra Deshi missions:** local-life and community stories grounded in Bangladesh.
-- **JibonJatra Vice City-/GTA-style urban missions:** high-stakes city drama with pursuits, investigation, dangerous deals, infiltration, business pressure and action where earned.
-- **Separate Missions mode:** exactly 40 premium, individually authored missions; not generated Deshi jobs, side-mission reskins or campaign chapters.
+- **Missions mode:** the central continuous story campaign told through exactly 40 connected, individually authored missions.
+- **JibonJatra:** separate Deshi/local-life and Vice City-/GTA-style urban open-world mission families.
+- **Strikefront / Greenwake:** distinct experiences.
 
-### Opening: The Unbroken Consequence
-The opening is an event, not a montage. It starts in a specific human situation, introduces an original audio/visual motif, follows a causal camera path, creates a disruption, hands control to the player at a meaningful moment, escalates through playable phases and earns its title reveal. The precise incident depends on the final premise.
+There is no second central 40–50-mission story. JibonJatra's generated Deshi jobs and side activities remain separate.
 
-### Novel-scale writing
-Premise → world rules and themes → protagonist/cast/factions → cause-and-effect plot → acts → chapters → main missions → sequences → scenes → dialogue/performance → camera/audio/gameplay staging → playable prototype/animatic → final production and QA.
+**Opening:** The Unbroken Consequence — an original playable event with a human situation, sound/image motif, disruption, player agency, phased escalation, aftermath and earned title reveal.
 
-### Missions mode
-Each of the 40 has a unique hook, cast, location, core mechanic, escalation, signature set piece, consequence and payoff. The collection must be varied and deliberately paced; the anthology or framing story is a decision to make after the concepts are written.
+**Writing hierarchy:** premise → cast and world rules → causal plot → acts → chapters → 40 connected Missions-mode stories → sequences → scenes → dialogue/performance → camera/audio/gameplay → prototype/animatic → final production and QA.
 
-### Scene-production card
-Record purpose, POV, setting, player objective, core verb, blocking, camera, dialogue intent, face/body performance, sound/music, environmental response, revelation/consequence, recovery/save logic, next-scene inheritance and technical acceptance criteria.
+A synopsis is only a navigation aid, never a substitute for the complete story.
 
-### Research additions in this continuation
-- [The Last of Us opening — PlayStation Blog](https://blog.playstation.com/2023/01/18/a-fathers-love-building-the-last-of-us-episode-1/)
-- [The Last of Us title-sequence interview](https://a.cdnv2.artofthetitle.com/title/the-last-of-us-2013/)
-- [Rockstar / Game Informer — Jason and Lucia relationship](https://gameinformer.com/exclusive-interview/2026/11/19/exclusive-behind-the-romance-rockstar-talks-gtavis-jason-and-lucia)
-- [Hitman 25th anniversary and sandbox mission design](https://www.gamingbible.com/features/hitman-25th-anniversary-io-interactive-interview-403479-20251117)
-- [Ghost of Tsushima — wind and VFX](https://blog.playstation.com/2021/01/12/how-stunning-visual-effects-bring-ghost-of-tsushima-to-life/)
-- [Ghost of Tsushima — sound design](https://www.asoundeffect.com/ghost-of-tsushima-sound/)
-- [Assassin's Creed Odyssey — choices and consequences](https://www.ubisoft.com/en-us/game/assassins-creed/news/75MY4dripXihVfDJRnZcsx/choose-your-own-odyssey)
-
-**Series note:** Cycle B counts 0001–0040 are sequentially recorded across two linked files. They are editorial iterations, not playtests or a claim of completed game implementation.
