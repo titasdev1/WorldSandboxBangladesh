@@ -3,19 +3,22 @@
 **Date opened:** 19 December 2026  
 **Scope:** the entire downloader-to-ending experience, the opening film and first playable sequence, the long-form JibonJatra story campaign, JibonJatra's two open-world mission families, the separate 40-mission Missions mode, Strikefront, Greenwake, post-game and return.
 
-This log records a new, separate sequence of whole-flow revisions. Every count has a research focus, a diagnosis, a newly written version of the whole experience, a check, a comparison with an actual game/developer design lesson, and an improvement decision. This is editorial writing and research, not a claim of physical playtests, shipped features or 1,000 fresh searches performed.
+This log records a new, separate sequence of whole-flow revisions.
+
+> **AUTHORITATIVE ARCHITECTURE CORRECTION:** Missions mode contains the central, continuous story campaign of exactly 40 connected, individually authored missions. This is the long-form story that needs novel-scale development. JibonJatra separately contains Deshi local-life open-world missions and Vice City-/GTA-style urban open-world missions. There is no second 40–50-mission central campaign. JibonJatra's generated Deshi jobs and side activities do not count toward the central 40.
+
+ Every count has a research focus, a diagnosis, a newly written version of the whole experience, a check, a comparison with an actual game/developer design lesson, and an improvement decision. This is editorial writing and research, not a claim of physical playtests, shipped features or 1,000 fresh searches performed.
 
 The web research in this batch was gathered in grouped searches, then revisited individually through the numbered lenses below. Links are supplied so the design basis can be inspected. A reference is a lesson to test against A-Square, never permission to copy another game's characters, plot, set pieces, assets or identity.
 
-## The corrected product/story architecture
+## Corrected product/story architecture
 
-There are three separate mission layers. They must never be merged in the writing:
+- **Missions mode:** central story campaign of exactly 40 connected, individually authored missions, with novel-scale depth, recurring characters, setups, reversals, consequences and a complete finale.
+- **JibonJatra Deshi missions:** separate local-life open-world mission family.
+- **JibonJatra Vice City-/GTA-style urban missions:** separate high-stakes city open-world mission family.
+- **Strikefront and Greenwake:** distinct experience families.
 
-1. **JibonJatra main story campaign:** the continuous long-form narrative. The earlier 40–50 main-story-mission planning target remains a separate planning target; the actual length must serve the story.
-2. **JibonJatra open-world missions:** two distinct families—Deshi missions rooted in Bangladeshi people, work, transport, community and local life; and Vice City-/GTA-style urban missions with high-stakes city situations, criminal/action drama, investigations, pursuits, businesses and other authored urban experiences. These belong inside the living JibonJatra world.
-3. **Missions mode:** a separate mode containing exactly 40 individually authored, premium-quality signature missions. They are not procedural jobs, not the Deshi catalogue, not the JibonJatra story campaign and not 40 reskins of one mission. Each must deliver a distinctive story situation, playable identity, set piece and payoff. The exact anthology/connecting-story wrapper is a later story decision, not something to invent silently now.
-
-The current project already has a Deshi 4,000-job mission system and a separate Deshi side-mission catalogue in open development. Generated job variants are useful world activity, but they do not count as the 40 authored Missions-mode experiences.
+There is no additional 40–50-mission central campaign. JibonJatra's existing generated Deshi jobs and side-mission catalogue are separate open-world activity, not part of the 40 central story missions.
 
 ## Count 0001
 
@@ -23,7 +26,7 @@ The current project already has a Deshi 4,000-job mission system and a separate 
 **Thinking and analysing — count 1:** the earlier structure omitted the Missions mode and conflated three different types of mission. That is a structural error, not a wording problem.  
 **Writing — count 1 (whole player journey):**
 
-> A-Square begins with a playable dramatic event, not a landscape montage. After an honest install and profile setup, the player enters Shariatpur and discovers the opening story through action. JibonJatra contains a long-form campaign plus Deshi and Vice City-style urban missions. A separate Missions mode presents 40 curated, individually authored signature missions. Strikefront delivers its own combat modes; Greenwake delivers its own adventure chapters. Every experience has a clear identity, authored scenes and consequences. The campaign builds across substantial chapters toward an earned climax; the ending changes the world, saves progress and leaves the player free to return.
+> A-Square begins with an original playable dramatic event, not a landscape montage. After honest installation and profile setup, the player enters the opening story through action. Missions mode carries the central continuous 40-mission story, developed with novel-scale character and scene depth. JibonJatra separately offers Deshi local-life missions and Vice City-/GTA-style urban missions inside its open world. Strikefront and Greenwake deliver their own experiences. Relationships, discoveries and consequences connect the 40 story missions toward an earned climax; the ending resolves the central conflict and leaves the player free to return.
 
 **Checking — count 1:** the three mission layers are now named and separate; the opening is still only a promise, not a scene plan.  
 **Analysis and compare — count 1:** GTA VI's mission philosophy supports continuity between free roam and story, but does not justify collapsing a separately curated mission mode into JibonJatra.  
@@ -35,7 +38,7 @@ The current project already has a Deshi 4,000-job mission system and a separate 
 **Thinking and analysing — count 2:** saying "40 premium missions" is still superficial unless each mission is authored as its own experience and cannot be replaced by a repeatable task.  
 **Writing — count 2:**
 
-> From the main hub, Missions mode opens a curated collection of 40 signature missions. Each begins with a distinct premise, introduces its own people and stakes, and teaches its central mechanic through the situation itself. Missions vary in tone, pace, location and player skill; one is not a cosmetic variation of another. The mode tracks completion, mastery and replay options honestly. JibonJatra remains separate: its Deshi missions and GTA-style city missions arise from the open world and its people. The long-form campaign is separate again, with recurring characters and a continuous cause-and-effect story.
+> From the main hub, Missions mode opens the central story: 40 connected, individually authored missions. Each has a distinct dramatic purpose, location identity and gameplay signature, while recurring characters, clues and consequences carry the same narrative forward. The missions vary in tone and pace without becoming disconnected anthology episodes. JibonJatra separately offers Deshi and GTA-style urban missions arising from its open world and people.
 
 **Checking — count 2:** a clear mode identity now exists; replayability cannot be allowed to turn 40 authored missions into score-attack templates only.  
 **Analysis and compare — count 2:** Rockstar's open systems encourage experimentation, while Astro Bot's team describes prototyping and playtesting new gameplay ideas before art refinement. The 40 missions need authored identity first, then refinement.  
@@ -59,7 +62,7 @@ The current project already has a Deshi 4,000-job mission system and a separate 
 **Thinking and analysing — count 4:** the main campaign cannot be a list of 40–50 mission titles. It needs the depth of a long novel, translated into playable scenes rather than reduced to a short synopsis.  
 **Writing — count 4:**
 
-> The JibonJatra campaign is written as a long-form dramatic work. First establish the premise, protagonist, central need, opposing forces, important relationships and the rules of the world. Then build major arcs, chapters, missions, sequences and individual scenes in causal order. Each scene must change what someone knows, wants, fears or can do. Each mission must alter the larger story. The campaign's intended scale may be 40–50 substantial missions, but each receives scene-by-scene development: playable actions, dialogue, performance, camera, sound, consequences and transitions. Missions mode's 40 signature missions are not counted as campaign chapters.
+> Missions mode's 40 connected story missions are written as one long-form dramatic work. First establish the premise, protagonist, central need, opposing forces, important relationships and world rules. Then build major arcs, chapters, the 40 mission plots, sequences and individual scenes in causal order. Each scene must change what someone knows, wants, fears or can do; each mission must alter the larger story. Every mission receives scene-by-scene development: playable actions, dialogue, performance, camera, sound, consequences and transitions. JibonJatra's Deshi and urban missions remain separate open-world content.
 
 **Checking — count 4:** the writing hierarchy is now deep enough to expand; exact premise, cast and events remain to be created rather than assumed.  
 **Analysis and compare — count 4:** The Witcher 3's designers describe side stories that can influence broad outcomes; The Last of Us Part II's writers explain that every section must change the character and serve the end, not exist only because it looks cool.  
@@ -259,8 +262,17 @@ The current project already has a Deshi 4,000-job mission system and a separate 
 
 ---
 
-# Current reconstructed workflow after this fresh series
+# Current reconstructed workflow after fresh Cycle B counts 0001–0020
 
+## Corrected mission ownership
+- **Missions mode:** the central continuous story campaign of exactly 40 connected, individually authored missions.
+- **JibonJatra Deshi missions:** a separate local-life open-world mission family.
+- **JibonJatra Vice City-/GTA-style urban missions:** a separate high-stakes city open-world mission family.
+- **Strikefront and Greenwake:** distinct experience families.
+
+There is no additional 40–50-mission central campaign. Deshi generated jobs and JibonJatra side-mission catalogues remain separate open-world activities and do not count toward the 40.
+
+## Full player journey and long-form writing hierarchy
 ## A. The player's journey, from download to the first playable minute
 
 The store page tells the truth about the game, hardware, size and available content. The base install includes the first playable sequence and the minimum starting world. On first launch the game validates actual files, restores or creates a profile, and asks for language, subtitle, controls and accessibility settings. The player then enters an authored opening event. No long account form, fake loading percentage, empty online population or static logo screen should stand between the player and the experience.
@@ -344,25 +356,3 @@ Every substantial scene must record:
 - What the next scene inherits.
 - Technical dependencies and QA evidence.
 
-## Research references used in this cycle
-
-- [The Game Awards — GTA VI 2026 Game of the Year](https://thegameawards.com/winners/game-of-the-year)
-- [Epic Games Store — The Game Awards 2026 winners and categories](https://store.epicgames.com/news/the-game-awards-2026-winners-nominees-list)
-- [Rockstar / IGN — GTA VI full developer interview](https://www.ign.com/articles/gta-6-the-big-interview)
-- [TechRadar — Rockstar's GTA VI on/off mission design discussion, 22 November 2026](https://www.techradar.com/gaming/rockstar-says-gta-6s-mission-design-allowed-opportunities-we-have-never-had-before-to-inject-dialogue-into-the-open-world-experience-to-bind-it-together-with-the-story-being-told-this-is-the-most-seamless-experience-we-have-achieved-in-a-game)
-- [TechRadar — GTA VI open-ended mission design](https://www.techradar.com/gaming/the-team-embraced-more-of-an-open-ended-design-philosophy-on-this-project-gta-6-dev-says-rockstar-added-fewer-mission-fails-for-players-experimenting-and-wanted-to-encourage-players-to-do-what-felt-right-to-them-for-their-particular-playstyle)
-- [GamesBeat — Red Dead Redemption 2's design and authored world](https://gamesbeat.com/red-dead-redemption-a-deep-dive-into-rockstars-game-design/)
-- [The Witcher 3 — CD Projekt RED's official world/story description](https://www.thewitcher.com/us/en/news/415/the-witcher-3-wild-hunt-new-screenshots-and-info)
-- [Game*Spark — CD Projekt RED on nonlinear quest stories and side-quest quality, 22 November 2026](https://en.gamespark.jp/article/2026/11/22/2574.html)
-- [Game Informer — The Last of Us Part II level/story design interview](https://gameinformer.com/preview/2020/06/01/the-last-of-us-part-ii-interview-adding-depth-staying-grounded-and-the-cost-of)
-- [PlayStation Blog — God of War's first Baldur fight, behind the scenes](https://blog.playstation.com/2018/08/16/fighting-a-god-behind-the-scenes-of-god-of-wars-first-boss-battle/)
-- [GDC Vault — Creating the Active Cinematic Experience of Uncharted 2](https://www.gdcvault.com/play/1012441/Creating-the-Active-Cinematic-Experience)
-- [Unreal Engine — It Takes Two and story/gameplay integration](https://www.unrealengine.com/developer-interviews/it-takes-two-lovingly-marries-story-and-gameplay-together)
-- [Larian — Baldur's Gate 3 companion relationships and reactivity](https://baldursgate3.game/news/community-update-7-romance-companionship_6)
-- [Xbox Wire — Sekiro's environmental and eavesdropping storytelling](https://news.xbox.com/en-us/2019/03/19/sekiro-shadows-die-twice-interview/)
-- [Nintendo interview — Breath of the Wild's open-world design](https://nintendoeverything.com/aonuma-on-zelda-breath-of-the-wild-full-gamekult-interview-translation/)
-- [PlayStation Blog — Astro Bot's gameplay-led prototyping and team process](https://blog.playstation.com/2024/09/09/astro-bot-how-team-asobi-created-a-unified-vision-for-fun/)
-- [Unreal Engine — Clair Obscur: Expedition 33 development and identity](https://www.unrealengine.com/developer-interviews/inside-the-development-journey-of-clair-obscur-expedition-33)
-- [CNC — Expedition 33's artistic identity and sound/music development](https://www.cnc.fr/web/en/news/the-story-behind-clair-obscur-expedition-33-the-breakout-video-game-from-french-studio-sandfall-interactive_2419300)
-
-**Series note:** Counts 0001–0020 are the first 20 entries in this fresh Cycle B. The earlier separate logs are not included in this sequence.
