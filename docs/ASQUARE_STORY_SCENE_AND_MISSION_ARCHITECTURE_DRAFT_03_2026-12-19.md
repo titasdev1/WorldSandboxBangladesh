@@ -1,138 +1,130 @@
 # A-Square — Story, Scene and Mission Architecture
-**Draft 03 — Reconstructed after fresh Cycle B counts 0001–0040 — 19 December 2026**
+**Draft 03 — Corrected after fresh Cycle B counts 0001–0040 — 19 December 2026**
 
-This is the current narrative architecture. Drafts 01 and 02 remain in the repository for traceability. This draft explicitly separates the three mission layers and expands the opening and scene-production approach.
+This is the active narrative architecture. The central story is told through **40 connected Missions-mode missions**. JibonJatra separately contains its own Deshi missions and Vice City-/GTA-style urban missions. There is no second 40–50-mission central campaign.
 
-## 1. Three mission layers — never conflate them
+## 1. Three distinct content layers
 
-### JibonJatra main story campaign
-The continuous, long-form narrative. The previously discussed target of approximately 40–50 substantial main-story missions remains a separate planning target. The campaign is not the 40-mission Missions mode; its full story must be developed down to scenes, dialogue, acting, camera, sound, gameplay and consequences.
+### A. Missions mode — the central 40-mission story
+Missions mode is the dedicated mode for A-Square's central, continuous, long-form story campaign. It contains exactly 40 individually authored missions, each with a distinctive scenario and gameplay identity, but all 40 belong to one evolving narrative. They are not 40 disconnected mini-games or an anthology of unrelated events. The story needs the depth of a substantial novel: recurring characters, independent motives, long-term setups, consequences, changing relationships, reversals, discoveries, emotional breathing room and an earned finale.
 
-### JibonJatra Deshi missions
-A local-life mission family rooted in researched Bangladeshi places, people, routines, work, transport, family, neighbourhoods, markets and public events. These missions give the open world human texture and local dramatic stakes. They must avoid generic job-board writing and cultural caricature.
+The 40 missions are written and produced through this hierarchy:
+1. Full premise and central dramatic question.
+2. World rules, themes, tone and cultural grounding.
+3. Protagonist's external goal, private need, fear and contradiction.
+4. Core cast, relationships, factions and opposing forces.
+5. Complete cause-and-effect plot and timeline.
+6. Act and chapter arcs, including setup/payoff tracking.
+7. The 40 mission plots, with unique purposes and connected consequences.
+8. Sequence-by-sequence outlines for every mission.
+9. Scene-by-scene scripts.
+10. Full dialogue, subtext, acting, camera, sound, music, gameplay, animation, effects and transitions.
+11. Playable blockouts, storyboards/animatics and cinematic prototypes.
+12. Final art, animation, lighting, audio, integration, accessibility and QA.
 
-### JibonJatra Vice City-/GTA-style urban missions
-A separate JibonJatra mission family focused on high-stakes city situations: investigations, dangerous deals, business pressure, pursuits, infiltration, negotiation, crime/action drama and cinematic set pieces where justified. They belong to JibonJatra's living world and follow the same traffic, NPC, police, vehicle, physics and player-control rules as free roam. Take inspiration from mission openness and escalation, not another game's story, characters, map, dialogue or assets.
+A 100-word overview is only a seed and navigation aid. It is never the delivered story.
 
-### Separate Missions mode — 40 signature missions
-This mode contains exactly 40 individually authored, high-calibre missions. Each is its own memorable experience, not a generated job, not a side-mission reskin and not an interchangeable campaign chapter. Every one needs:
-- A unique premise and opening hook.
-- Memorable people and immediate human stakes.
-- A specific location identity.
-- A distinctive core mechanic or player verb.
-- Escalation and an earned reversal/discovery.
-- A signature playable set piece.
-- A strong dramatic or emotional payoff.
-- Honest rewards and meaningful replay/mastery options.
+### B. JibonJatra Deshi open-world missions
+These are separate from the central 40. They emerge from Bangladesh-rooted daily life, people and places: work, family, neighbourhood situations, local transport, markets, river life, public events, community needs, rescue, investigation, disputes and surprising human situations. They should feel specific to the setting, not like generic job-board tasks with Bangla signs pasted on. Existing procedural Deshi jobs and side-mission catalogues may support the open world, but they do not count toward the 40 central Missions-mode story missions.
 
-The collection's connecting story, anthology frame and mission order are deliberately not locked until the 40 concepts exist and can be compared for originality, variety and pacing. The existing Deshi 4,000-job system and Deshi side-mission catalogue do not count toward these 40 authored entries.
+### C. JibonJatra Vice City-/GTA-style urban missions
+These are another JibonJatra open-world mission family, also separate from the 40 central story missions. They explore high-stakes city life through investigations, dangerous deals, business pressure, pursuits, infiltration, negotiations, crime/action drama and large set pieces where justified. They use the same persistent world rules as free roam: geography, NPC schedules, traffic, police response, vehicles, controls and consequences. The aim is the freedom and variety of the urban mission genre, not copying GTA's plot, characters, map, dialogue or assets.
 
-## 2. Whole player journey
+## 2. Other A-Square experiences
 
-### Discovery, download and install
-The store presentation honestly states the game's contents, device requirements, base size, optional packs and actual online/offline features. The base package includes boot, save/profile foundation, first-run options, opening sequence, prologue and minimum starting-world content. Downloads show real progress, verification and activation; interruptions recover safely.
+**Strikefront:** its own combat-oriented experience with training, loadout, deployment, match/objective, result and progression loops.
 
-### First launch and title experience
-The game restores a returning player's save or creates a local profile where supported. It offers language, subtitles, touch controls, camera and accessibility settings. The opening identity sequence is short enough to respect the player but substantial enough to establish an original artistic language. The title reveal follows a meaningful event, not disconnected shots and flat text.
+**Greenwake:** its own authored action-adventure experience with exploration, traversal, environmental problem-solving, companion relationships and chapter payoffs.
 
-### Opening sequence — working form: The Unbroken Consequence
-The precise incident must come from the final premise, but the opening form is defined:
-1. Sound begins before explanation and establishes a researched acoustic space.
-2. A specific human situation is already unfolding; the audience understands a person and a need.
-3. Camera movement follows cause and effect through a Shariatpur-rooted environment.
-4. An unexpected but understandable disruption changes the situation.
-5. The player receives control at the moment an action can matter.
-6. A phased playable escalation combines mechanics, character performance, environment and sound.
-7. The aftermath leaves a clue, a changed relationship or a consequence.
-8. The title emerges from the scene's original visual/audio motif and hands directly back to play.
+They share the A-Square identity, but neither is a substitute for nor a prerequisite to understanding the central 40-mission story.
 
-The title should feel like the name of the experience the player has just entered, not an overlay added to scenery. Its motif can recur across the campaign, Missions mode and ending in transformed forms. This is a working design concept, not a locked plot event.
+## 3. Complete player journey: discovery to return
+
+### Discovery and download
+Store presentation honestly communicates the game, platform/device requirements, base download size, optional content packs and genuine online/offline functions. The base package contains boot, profile/save foundation, first-run options, opening sequence, playable prologue and the starting content required to begin. Content downloads display real bytes, verification, installation and activation states; an interrupted download resumes safely.
+
+### First launch
+The game validates installed content, creates or restores a profile, and presents language, subtitle, touch-control, camera and accessibility options. Returning players can continue without replaying the first-run ceremony. No fake loading progress, empty player counts or unavailable buttons.
+
+### Opening: the player enters an event, not a montage
+The opening must not be a random collection of Shariatpur beauty shots followed by flat A-SQUARE text. It needs an original dramatic construction whose exact event derives from the final premise. The current scene-form proposal is **The Unbroken Consequence**:
+
+1. **Sound before image:** a researched local sound detail begins in a precise acoustic space.
+2. **A human situation already in motion:** the audience sees a person with an immediate need, not an empty landscape.
+3. **Motivated camera movement:** each shot reveals information or tracks a meaningful action.
+4. **A signature disruption:** an understandable event changes the situation and creates a question.
+5. **Player agency:** control is given back at the exact moment an action can matter.
+6. **Playable escalation:** movement, interaction, observation and danger are arranged in clear phases.
+7. **An aftermath with consequence:** the player's action changes a relationship, reveals a clue or creates a responsibility.
+8. **Earned identity reveal:** the original visual/audio motif resolves into the A-SQUARE title, then carries into the next playable beat.
+
+The title is a payoff of the scene's identity, not a flat overlay. Camera, acting, animation, lighting, sound design, music and environment all serve the same event. The opening should be prototyped as a playable/animatic sequence before final art production.
 
 ### Playable prologue
-Teach the first controls through actions required by the opening story. Introduce the protagonist's immediate need, one meaningful relationship and the central story question. Let the player act before explaining the world. End with a clear next lead and safe save point.
+Teach only the controls the opening needs. Introduce the protagonist's immediate goal, one important relationship and the central question. Let the player discover information through action, not a wall of dialogue. End with a clear next lead and safe save point.
 
-### JibonJatra
-The campaign provides the golden thread. Deshi and Vice City-style missions are discovered through people, places and routines. The same world rules apply on and off missions. The player can explore; the main story remains recoverable after long optional sessions. Mission endings lead to an appropriate world state or safe location, not a mandatory global lobby.
+### Missions mode story campaign
+The player enters the central narrative through Missions mode. The 40 missions connect as one story, with each mission changing what the player knows, wants, fears, trusts or can do. Chapters have opening turns, escalating complications, discoveries, character shifts, consequences and payoffs. The game may allow open-world breaks in JibonJatra, but the central story remains clear and recoverable.
 
-### Missions mode
-A separate entry point launches the 40 curated signature missions with their own progress and replay rules. The mode should feel like a premium authored collection with a deliberate rhythm across opening, middle and finale.
+### JibonJatra open world
+The player can freely discover Deshi and Vice City-/GTA-style urban missions. These mission families add breadth and variety to the living world without becoming part of the central 40-mission story. Open-world events can enrich local conditions and relationships but cannot contradict central story facts.
 
-### Strikefront
-A separate combat promise: training, loadout, deployment, objective, result and progression. Do not interrupt campaign cadence with match menus.
+### Strikefront and Greenwake
+Each offers its own onboarding, progression, save/return logic and narrative rhythm. Cross-references are optional context, never essential missing chapters.
 
-### Greenwake
-A separate adventure promise: its own premise, characters, companion dynamics, exploration/traversal verbs, environmental questions and chapter payoffs.
+### Finale, post-game and return
+The finale is caused by the people, discoveries and decisions built across the 40 missions. The player performs the decisive action; a long passive cutscene does not resolve the central conflict on their behalf. The epilogue shows consequences in people and places. Post-game content is clearly identified. The next launch returns to the correct mode, scene and save point without replaying the prologue.
 
-### Finale and post-game
-The campaign's final crisis is caused by established people, decisions and discoveries. The player takes the decisive action. The epilogue reveals consequences and emotional closure. Post-game activity is labelled honestly; saving and returning restore the correct mode and location without replaying the prologue.
+## 4. Making each of the 40 story missions exceptional and connected
 
-## 3. Long-form story depth
+Every mission must satisfy both standards:
 
-Build the campaign as a production-ready narrative, not a 100-word summary:
-1. Premise and central dramatic question.
-2. World rules, themes, tone and cultural grounding.
-3. Protagonist's external objective, private need, fear and contradiction.
-4. Core cast, relationships, factions and opposing motives.
-5. Cause-and-effect plot with a complete event timeline.
-6. Major act and chapter arcs, setups, reversals and payoffs.
-7. Main-story mission list (40–50 remains a planning target, not a quota).
-8. Full mission plots and character/world changes.
-9. Sequence outlines within each mission.
-10. Scene-by-scene narrative and gameplay plan.
-11. Full dialogue, subtext, blocking, facial/body performance and camera.
-12. Audio, music, environment, effects, interaction and transition design.
-13. Playable prototype, storyboard/animatic and final cinematic production.
-14. Integration, accessibility, continuity, performance and regression QA.
+**Individual identity:** a unique premise, location, key character focus, primary gameplay verb, signature set piece, visual/audio idea and memorable payoff.
 
-A synopsis is only a navigational document for the larger story. It is never a substitute for fully developed scenes.
+**Campaign contribution:** it must advance the central conflict, transform a relationship, reveal or reinterpret evidence, create a cost, change the protagonist's goal or prepare a later payoff. A mission that could be removed without changing anything is not finished.
 
-## 4. Missions-mode creation pipeline
+Each mission's full packet includes:
+- Working title and one-sentence hook.
+- Dramatic purpose in the overall story.
+- Immediate player objective and human stakes.
+- Character wants, fears, secrets and relationships.
+- Location/time/weather and distinctive local details.
+- Opening visual/sound and playable entry.
+- Core mechanic/player verb.
+- Escalation, complications and reversal.
+- Signature playable set piece.
+- Player decision and resulting consequence.
+- Aftermath and emotional release.
+- How it leads to the next mission.
+- Failure/retry/save handling.
+- Dialogue, animation, camera, lighting, VFX, music and sound design.
+- Accessibility, mobile performance and QA acceptance criteria.
 
-For each of the 40:
-1. Write the one-sentence hook and human stakes.
-2. Define the location and why this event belongs there.
-3. Choose the central player verb and mechanic.
-4. Create a playable opening, not a menu briefing followed by generic action.
-5. Design escalation and a fair, memorable reversal.
-6. Design a signature set piece unique to this mission.
-7. Resolve through the player's action.
-8. Write the aftermath and character/world consequence.
-9. Add an optional mastery/replay layer only if it adds a new approach.
-10. Compare it against the other 39; reject duplicate player memories.
+## 5. Scene-by-scene production card
 
-The 40 missions should span different tones, lengths, environments and gameplay expressions. Not every mission needs gunfire, a boss, a vehicle or a chase. A quiet, highly authored investigation or negotiation can be as memorable as a large action set piece.
-
-## 5. JibonJatra mission standards
-
-**Deshi:** establish the local human situation, place-specific detail, player's complicated action, unexpected consequence and effect on a person or neighbourhood.
-
-**Vice City-/GTA-style urban:** establish an urban objective, network of people involved, supported approaches, rising pressure, signature set piece and consequences that respect shared world systems.
-
-**Main story:** establish causal purpose, emotional stakes, character change, reveal, player agency and the next chapter's inherited problem.
-
-## 6. Scene card — mandatory production detail
-
-Every important scene specifies:
+Every important scene must specify:
 - Dramatic purpose and what changes by its end.
-- Point of view and what the player/characters know.
-- Location, time, weather, local culture and environmental activity.
-- Player objective, controls and core verb.
-- Character blocking, eye lines, physical business and prop interaction.
-- Camera position, movement, lens intent, focus and transition.
-- Dialogue intent, subtext, silence, interruption and performance.
-- Facial animation, body acting, cloth and contact detail.
-- Soundscape, music motif, spatial cues and mix priorities.
-- Environmental and systemic reactions.
-- Discovery, reversal, player decision and consequence.
-- Failure/retry/save recovery and next-scene handoff.
-- Technical dependencies, device constraints and acceptance tests.
+- Point of view and each character's knowledge.
+- Setting, time, weather, acoustic space and environmental life.
+- Player objective, controls and core playable verb.
+- Blocking, eye lines, physical business and prop contact.
+- Camera position, lens intent, movement, focus and cut/transition.
+- Dialogue intent, subtext, interruptions, silence and performance.
+- Facial animation, body acting, cloth and contact details.
+- Sound layers, musical motif, spatial cues and mix priorities.
+- Systemic/environmental reactions.
+- Discovery, reversal, choice and consequence.
+- Failure/retry/save recovery.
+- What the next scene inherits.
+- Technical dependencies and measurable acceptance tests.
 
-## 7. Research lessons, not templates
+## 6. Quality principles drawn from major games
 
-GTA VI: open-ended mission craft and story/free-roam continuity. The Witcher 3: nonlinear quest discovery and consequences. RDR2: authored human behaviour alongside world systems. The Last of Us: perspective and levels designed around character emotion. God of War: phased, iterated playable spectacle. Uncharted 2: character-grounded cinematic set pieces. Baldur's Gate 3: reactive companions with independent motives. Sekiro: eavesdropping and environmental evidence as gameplay. Breath of the Wild: coherent world rules and experimentation. Astro Bot: prototype and playtest mechanics before final art. Ghost of Tsushima: visual movement and sound as world identity. Hitman: spaces and rules supporting alternate approaches. Assassin's Creed Odyssey: bounded choices with later effects. Expedition 33: distinctive cultural/artistic foundation and high-concept story hook.
+Study GTA VI for mission/free-roam continuity, The Witcher 3 for nonlinear quest consequences, Red Dead Redemption 2 for authored people within systemic worlds, The Last of Us for viewpoint and emotional pacing, God of War for phased playable spectacle, Uncharted 2 for character-grounded set pieces, Baldur's Gate 3 for companion agency, Sekiro for interactive listening/evidence, Breath of the Wild for consistent world rules, Astro Bot for prototype-led variety, Ghost of Tsushima for original world-led navigation/audio, Hitman for mission-space design, Assassin's Creed Odyssey for bounded consequences and Expedition 33 for distinct cultural/artistic identity.
 
-## 8. Open decisions to solve next
+These are research lenses, not templates to copy. No GOTY award can be guaranteed; the target is originality and execution worthy of serious critical attention.
 
-The actual protagonist, central mystery, human relationship at the centre, opposing forces, final revelation and ending remain undecided. The opening event must derive from those choices. The 40 Missions-mode stories and their anthology wrapper must be developed individually before their final order is set.
+## 7. Open story decisions
+The exact protagonist, central conflict, principal relationships, opposing forces, major revelation and ending remain to be decided. The opening event must grow from the final premise. The 40 story missions must be outlined as one cause-and-effect narrative before their full scene scripts are locked.
 
-**Status:** Draft 03 is the current corrected architecture after fresh Cycle B counts 0001–0040. It is not a completed screenplay, approved 40-mission catalogue, final opening cinematic, shipped feature or playtested build. Continue with [Cycle B counts 0001–0020](ASQUARE_STORY_SCENE_1000_COUNT_REVIEW_LOG_CYCLE_B_2026-12-19.md) and [counts 0021–0040](ASQUARE_STORY_SCENE_REVIEW_LOG_CYCLE_B_COUNTS_0021_0040_2026-12-19.md).
+**Status:** corrected architecture after Cycle B counts 0001–0040. This is a structured writing and production plan, not a finished screenplay, final opening render or implemented game feature.
