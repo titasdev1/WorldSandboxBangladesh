@@ -34,6 +34,13 @@ A separate creative track starts from a clean slate and designs the complete pla
 - The earlier [Scene and Story Workflow — Draft 01](docs/ASQUARE_SCENE_STORY_WORKFLOW_FROM_DOWNLOAD_TO_ENDING_DRAFT_01_2026-12-19.md) is superseded for mission architecture; Draft 02 is authoritative for the corrected structure.
 
 
+## Current corrected story and mission architecture — Draft 03 (2026-12-19)
+
+- [Story, Scene and Mission Architecture — Draft 03](docs/ASQUARE_STORY_SCENE_AND_MISSION_ARCHITECTURE_DRAFT_03_2026-12-19.md): separates the JibonJatra long-form campaign, Deshi missions, Vice City-/GTA-style urban missions, and the separate Missions mode with 40 authored signature missions; expands the opening and full scene-production workflow.
+- [Fresh Cycle B revision log, counts 0001–0020](docs/ASQUARE_STORY_SCENE_1000_COUNT_REVIEW_LOG_CYCLE_B_2026-12-19.md)
+- [Fresh Cycle B revision log, counts 0021–0040](docs/ASQUARE_STORY_SCENE_REVIEW_LOG_CYCLE_B_COUNTS_0021_0040_2026-12-19.md)
+- The 40 Missions-mode entries are separate from JibonJatra's 40–50 main-story planning target and from Deshi procedural jobs/catalogues.
+
 Read **PRODUCTION_MASTER_DIRECTIVE.md** before making substantial development changes. It defines the production rules for real models/assets/animation/audio, gameplay integration, AI, world streaming, performance, testing, Android signing, asset licensing, regression protection, and final release criteria.
 
 Current systems include a procedural 3D city, third-person player movement, touch movement and camera drag, missions, economy, fare bargaining, traffic prototypes, NPCs, police/wanted, combat prototype, day/night, rain toggle, and save/load foundation. These are development foundations, not a claim that the final game is complete.
