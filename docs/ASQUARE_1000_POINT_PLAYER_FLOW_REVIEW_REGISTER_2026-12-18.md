@@ -1,3 +1,7 @@
+> **Correction (2026-12-19):** This file is a 1,000-question design checklist. It is **not** the user's requested exercise of repeatedly rewriting and improving the flow 1,000 times. It must not be reported as 1,000 completed iterations. The actual cumulative revision log is [ASQUARE_ITERATIVE_PLAYER_FLOW_REVISION_LOG_2026-12-19.md](ASQUARE_ITERATIVE_PLAYER_FLOW_REVISION_LOG_2026-12-19.md), and the current reconstructed flow is [Draft 02](ASQUARE_PLAYER_EXPERIENCE_FLOW_DRAFT_02_2026-12-19.md). At the time of this correction, 73 actual editorial passes are recorded; the 1,000-pass request remains incomplete.
+
+---
+
 # A-Square — 1,000-Point Player-Flow Review Register
 
 **Date:** 2026-12-18  
