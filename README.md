@@ -21,6 +21,12 @@ See [A-Square Game Flow, Systems-First Development and Replaceable-Asset Master 
 - [Player Experience Flow — Draft 02](docs/ASQUARE_PLAYER_EXPERIENCE_FLOW_DRAFT_02_2026-12-19.md): reconstructed player journey after those passes.
 - The prior 1,000-point review register is a checklist only; it does not count as the requested iterative rewriting process.
 
+## Fresh scene-story workflow (2026-12-19)
+
+A separate creative track starts from a clean slate and designs the complete player-facing story journey from download to ending:
+- [Scene and Story Workflow — Download to Ending, Draft 01](docs/ASQUARE_SCENE_STORY_WORKFLOW_FROM_DOWNLOAD_TO_ENDING_DRAFT_01_2026-12-19.md)
+- [Fresh Scene-Story Iteration Log](docs/ASQUARE_SCENE_STORY_ITERATION_LOG_2026-12-19.md): 12 sequential whole-flow writing/review rounds, each with a research lens, rewrite, quality check and comparison. This is a genuine partial editorial record, not a playtest/build claim or a finished screenplay.
+
 ## Production contract
 
 Read **PRODUCTION_MASTER_DIRECTIVE.md** before making substantial development changes. It defines the production rules for real models/assets/animation/audio, gameplay integration, AI, world streaming, performance, testing, Android signing, asset licensing, regression protection, and final release criteria.
