@@ -34,6 +34,15 @@ Read **PRODUCTION_MASTER_DIRECTIVE.md** and **MAP_PIPELINE.md** before substanti
 - [Cycle B review counts 0291–0300](docs/ASQUARE_STORY_SCENE_REVIEW_LOG_CYCLE_B_COUNTS_0291_0300_2026-12-20.md): develops Mission 05 as a near-meeting and ends the first five-mission movement with a changed protagonist goal.
 - [Mission 05 — The Gantry Request, Full Scene Treatment Draft 11](docs/ASQUARE_MISSION_05_THE_GANTRY_REQUEST_FULL_SCENE_TREATMENT_DRAFT_11_2026-12-20.md): the girl's independent archive request, bounded player contact choices, gantry scene, report sign-off lead and relationship-state design.
 
+- [Cycle B review counts 0301–0310](docs/ASQUARE_STORY_SCENE_REVIEW_LOG_CYCLE_B_COUNTS_0301_0310_2026-12-20.md): opens the second movement with the report reviewer and the new network's live trial.
+- [Cycle B review counts 0311–0320](docs/ASQUARE_STORY_SCENE_REVIEW_LOG_CYCLE_B_COUNTS_0311_0320_2026-12-20.md): tightens reviewer accountability and creates the public verification-trial arc.
+- [Cycle B review counts 0321–0330](docs/ASQUARE_STORY_SCENE_REVIEW_LOG_CYCLE_B_COUNTS_0321_0330_2026-12-20.md): turns Mission 06 into an operations-floor review packet investigation with a physical migration handoff.
+- [Mission 06 — The Review Window, Full Scene Treatment Draft 12](docs/ASQUARE_MISSION_06_THE_REVIEW_WINDOW_FULL_SCENE_TREATMENT_DRAFT_12_2026-12-20.md): reviewer character arc, missing cross-reference, supplemental audit, sealed packet transfer and acceptance tests.
+- [Cycle B review counts 0331–0340](docs/ASQUARE_STORY_SCENE_REVIEW_LOG_CYCLE_B_COUNTS_0331_0340_2026-12-20.md): builds the new system's positive case before testing its approved-source limitation.
+- [Mission 07 — A Better Signal, Full Scene Treatment Draft 13](docs/ASQUARE_MISSION_07_A_BETTER_SIGNAL_FULL_SCENE_TREATMENT_DRAFT_13_2026-12-20.md): live transport trial, verified instructions, scoped local-route exception, character motives and recovery tests.
+- [Cycle B review counts 0341–0350](docs/ASQUARE_STORY_SCENE_REVIEW_LOG_CYCLE_B_COUNTS_0341_0350_2026-12-20.md): red-teams five Mission 08 concepts and selects the live-broadcast set piece.
+- [Mission 08 — The Live Cut, Full Scene Treatment Draft 14](docs/ASQUARE_MISSION_08_THE_LIVE_CUT_FULL_SCENE_TREATMENT_DRAFT_14_2026-12-20.md): live broadcast source control, rooftop relay restoration, public wording choices and privacy protection.
+
 - These are authored design documents and editorial passes, not implemented features, completed screenplay, playtest or production-quality certification.
 
 ## Current development strategy (2026-12-17)
