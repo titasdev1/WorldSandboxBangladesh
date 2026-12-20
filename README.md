@@ -43,6 +43,11 @@ Read **PRODUCTION_MASTER_DIRECTIVE.md** and **MAP_PIPELINE.md** before substanti
 - [Cycle B review counts 0341–0350](docs/ASQUARE_STORY_SCENE_REVIEW_LOG_CYCLE_B_COUNTS_0341_0350_2026-12-20.md): red-teams five Mission 08 concepts and selects the live-broadcast set piece.
 - [Mission 08 — The Live Cut, Full Scene Treatment Draft 14](docs/ASQUARE_MISSION_08_THE_LIVE_CUT_FULL_SCENE_TREATMENT_DRAFT_14_2026-12-20.md): live broadcast source control, rooftop relay restoration, public wording choices and privacy protection.
 
+- [Cycle B review counts 0351–0360](docs/ASQUARE_STORY_SCENE_REVIEW_LOG_CYCLE_B_COUNTS_0351_0360_2026-12-20.md): compares Mission 09 concepts and selects a working passenger-ferry journey with an operational witness.
+- [Mission 09 — The Second Horn, Full Scene Treatment Draft 15](docs/ASQUARE_MISSION_09_THE_SECOND_HORN_FULL_SCENE_TREATMENT_DRAFT_15_2026-12-20.md): multi-phase ferry set piece, landing hold, witness admission, source-scope limits and maritime safety review needs.
+- [Cycle B review counts 0361–0370](docs/ASQUARE_STORY_SCENE_REVIEW_LOG_CYCLE_B_COUNTS_0361_0370_2026-12-20.md): designs the second movement's multi-location public rollout and its partial-launch decision.
+- [Mission 10 — The Public Handoff, Full Scene Treatment Draft 16](docs/ASQUARE_MISSION_10_THE_PUBLIC_HANDOFF_FULL_SCENE_TREATMENT_DRAFT_16_2026-12-20.md): bus/market/ferry handoff, safe manual fallback, girl's scoped public correction and persistent world-state requirements.
+
 - These are authored design documents and editorial passes, not implemented features, completed screenplay, playtest or production-quality certification.
 
 ## Current development strategy (2026-12-17)
