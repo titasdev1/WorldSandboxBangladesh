@@ -119,6 +119,8 @@ Read **PRODUCTION_MASTER_DIRECTIVE.md** and **MAP_PIPELINE.md** before substanti
 - [Mission 30 — The Open Cut, Full Scene Treatment Draft 37](docs/ASQUARE_MISSION_30_THE_OPEN_CUT_FULL_SCENE_TREATMENT_DRAFT_37_2026-12-20.md): live hub/feeder service test, contract-consolidation consequence and the girl's independent archive lead.
 - [Cycle B review counts 0591–0600](docs/ASQUARE_STORY_SCENE_REVIEW_LOG_CYCLE_B_COUNTS_0591_0600_2026-12-20.md): develops the next urban/personal story movement after the regional corridor pilot.
 
+- [Mission 31 — The City Between Routes, Full Scene Treatment Draft 38](docs/ASQUARE_MISSION_31_THE_CITY_BETWEEN_ROUTES_FULL_SCENE_TREATMENT_DRAFT_38_2026-12-20.md): Dhaka-inspired urban arrival, three-clue photo-position reconstruction, civilian street-space choreography and consent-led invitation.
+
 - These are authored design documents and editorial passes, not implemented features, completed screenplay, playtest or production-quality certification.
 
 ## Current development strategy (2026-12-17)
