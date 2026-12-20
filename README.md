@@ -12,6 +12,8 @@ Read **PRODUCTION_MASTER_DIRECTIVE.md** and **MAP_PIPELINE.md** before substanti
 - [Cycle B review counts 0191–0200](docs/ASQUARE_STORY_SCENE_REVIEW_LOG_CYCLE_B_COUNTS_0191_0200_2026-12-20.md): ten sequential whole-flow rewrites that challenge the route/atlas-heavy premise and introduce the signal-led candidate.
 - [Cycle B review counts 0201–0210](docs/ASQUARE_STORY_SCENE_REVIEW_LOG_CYCLE_B_COUNTS_0201_0210_2026-12-20.md): ten sequential whole-flow rewrites that stress-test the opening, protagonist responsibility, the girl's independent objective, opposing forces, quiet beats and 40-mission variety.
 - Research references include official GOTY records for 2023, 2024 and 2026, 2025 awards coverage, and recent developer interviews on GTA VI, CD Projekt RED quest design, Expedition 33, Astro Bot, It Takes Two and Naughty Dog's active-cinematic approach.
+- [Cycle B review counts 0211–0220](docs/ASQUARE_STORY_SCENE_REVIEW_LOG_CYCLE_B_COUNTS_0211_0220_2026-12-20.md): compares three versions of the original incident and develops the provisional “Split Signal” causal event.
+
 - These are authored design documents and editorial passes, not implemented features, completed screenplay, playtest or production-quality certification.
 
 ## Current development strategy (2026-12-17)
