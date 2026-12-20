@@ -22,6 +22,9 @@ Read **PRODUCTION_MASTER_DIRECTIVE.md** and **MAP_PIPELINE.md** before substanti
 - [Cycle B review counts 0251–0260](docs/ASQUARE_STORY_SCENE_REVIEW_LOG_CYCLE_B_COUNTS_0251_0260_2026-12-20.md): moves the opening to the present day and develops “The Archive Room” as Mission 01.
 - [Mission 01 — The First Copy, Full Scene Treatment Draft 07](docs/ASQUARE_MISSION_01_THE_FIRST_COPY_FULL_SCENE_TREATMENT_DRAFT_07_2026-12-20.md): opening handoff, nine scene beats, dialogue intent, player approaches, camera/sound, evidence handling, consequences, recovery and acceptance tests.
 
+- [Cycle B review counts 0261–0270](docs/ASQUARE_STORY_SCENE_REVIEW_LOG_CYCLE_B_COUNTS_0261_0270_2026-12-20.md): develops Mission 02's distinct relay-chain field audit, spatial audio, crowd rerouting and compact boat sequence.
+- [Mission 02 — The Relay Chain, Full Scene Treatment Draft 08](docs/ASQUARE_MISSION_02_THE_RELAY_CHAIN_FULL_SCENE_TREATMENT_DRAFT_08_2026-12-20.md): nine scene beats, relay traversal, acoustic gameplay, technician character progression, privacy choice, river set piece and acceptance tests.
+
 - These are authored design documents and editorial passes, not implemented features, completed screenplay, playtest or production-quality certification.
 
 ## Current development strategy (2026-12-17)
