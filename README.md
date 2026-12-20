@@ -124,6 +124,9 @@ Read **PRODUCTION_MASTER_DIRECTIVE.md** and **MAP_PIPELINE.md** before substanti
 - [Cycle B review counts 0601–0610](docs/ASQUARE_STORY_SCENE_REVIEW_LOG_CYCLE_B_COUNTS_0601_0610_2026-12-20.md): evaluates the identity and independent objective of the person in the old photograph; selects a kite-making/wind-reading story mechanic.
 - [Mission 32 — The Wind Between Buildings, Full Scene Treatment Draft 39](docs/ASQUARE_MISSION_32_THE_WIND_BETWEEN_BUILDINGS_FULL_SCENE_TREATMENT_DRAFT_39_2026-12-20.md): a safe courtyard kite installation with frame assembly, wind-reading, cooperative flight and grounded-display fallback.
 
+- [Cycle B review counts 0611–0620](docs/ASQUARE_STORY_SCENE_REVIEW_LOG_CYCLE_B_COUNTS_0611_0620_2026-12-20.md): develops the second person's independent role and selects a live stagecraft mission.
+- [Mission 33 — The Shadow Between Us, Full Scene Treatment Draft 40](docs/ASQUARE_MISSION_33_THE_SHADOW_BETWEEN_US_FULL_SCENE_TREATMENT_DRAFT_40_2026-12-20.md): contemporary paper-shadow performance, playable light/panel cues, Nira's rehearsal-space goal and consent-led relationship branch.
+
 - These are authored design documents and editorial passes, not implemented features, completed screenplay, playtest or production-quality certification.
 
 ## Current development strategy (2026-12-17)
