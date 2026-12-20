@@ -14,6 +14,10 @@ Read **PRODUCTION_MASTER_DIRECTIVE.md** and **MAP_PIPELINE.md** before substanti
 - Research references include official GOTY records for 2023, 2024 and 2026, 2025 awards coverage, and recent developer interviews on GTA VI, CD Projekt RED quest design, Expedition 33, Astro Bot, It Takes Two and Naughty Dog's active-cinematic approach.
 - [Cycle B review counts 0211–0220](docs/ASQUARE_STORY_SCENE_REVIEW_LOG_CYCLE_B_COUNTS_0211_0220_2026-12-20.md): compares three versions of the original incident and develops the provisional “Split Signal” causal event.
 
+- [Cycle B review counts 0221–0230](docs/ASQUARE_STORY_SCENE_REVIEW_LOG_CYCLE_B_COUNTS_0221_0230_2026-12-20.md): specifies the fictional ferry-landing instruction, the guide's intervention, the girl's objective, the protagonist's culpability and the opening/title-beat refinement.
+- [Cycle B review counts 0231–0240](docs/ASQUARE_STORY_SCENE_REVIEW_LOG_CYCLE_B_COUNTS_0231_0240_2026-12-20.md): builds the exact event chain, evidence provenance, relationship history, opposition motives and bounded branching.
+- [Split Signal Event Truth Timeline and Character Knowledge — Draft 06](docs/ASQUARE_SPLIT_SIGNAL_EVENT_TRUTH_TIMELINE_AND_CHARACTER_KNOWLEDGE_DRAFT_06_2026-12-20.md): records the candidate old-event chronology, evidence ledger, who-knows-what matrix, opening beats, eight 5-mission movements and unresolved decisions.
+
 - These are authored design documents and editorial passes, not implemented features, completed screenplay, playtest or production-quality certification.
 
 ## Current development strategy (2026-12-17)
