@@ -91,6 +91,11 @@ Read **PRODUCTION_MASTER_DIRECTIVE.md** and **MAP_PIPELINE.md** before substanti
 - [Cycle B review counts 0501–0510](docs/ASQUARE_STORY_SCENE_REVIEW_LOG_CYCLE_B_COUNTS_0501_0510_2026-12-20.md): develops Mission 23's single-load, three-stage cargo journey and fair transport-capacity choice.
 - [Mission 23 — The Load We Carry, Full Scene Treatment Draft 30](docs/ASQUARE_MISSION_23_THE_LOAD_WE_CARRY_FULL_SCENE_TREATMENT_DRAFT_30_2026-12-20.md): replacement cooling-module delivery, hand trolley/boat/raised-cart stages, school-supply trade-off and persistent market/school consequences.
 
+- [Cycle B review counts 0511–0520](docs/ASQUARE_STORY_SCENE_REVIEW_LOG_CYCLE_B_COUNTS_0511_0520_2026-12-20.md): develops Mission 24's camera-led documentary-authorship and context conflict.
+- [Mission 24 — What the Frame Leaves Out, Full Scene Treatment Draft 31](docs/ASQUARE_MISSION_24_WHAT_THE_FRAME_LEAVES_OUT_FULL_SCENE_TREATMENT_DRAFT_31_2026-12-20.md): moving camera route, changing light/framing, permission withdrawal and contextual correction of the regional promotional cut.
+- [Cycle B review counts 0521–0530](docs/ASQUARE_STORY_SCENE_REVIEW_LOG_CYCLE_B_COUNTS_0521_0530_2026-12-20.md): develops Mission 25's physical seasonal-route trial and controlled low-path closure.
+- [Mission 25 — The Window That Closes, Full Scene Treatment Draft 32](docs/ASQUARE_MISSION_25_THE_WINDOW_THAT_CLOSES_FULL_SCENE_TREATMENT_DRAFT_32_2026-12-20.md): multi-user field trial, condition threshold, coordinated move to the raised route and the regional corridor-plan conflict.
+
 - These are authored design documents and editorial passes, not implemented features, completed screenplay, playtest or production-quality certification.
 
 ## Current development strategy (2026-12-17)
