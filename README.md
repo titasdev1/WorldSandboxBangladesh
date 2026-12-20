@@ -67,6 +67,9 @@ Read **PRODUCTION_MASTER_DIRECTIVE.md** and **MAP_PIPELINE.md** before substanti
 - [Mission 15 — The Far Landing, Full Scene Treatment Draft 21](docs/ASQUARE_MISSION_15_THE_FAR_LANDING_FULL_SCENE_TREATMENT_DRAFT_21_2026-12-20.md): midpoint signal-source reconstruction and protagonist admission.
 - [Mission 16 — The Runner's Route, Full Scene Treatment Draft 22](docs/ASQUARE_MISSION_16_THE_RUNNERS_ROUTE_FULL_SCENE_TREATMENT_DRAFT_22_2026-12-20.md): night three-wheeler journey, former runner confrontation, radio confirmation memory and informal network introduction.
 
+- [Cycle B review counts 0431–0440](docs/ASQUARE_STORY_SCENE_REVIEW_LOG_CYCLE_B_COUNTS_0431_0440_2026-12-20.md): designs Mission 17's three-station neighbourhood coordination loop during a planned power transition.
+- [Mission 17 — Three Hands, One Message, Full Scene Treatment Draft 23](docs/ASQUARE_MISSION_17_THREE_HANDS_ONE_MESSAGE_FULL_SCENE_TREATMENT_DRAFT_23_2026-12-20.md): shop/courtyard/transport steward roles, source-time-scope-expiry status card, safe fallback and runner pilot agreement.
+
 - These are authored design documents and editorial passes, not implemented features, completed screenplay, playtest or production-quality certification.
 
 ## Current development strategy (2026-12-17)
