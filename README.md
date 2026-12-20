@@ -56,6 +56,9 @@ Read **PRODUCTION_MASTER_DIRECTIVE.md** and **MAP_PIPELINE.md** before substanti
 - [Cycle B review counts 0391–0400](docs/ASQUARE_STORY_SCENE_REVIEW_LOG_CYCLE_B_COUNTS_0391_0400_2026-12-20.md): compares neighbourhood-event concepts and selects the rooftop-to-courtyard outdoor screening set piece.
 - [Mission 13 — The Courtyard Screen, Full Scene Treatment Draft 19](docs/ASQUARE_MISSION_13_THE_COURTYARD_SCREEN_FULL_SCENE_TREATMENT_DRAFT_19_2026-12-20.md): community film night, rain-triggered equipment transfer, creator permissions, projection choreography and the girl's independent creative identity.
 
+- [Cycle B review counts 0401–0410](docs/ASQUARE_STORY_SCENE_REVIEW_LOG_CYCLE_B_COUNTS_0401_0410_2026-12-20.md): red-teams Mission 14 and develops a short-sided football match as a character-led gameplay chapter.
+- [Mission 14 — The Last Whistle, Full Scene Treatment Draft 20](docs/ASQUARE_MISSION_14_THE_LAST_WHISTLE_FULL_SCENE_TREATMENT_DRAFT_20_2026-12-20.md): girl-led team tactics, accessible match loop, player-as-substitute, honest post-match confrontation and bounded relationship states.
+
 - These are authored design documents and editorial passes, not implemented features, completed screenplay, playtest or production-quality certification.
 
 ## Current development strategy (2026-12-17)
