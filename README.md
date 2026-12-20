@@ -127,6 +127,9 @@ Read **PRODUCTION_MASTER_DIRECTIVE.md** and **MAP_PIPELINE.md** before substanti
 - [Cycle B review counts 0611–0620](docs/ASQUARE_STORY_SCENE_REVIEW_LOG_CYCLE_B_COUNTS_0611_0620_2026-12-20.md): develops the second person's independent role and selects a live stagecraft mission.
 - [Mission 33 — The Shadow Between Us, Full Scene Treatment Draft 40](docs/ASQUARE_MISSION_33_THE_SHADOW_BETWEEN_US_FULL_SCENE_TREATMENT_DRAFT_40_2026-12-20.md): contemporary paper-shadow performance, playable light/panel cues, Nira's rehearsal-space goal and consent-led relationship branch.
 
+- [Cycle B review counts 0621–0630](docs/ASQUARE_STORY_SCENE_REVIEW_LOG_CYCLE_B_COUNTS_0621_0630_2026-12-20.md): audits the urban-character movement for repetition and tests Mission 34's new gameplay direction.
+- [Mission 33 — The Shadow Between Us, Full Scene Treatment Draft 40](docs/ASQUARE_MISSION_33_THE_SHADOW_BETWEEN_US_FULL_SCENE_TREATMENT_DRAFT_40_2026-12-20.md): contemporary paper-shadow theatre performance and Nira's independent rehearsal-space goal.
+
 - These are authored design documents and editorial passes, not implemented features, completed screenplay, playtest or production-quality certification.
 
 ## Current development strategy (2026-12-17)
