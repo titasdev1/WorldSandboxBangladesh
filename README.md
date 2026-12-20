@@ -6,6 +6,14 @@ The canonical project is this repository. It has two linked deliverables: (1) th
 
 Read **PRODUCTION_MASTER_DIRECTIVE.md** and **MAP_PIPELINE.md** before substantial work. Real OSM geometry is not photorealistic imagery; use verified licensed imagery where available, preserve Bangla place identity, keep each building distinct, and never label a generated or inferred exterior as a 100% real-world replica.
 
+## Current story-engine investigation and 40 Missions-mode missions (2026-12-20)
+
+- [Story Engine and the 40 Missions-mode Missions — Candidate Draft 05](docs/ASQUARE_STORY_ENGINE_AND_40_MISSIONS_CANDIDATE_DRAFT_05_2026-12-20.md): tests a sound-led mystery as the central story engine, preserves the girl as an independent character, defines the downloader-to-ending journey, and gives all 40 Missions-mode missions distinct provisional identities. The “Last Signal” concept is still a candidate, not locked canon.
+- [Cycle B review counts 0191–0200](docs/ASQUARE_STORY_SCENE_REVIEW_LOG_CYCLE_B_COUNTS_0191_0200_2026-12-20.md): ten sequential whole-flow rewrites that challenge the route/atlas-heavy premise and introduce the signal-led candidate.
+- [Cycle B review counts 0201–0210](docs/ASQUARE_STORY_SCENE_REVIEW_LOG_CYCLE_B_COUNTS_0201_0210_2026-12-20.md): ten sequential whole-flow rewrites that stress-test the opening, protagonist responsibility, the girl's independent objective, opposing forces, quiet beats and 40-mission variety.
+- Research references include official GOTY records for 2023, 2024 and 2026, 2025 awards coverage, and recent developer interviews on GTA VI, CD Projekt RED quest design, Expedition 33, Astro Bot, It Takes Two and Naughty Dog's active-cinematic approach.
+- These are authored design documents and editorial passes, not implemented features, completed screenplay, playtest or production-quality certification.
+
 ## Current development strategy (2026-12-17)
 
 See [A-Square Game Flow, Systems-First Development and Replaceable-Asset Master Plan](docs/ASQUARE_GAME_FLOW_AND_SYSTEMS_FIRST_MASTER_PLAN_2026-12-17.md). This records the current strategy: build complete gameplay, story, mission, world, UI and cinematic logic with replaceable lightweight proxies first; defer expensive final asset production and rendering until suitable compute is available. It is a planning record, not a completion claim.
