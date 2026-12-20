@@ -29,6 +29,11 @@ Read **PRODUCTION_MASTER_DIRECTIVE.md** and **MAP_PIPELINE.md** before substanti
 
 - [Mission 03 — The Market Echo, Full Scene Treatment Draft 09](docs/ASQUARE_MISSION_03_THE_MARKET_ECHO_FULL_SCENE_TREATMENT_DRAFT_09_2026-12-20.md): ten scene beats, shopkeeper/courier character packets, social message-tracing, recording consent, market route options, evidence provenance and acceptance tests.
 
+- [Cycle B review counts 0281–0290](docs/ASQUARE_STORY_SCENE_REVIEW_LOG_CYCLE_B_COUNTS_0281_0290_2026-12-20.md): develops Mission 04's dual human/economic consequence without forcing a hero/villain verdict.
+- [Mission 04 — The Cost of Waiting, Full Scene Treatment Draft 10](docs/ASQUARE_MISSION_04_THE_COST_OF_WAITING_FULL_SCENE_TREATMENT_DRAFT_10_2026-12-20.md): depot loading sequence, worker and guide accounts, evidence board, consent boundaries and acceptance tests.
+- [Cycle B review counts 0291–0300](docs/ASQUARE_STORY_SCENE_REVIEW_LOG_CYCLE_B_COUNTS_0291_0300_2026-12-20.md): develops Mission 05 as a near-meeting and ends the first five-mission movement with a changed protagonist goal.
+- [Mission 05 — The Gantry Request, Full Scene Treatment Draft 11](docs/ASQUARE_MISSION_05_THE_GANTRY_REQUEST_FULL_SCENE_TREATMENT_DRAFT_11_2026-12-20.md): the girl's independent archive request, bounded player contact choices, gantry scene, report sign-off lead and relationship-state design.
+
 - These are authored design documents and editorial passes, not implemented features, completed screenplay, playtest or production-quality certification.
 
 ## Current development strategy (2026-12-17)
