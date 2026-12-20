@@ -75,6 +75,9 @@ Read **PRODUCTION_MASTER_DIRECTIVE.md** and **MAP_PIPELINE.md** before substanti
 - [Cycle B review counts 0451–0460](docs/ASQUARE_STORY_SCENE_REVIEW_LOG_CYCLE_B_COUNTS_0451_0460_2026-12-20.md): red-teams Mission 19 and designs a consent-aware public-copy recall and reprint.
 - [Mission 19 — Take My Name Off It, Full Scene Treatment Draft 25](docs/ASQUARE_MISSION_19_TAKE_MY_NAME_OFF_IT_FULL_SCENE_TREATMENT_DRAFT_25_2026-12-20.md): volunteer-controlled attribution scope, public/private record separation, physical print-batch handoff and three-site correction.
 
+- [Cycle B review counts 0461–0470](docs/ASQUARE_STORY_SCENE_REVIEW_LOG_CYCLE_B_COUNTS_0461_0470_2026-12-20.md): designs Mission 20 as a public riverfront pilot and the end of the Missions 16–20 movement.
+- [Mission 20 — The Open Circuit, Full Scene Treatment Draft 26](docs/ASQUARE_MISSION_20_THE_OPEN_CIRCUIT_FULL_SCENE_TREATMENT_DRAFT_26_2026-12-20.md): three-zone public event, distributed verification set piece, bounded protagonist role, consent-aware pilot and persistent world-state consequences.
+
 - These are authored design documents and editorial passes, not implemented features, completed screenplay, playtest or production-quality certification.
 
 ## Current development strategy (2026-12-17)
