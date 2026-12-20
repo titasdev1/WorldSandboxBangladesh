@@ -18,6 +18,10 @@ Read **PRODUCTION_MASTER_DIRECTIVE.md** and **MAP_PIPELINE.md** before substanti
 - [Cycle B review counts 0231–0240](docs/ASQUARE_STORY_SCENE_REVIEW_LOG_CYCLE_B_COUNTS_0231_0240_2026-12-20.md): builds the exact event chain, evidence provenance, relationship history, opposition motives and bounded branching.
 - [Split Signal Event Truth Timeline and Character Knowledge — Draft 06](docs/ASQUARE_SPLIT_SIGNAL_EVENT_TRUTH_TIMELINE_AND_CHARACTER_KNOWLEDGE_DRAFT_06_2026-12-20.md): records the candidate old-event chronology, evidence ledger, who-knows-what matrix, opening beats, eight 5-mission movements and unresolved decisions.
 
+- [Cycle B review counts 0241–0250](docs/ASQUARE_STORY_SCENE_REVIEW_LOG_CYCLE_B_COUNTS_0241_0250_2026-12-20.md): revises the first-act sequence, opening title motif and separation of the prologue from Missions 01–05.
+- [Cycle B review counts 0251–0260](docs/ASQUARE_STORY_SCENE_REVIEW_LOG_CYCLE_B_COUNTS_0251_0260_2026-12-20.md): moves the opening to the present day and develops “The Archive Room” as Mission 01.
+- [Mission 01 — The First Copy, Full Scene Treatment Draft 07](docs/ASQUARE_MISSION_01_THE_FIRST_COPY_FULL_SCENE_TREATMENT_DRAFT_07_2026-12-20.md): opening handoff, nine scene beats, dialogue intent, player approaches, camera/sound, evidence handling, consequences, recovery and acceptance tests.
+
 - These are authored design documents and editorial passes, not implemented features, completed screenplay, playtest or production-quality certification.
 
 ## Current development strategy (2026-12-17)
