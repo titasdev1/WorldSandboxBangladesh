@@ -64,6 +64,9 @@ Read **PRODUCTION_MASTER_DIRECTIVE.md** and **MAP_PIPELINE.md** before substanti
 
 - [Cycle B review counts 0421–0430](docs/ASQUARE_STORY_SCENE_REVIEW_LOG_CYCLE_B_COUNTS_0421_0430_2026-12-20.md): develops Missions 16–20 around the former runner, their informal local network and a new team-coordination gameplay arc.
 
+- [Mission 15 — The Far Landing, Full Scene Treatment Draft 21](docs/ASQUARE_MISSION_15_THE_FAR_LANDING_FULL_SCENE_TREATMENT_DRAFT_21_2026-12-20.md): midpoint signal-source reconstruction and protagonist admission.
+- [Mission 16 — The Runner's Route, Full Scene Treatment Draft 22](docs/ASQUARE_MISSION_16_THE_RUNNERS_ROUTE_FULL_SCENE_TREATMENT_DRAFT_22_2026-12-20.md): night three-wheeler journey, former runner confrontation, radio confirmation memory and informal network introduction.
+
 - These are authored design documents and editorial passes, not implemented features, completed screenplay, playtest or production-quality certification.
 
 ## Current development strategy (2026-12-17)
