@@ -25,6 +25,8 @@ Read **PRODUCTION_MASTER_DIRECTIVE.md** and **MAP_PIPELINE.md** before substanti
 - [Cycle B review counts 0261–0270](docs/ASQUARE_STORY_SCENE_REVIEW_LOG_CYCLE_B_COUNTS_0261_0270_2026-12-20.md): develops Mission 02's distinct relay-chain field audit, spatial audio, crowd rerouting and compact boat sequence.
 - [Mission 02 — The Relay Chain, Full Scene Treatment Draft 08](docs/ASQUARE_MISSION_02_THE_RELAY_CHAIN_FULL_SCENE_TREATMENT_DRAFT_08_2026-12-20.md): nine scene beats, relay traversal, acoustic gameplay, technician character progression, privacy choice, river set piece and acceptance tests.
 
+- [Cycle B review counts 0271–0280](docs/ASQUARE_STORY_SCENE_REVIEW_LOG_CYCLE_B_COUNTS_0271_0280_2026-12-20.md): develops Mission 03 as a market-based social investigation of how ordinary repetition made a shortened announcement appear authoritative.
+
 - These are authored design documents and editorial passes, not implemented features, completed screenplay, playtest or production-quality certification.
 
 ## Current development strategy (2026-12-17)
