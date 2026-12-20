@@ -104,6 +104,9 @@ Read **PRODUCTION_MASTER_DIRECTIVE.md** and **MAP_PIPELINE.md** before substanti
 - [Mission 26 — The Red Stakes, Full Scene Treatment Draft 33](docs/ASQUARE_MISSION_26_THE_RED_STAKES_FULL_SCENE_TREATMENT_DRAFT_33_2026-12-20.md): follows the proposed road by utility motorcycle, then shifts to the boatyard and water-level view.
 - [Cycle B review counts 0551–0560](docs/ASQUARE_STORY_SCENE_REVIEW_LOG_CYCLE_B_COUNTS_0551_0560_2026-12-20.md): develops Mission 27's full-size clearance mock-up and three crossing alternatives.
 
+- [Cycle B review counts 0551–0560](docs/ASQUARE_STORY_SCENE_REVIEW_LOG_CYCLE_B_COUNTS_0551_0560_2026-12-20.md): develops Mission 27's full-size mock-up test and three crossing alternatives.
+- [Mission 27 — The Clearance, Full Scene Treatment Draft 34](docs/ASQUARE_MISSION_27_THE_CLEARANCE_FULL_SCENE_TREATMENT_DRAFT_34_2026-12-20.md): boat approach/opening/exit observations, drainage/yard/school constraints and bounded design-study recommendation.
+
 - These are authored design documents and editorial passes, not implemented features, completed screenplay, playtest or production-quality certification.
 
 ## Current development strategy (2026-12-17)
