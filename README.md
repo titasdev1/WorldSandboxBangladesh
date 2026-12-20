@@ -48,6 +48,9 @@ Read **PRODUCTION_MASTER_DIRECTIVE.md** and **MAP_PIPELINE.md** before substanti
 - [Cycle B review counts 0361–0370](docs/ASQUARE_STORY_SCENE_REVIEW_LOG_CYCLE_B_COUNTS_0361_0370_2026-12-20.md): designs the second movement's multi-location public rollout and its partial-launch decision.
 - [Mission 10 — The Public Handoff, Full Scene Treatment Draft 16](docs/ASQUARE_MISSION_10_THE_PUBLIC_HANDOFF_FULL_SCENE_TREATMENT_DRAFT_16_2026-12-20.md): bus/market/ferry handoff, safe manual fallback, girl's scoped public correction and persistent world-state requirements.
 
+- [Cycle B review counts 0371–0380](docs/ASQUARE_STORY_SCENE_REVIEW_LOG_CYCLE_B_COUNTS_0371_0380_2026-12-20.md): stress-tests the third movement and selects a supervised maintenance-yard traversal with physical evidence.
+- [Mission 11 — Before the Yard Closes, Full Scene Treatment Draft 17](docs/ASQUARE_MISSION_11_BEFORE_THE_YARD_CLOSES_FULL_SCENE_TREATMENT_DRAFT_17_2026-12-20.md): old landing clearance, safe inspection of a non-structural plate, route-board preservation and the redevelopment manager/mechanic character arcs.
+
 - These are authored design documents and editorial passes, not implemented features, completed screenplay, playtest or production-quality certification.
 
 ## Current development strategy (2026-12-17)
