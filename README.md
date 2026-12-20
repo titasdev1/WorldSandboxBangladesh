@@ -107,6 +107,11 @@ Read **PRODUCTION_MASTER_DIRECTIVE.md** and **MAP_PIPELINE.md** before substanti
 - [Cycle B review counts 0551–0560](docs/ASQUARE_STORY_SCENE_REVIEW_LOG_CYCLE_B_COUNTS_0551_0560_2026-12-20.md): develops Mission 27's full-size mock-up test and three crossing alternatives.
 - [Mission 27 — The Clearance, Full Scene Treatment Draft 34](docs/ASQUARE_MISSION_27_THE_CLEARANCE_FULL_SCENE_TREATMENT_DRAFT_34_2026-12-20.md): boat approach/opening/exit observations, drainage/yard/school constraints and bounded design-study recommendation.
 
+- [Cycle B review counts 0561–0570](docs/ASQUARE_STORY_SCENE_REVIEW_LOG_CYCLE_B_COUNTS_0561_0570_2026-12-20.md): develops Mission 28's public-access coordination during a long-span construction move.
+- [Mission 28 — The Long Span, Full Scene Treatment Draft 35](docs/ASQUARE_MISSION_28_THE_LONG_SPAN_FULL_SCENE_TREATMENT_DRAFT_35_2026-12-20.md): moving-span staging, temporary school/market/boatyard routes and an independent spotter hold.
+- [Cycle B review counts 0571–0580](docs/ASQUARE_STORY_SCENE_REVIEW_LOG_CYCLE_B_COUNTS_0571_0580_2026-12-20.md): develops Mission 29's cross-settlement road/boat/foot journey and feeder-service reversal.
+- [Mission 29 — Three Stops, One Line, Full Scene Treatment Draft 36](docs/ASQUARE_MISSION_29_THREE_STOPS_ONE_LINE_FULL_SCENE_TREATMENT_DRAFT_36_2026-12-20.md): a continuous multi-modal journey showing the corridor's real benefit and the missing local connection.
+
 - These are authored design documents and editorial passes, not implemented features, completed screenplay, playtest or production-quality certification.
 
 ## Current development strategy (2026-12-17)
