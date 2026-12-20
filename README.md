@@ -112,6 +112,9 @@ Read **PRODUCTION_MASTER_DIRECTIVE.md** and **MAP_PIPELINE.md** before substanti
 - [Cycle B review counts 0571–0580](docs/ASQUARE_STORY_SCENE_REVIEW_LOG_CYCLE_B_COUNTS_0571_0580_2026-12-20.md): develops Mission 29's cross-settlement road/boat/foot journey and feeder-service reversal.
 - [Mission 29 — Three Stops, One Line, Full Scene Treatment Draft 36](docs/ASQUARE_MISSION_29_THREE_STOPS_ONE_LINE_FULL_SCENE_TREATMENT_DRAFT_36_2026-12-20.md): a continuous multi-modal journey showing the corridor's real benefit and the missing local connection.
 
+- [Cycle B review counts 0581–0590](docs/ASQUARE_STORY_SCENE_REVIEW_LOG_CYCLE_B_COUNTS_0581_0590_2026-12-20.md): develops Mission 30's regional service pilot and limited feeder exception.
+- [Mission 30 — The Open Cut, Full Scene Treatment Draft 37](docs/ASQUARE_MISSION_30_THE_OPEN_CUT_FULL_SCENE_TREATMENT_DRAFT_37_2026-12-20.md): live hub/feeder service test, contract-consolidation consequence, market/school transfer conditions and the girl's independent archive lead.
+
 - These are authored design documents and editorial passes, not implemented features, completed screenplay, playtest or production-quality certification.
 
 ## Current development strategy (2026-12-17)
