@@ -115,6 +115,10 @@ Read **PRODUCTION_MASTER_DIRECTIVE.md** and **MAP_PIPELINE.md** before substanti
 - [Cycle B review counts 0581–0590](docs/ASQUARE_STORY_SCENE_REVIEW_LOG_CYCLE_B_COUNTS_0581_0590_2026-12-20.md): develops Mission 30's regional service pilot and limited feeder exception.
 - [Mission 30 — The Open Cut, Full Scene Treatment Draft 37](docs/ASQUARE_MISSION_30_THE_OPEN_CUT_FULL_SCENE_TREATMENT_DRAFT_37_2026-12-20.md): live hub/feeder service test, contract-consolidation consequence, market/school transfer conditions and the girl's independent archive lead.
 
+- [Cycle B review counts 0581–0590](docs/ASQUARE_STORY_SCENE_REVIEW_LOG_CYCLE_B_COUNTS_0581_0590_2026-12-20.md): develops Mission 30's regional service pilot and limited feeder exception.
+- [Mission 30 — The Open Cut, Full Scene Treatment Draft 37](docs/ASQUARE_MISSION_30_THE_OPEN_CUT_FULL_SCENE_TREATMENT_DRAFT_37_2026-12-20.md): live hub/feeder service test, contract-consolidation consequence and the girl's independent archive lead.
+- [Cycle B review counts 0591–0600](docs/ASQUARE_STORY_SCENE_REVIEW_LOG_CYCLE_B_COUNTS_0591_0600_2026-12-20.md): develops the next urban/personal story movement after the regional corridor pilot.
+
 - These are authored design documents and editorial passes, not implemented features, completed screenplay, playtest or production-quality certification.
 
 ## Current development strategy (2026-12-17)
