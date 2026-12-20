@@ -85,6 +85,9 @@ Read **PRODUCTION_MASTER_DIRECTIVE.md** and **MAP_PIPELINE.md** before substanti
 - [Cycle B review counts 0481–0490](docs/ASQUARE_STORY_SCENE_REVIEW_LOG_CYCLE_B_COUNTS_0481_0490_2026-12-20.md): compares the field-expedition mission identities and selects an exploration-led market move.
 - [Mission 21 — The Other Bank, Full Scene Treatment Draft 28](docs/ASQUARE_MISSION_21_THE_OTHER_BANK_FULL_SCENE_TREATMENT_DRAFT_28_2026-12-20.md): arrival in a fictional river-island community, market relocation, distinct local roles and consent-led documentary work.
 
+- [Cycle B review counts 0491–0500](docs/ASQUARE_STORY_SCENE_REVIEW_LOG_CYCLE_B_COUNTS_0491_0500_2026-12-20.md): develops Mission 22's paired drone-and-foot ground-truth exploration.
+- [Mission 22 — The Raised Line, Full Scene Treatment Draft 29](docs/ASQUARE_MISSION_22_THE_RAISED_LINE_FULL_SCENE_TREATMENT_DRAFT_29_2026-12-20.md): limited-range mapping flight, ground-level path validation, load-specific route scope and privacy controls.
+
 - These are authored design documents and editorial passes, not implemented features, completed screenplay, playtest or production-quality certification.
 
 ## Current development strategy (2026-12-17)
