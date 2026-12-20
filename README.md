@@ -70,6 +70,11 @@ Read **PRODUCTION_MASTER_DIRECTIVE.md** and **MAP_PIPELINE.md** before substanti
 - [Cycle B review counts 0431–0440](docs/ASQUARE_STORY_SCENE_REVIEW_LOG_CYCLE_B_COUNTS_0431_0440_2026-12-20.md): designs Mission 17's three-station neighbourhood coordination loop during a planned power transition.
 - [Mission 17 — Three Hands, One Message, Full Scene Treatment Draft 23](docs/ASQUARE_MISSION_17_THREE_HANDS_ONE_MESSAGE_FULL_SCENE_TREATMENT_DRAFT_23_2026-12-20.md): shop/courtyard/transport steward roles, source-time-scope-expiry status card, safe fallback and runner pilot agreement.
 
+- [Cycle B review counts 0441–0450](docs/ASQUARE_STORY_SCENE_REVIEW_LOG_CYCLE_B_COUNTS_0441_0450_2026-12-20.md): develops Mission 18 around a once-true update becoming stale after physical conditions changed.
+- [Mission 18 — The Message That Changed, Full Scene Treatment Draft 24](docs/ASQUARE_MISSION_18_THE_MESSAGE_THAT_CHANGED_FULL_SCENE_TREATMENT_DRAFT_24_2026-12-20.md): active-market navigation, safe group transfer, expiry correction and proportionate volunteer retraining.
+- [Cycle B review counts 0451–0460](docs/ASQUARE_STORY_SCENE_REVIEW_LOG_CYCLE_B_COUNTS_0451_0460_2026-12-20.md): red-teams Mission 19 and designs a consent-aware public-copy recall and reprint.
+- [Mission 19 — Take My Name Off It, Full Scene Treatment Draft 25](docs/ASQUARE_MISSION_19_TAKE_MY_NAME_OFF_IT_FULL_SCENE_TREATMENT_DRAFT_25_2026-12-20.md): volunteer-controlled attribution scope, public/private record separation, physical print-batch handoff and three-site correction.
+
 - These are authored design documents and editorial passes, not implemented features, completed screenplay, playtest or production-quality certification.
 
 ## Current development strategy (2026-12-17)
