@@ -121,6 +121,9 @@ Read **PRODUCTION_MASTER_DIRECTIVE.md** and **MAP_PIPELINE.md** before substanti
 
 - [Mission 31 — The City Between Routes, Full Scene Treatment Draft 38](docs/ASQUARE_MISSION_31_THE_CITY_BETWEEN_ROUTES_FULL_SCENE_TREATMENT_DRAFT_38_2026-12-20.md): Dhaka-inspired urban arrival, three-clue photo-position reconstruction, civilian street-space choreography and consent-led invitation.
 
+- [Cycle B review counts 0601–0610](docs/ASQUARE_STORY_SCENE_REVIEW_LOG_CYCLE_B_COUNTS_0601_0610_2026-12-20.md): evaluates the identity and independent objective of the person in the old photograph; selects a kite-making/wind-reading story mechanic.
+- [Mission 32 — The Wind Between Buildings, Full Scene Treatment Draft 39](docs/ASQUARE_MISSION_32_THE_WIND_BETWEEN_BUILDINGS_FULL_SCENE_TREATMENT_DRAFT_39_2026-12-20.md): a safe courtyard kite installation with frame assembly, wind-reading, cooperative flight and grounded-display fallback.
+
 - These are authored design documents and editorial passes, not implemented features, completed screenplay, playtest or production-quality certification.
 
 ## Current development strategy (2026-12-17)
