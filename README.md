@@ -51,6 +51,11 @@ Read **PRODUCTION_MASTER_DIRECTIVE.md** and **MAP_PIPELINE.md** before substanti
 - [Cycle B review counts 0371–0380](docs/ASQUARE_STORY_SCENE_REVIEW_LOG_CYCLE_B_COUNTS_0371_0380_2026-12-20.md): stress-tests the third movement and selects a supervised maintenance-yard traversal with physical evidence.
 - [Mission 11 — Before the Yard Closes, Full Scene Treatment Draft 17](docs/ASQUARE_MISSION_11_BEFORE_THE_YARD_CLOSES_FULL_SCENE_TREATMENT_DRAFT_17_2026-12-20.md): old landing clearance, safe inspection of a non-structural plate, route-board preservation and the redevelopment manager/mechanic character arcs.
 
+- [Cycle B review counts 0381–0390](docs/ASQUARE_STORY_SCENE_REVIEW_LOG_CYCLE_B_COUNTS_0381_0390_2026-12-20.md): develops Mission 12 as a final bus route with a veteran driver, passenger transfer choice and local-stop memory.
+- [Mission 12 — The Last Route, Full Scene Treatment Draft 18](docs/ASQUARE_MISSION_12_THE_LAST_ROUTE_FULL_SCENE_TREATMENT_DRAFT_18_2026-12-20.md): full bus-run sequence, passenger/dispatch gameplay, driver character arc and local-name reveal.
+- [Cycle B review counts 0391–0400](docs/ASQUARE_STORY_SCENE_REVIEW_LOG_CYCLE_B_COUNTS_0391_0400_2026-12-20.md): compares neighbourhood-event concepts and selects the rooftop-to-courtyard outdoor screening set piece.
+- [Mission 13 — The Courtyard Screen, Full Scene Treatment Draft 19](docs/ASQUARE_MISSION_13_THE_COURTYARD_SCREEN_FULL_SCENE_TREATMENT_DRAFT_19_2026-12-20.md): community film night, rain-triggered equipment transfer, creator permissions, projection choreography and the girl's independent creative identity.
+
 - These are authored design documents and editorial passes, not implemented features, completed screenplay, playtest or production-quality certification.
 
 ## Current development strategy (2026-12-17)
