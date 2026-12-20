@@ -96,6 +96,10 @@ Read **PRODUCTION_MASTER_DIRECTIVE.md** and **MAP_PIPELINE.md** before substanti
 - [Cycle B review counts 0521–0530](docs/ASQUARE_STORY_SCENE_REVIEW_LOG_CYCLE_B_COUNTS_0521_0530_2026-12-20.md): develops Mission 25's physical seasonal-route trial and controlled low-path closure.
 - [Mission 25 — The Window That Closes, Full Scene Treatment Draft 32](docs/ASQUARE_MISSION_25_THE_WINDOW_THAT_CLOSES_FULL_SCENE_TREATMENT_DRAFT_32_2026-12-20.md): multi-user field trial, condition threshold, coordinated move to the raised route and the regional corridor-plan conflict.
 
+- [Cycle B review counts 0521–0530](docs/ASQUARE_STORY_SCENE_REVIEW_LOG_CYCLE_B_COUNTS_0521_0530_2026-12-20.md): develops Mission 25's supervised seasonal-route trial and controlled closure transition.
+- [Mission 25 — The Window That Closes, Full Scene Treatment Draft 32](docs/ASQUARE_MISSION_25_THE_WINDOW_THAT_CLOSES_FULL_SCENE_TREATMENT_DRAFT_32_2026-12-20.md): multi-user field trial and qualified access recommendation.
+- [Cycle B review counts 0531–0540](docs/ASQUARE_STORY_SCENE_REVIEW_LOG_CYCLE_B_COUNTS_0531_0540_2026-12-20.md): opens Missions 26–30 around a regional corridor alignment intersecting a working boatyard.
+
 - These are authored design documents and editorial passes, not implemented features, completed screenplay, playtest or production-quality certification.
 
 ## Current development strategy (2026-12-17)
