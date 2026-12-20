@@ -62,6 +62,8 @@ Read **PRODUCTION_MASTER_DIRECTIVE.md** and **MAP_PIPELINE.md** before substanti
 - [Cycle B review counts 0411–0420](docs/ASQUARE_STORY_SCENE_REVIEW_LOG_CYCLE_B_COUNTS_0411_0420_2026-12-20.md): develops the far-landing/source-marker turning point and red-teams its audio/visual accessibility and continuity.
 - [Mission 15 — The Far Landing, Full Scene Treatment Draft 21](docs/ASQUARE_MISSION_15_THE_FAR_LANDING_FULL_SCENE_TREATMENT_DRAFT_21_2026-12-20.md): controlled night signal reconstruction, nearby-vs-far horn distinction, raised-marker condition, protagonist's exact admission and persistent source-aware gameplay rule.
 
+- [Cycle B review counts 0421–0430](docs/ASQUARE_STORY_SCENE_REVIEW_LOG_CYCLE_B_COUNTS_0421_0430_2026-12-20.md): develops Missions 16–20 around the former runner, their informal local network and a new team-coordination gameplay arc.
+
 - These are authored design documents and editorial passes, not implemented features, completed screenplay, playtest or production-quality certification.
 
 ## Current development strategy (2026-12-17)
