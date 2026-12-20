@@ -88,6 +88,9 @@ Read **PRODUCTION_MASTER_DIRECTIVE.md** and **MAP_PIPELINE.md** before substanti
 - [Cycle B review counts 0491–0500](docs/ASQUARE_STORY_SCENE_REVIEW_LOG_CYCLE_B_COUNTS_0491_0500_2026-12-20.md): develops Mission 22's paired drone-and-foot ground-truth exploration.
 - [Mission 22 — The Raised Line, Full Scene Treatment Draft 29](docs/ASQUARE_MISSION_22_THE_RAISED_LINE_FULL_SCENE_TREATMENT_DRAFT_29_2026-12-20.md): limited-range mapping flight, ground-level path validation, load-specific route scope and privacy controls.
 
+- [Cycle B review counts 0501–0510](docs/ASQUARE_STORY_SCENE_REVIEW_LOG_CYCLE_B_COUNTS_0501_0510_2026-12-20.md): develops Mission 23's single-load, three-stage cargo journey and fair transport-capacity choice.
+- [Mission 23 — The Load We Carry, Full Scene Treatment Draft 30](docs/ASQUARE_MISSION_23_THE_LOAD_WE_CARRY_FULL_SCENE_TREATMENT_DRAFT_30_2026-12-20.md): replacement cooling-module delivery, hand trolley/boat/raised-cart stages, school-supply trade-off and persistent market/school consequences.
+
 - These are authored design documents and editorial passes, not implemented features, completed screenplay, playtest or production-quality certification.
 
 ## Current development strategy (2026-12-17)
