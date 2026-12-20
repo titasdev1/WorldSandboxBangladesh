@@ -81,6 +81,10 @@ Read **PRODUCTION_MASTER_DIRECTIVE.md** and **MAP_PIPELINE.md** before substanti
 - [Mission 20 — The Open Circuit, Full Scene Treatment Draft 26](docs/ASQUARE_MISSION_20_THE_OPEN_CIRCUIT_FULL_SCENE_TREATMENT_DRAFT_26_2026-12-20.md): public riverfront pilot climax for Missions 16–20.
 - [Missions 01–20 Continuity and Gameplay Variety Audit Draft 27](docs/ASQUARE_MISSIONS_01_20_CONTINUITY_AND_GAMEPLAY_VARIETY_AUDIT_DRAFT_27_2026-12-20.md): cross-review of twenty scene treatments, repeated mission patterns, character knowledge boundaries, signal-protocol continuity repairs and production gates.
 
+- [Cycle B review counts 0471–0480](docs/ASQUARE_STORY_SCENE_REVIEW_LOG_CYCLE_B_COUNTS_0471_0480_2026-12-20.md): opens Missions 21–25 with a second river community and a seasonal-access conflict.
+- [Cycle B review counts 0481–0490](docs/ASQUARE_STORY_SCENE_REVIEW_LOG_CYCLE_B_COUNTS_0481_0490_2026-12-20.md): compares the field-expedition mission identities and selects an exploration-led market move.
+- [Mission 21 — The Other Bank, Full Scene Treatment Draft 28](docs/ASQUARE_MISSION_21_THE_OTHER_BANK_FULL_SCENE_TREATMENT_DRAFT_28_2026-12-20.md): arrival in a fictional river-island community, market relocation, distinct local roles and consent-led documentary work.
+
 - These are authored design documents and editorial passes, not implemented features, completed screenplay, playtest or production-quality certification.
 
 ## Current development strategy (2026-12-17)
