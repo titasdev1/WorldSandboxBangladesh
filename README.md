@@ -27,6 +27,8 @@ Read **PRODUCTION_MASTER_DIRECTIVE.md** and **MAP_PIPELINE.md** before substanti
 
 - [Cycle B review counts 0271–0280](docs/ASQUARE_STORY_SCENE_REVIEW_LOG_CYCLE_B_COUNTS_0271_0280_2026-12-20.md): develops Mission 03 as a market-based social investigation of how ordinary repetition made a shortened announcement appear authoritative.
 
+- [Mission 03 — The Market Echo, Full Scene Treatment Draft 09](docs/ASQUARE_MISSION_03_THE_MARKET_ECHO_FULL_SCENE_TREATMENT_DRAFT_09_2026-12-20.md): ten scene beats, shopkeeper/courier character packets, social message-tracing, recording consent, market route options, evidence provenance and acceptance tests.
+
 - These are authored design documents and editorial passes, not implemented features, completed screenplay, playtest or production-quality certification.
 
 ## Current development strategy (2026-12-17)
