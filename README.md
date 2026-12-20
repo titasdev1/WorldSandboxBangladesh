@@ -59,6 +59,9 @@ Read **PRODUCTION_MASTER_DIRECTIVE.md** and **MAP_PIPELINE.md** before substanti
 - [Cycle B review counts 0401–0410](docs/ASQUARE_STORY_SCENE_REVIEW_LOG_CYCLE_B_COUNTS_0401_0410_2026-12-20.md): red-teams Mission 14 and develops a short-sided football match as a character-led gameplay chapter.
 - [Mission 14 — The Last Whistle, Full Scene Treatment Draft 20](docs/ASQUARE_MISSION_14_THE_LAST_WHISTLE_FULL_SCENE_TREATMENT_DRAFT_20_2026-12-20.md): girl-led team tactics, accessible match loop, player-as-substitute, honest post-match confrontation and bounded relationship states.
 
+- [Cycle B review counts 0411–0420](docs/ASQUARE_STORY_SCENE_REVIEW_LOG_CYCLE_B_COUNTS_0411_0420_2026-12-20.md): develops the far-landing/source-marker turning point and red-teams its audio/visual accessibility and continuity.
+- [Mission 15 — The Far Landing, Full Scene Treatment Draft 21](docs/ASQUARE_MISSION_15_THE_FAR_LANDING_FULL_SCENE_TREATMENT_DRAFT_21_2026-12-20.md): controlled night signal reconstruction, nearby-vs-far horn distinction, raised-marker condition, protagonist's exact admission and persistent source-aware gameplay rule.
+
 - These are authored design documents and editorial passes, not implemented features, completed screenplay, playtest or production-quality certification.
 
 ## Current development strategy (2026-12-17)
