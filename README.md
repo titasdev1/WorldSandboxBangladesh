@@ -100,6 +100,10 @@ Read **PRODUCTION_MASTER_DIRECTIVE.md** and **MAP_PIPELINE.md** before substanti
 - [Mission 25 — The Window That Closes, Full Scene Treatment Draft 32](docs/ASQUARE_MISSION_25_THE_WINDOW_THAT_CLOSES_FULL_SCENE_TREATMENT_DRAFT_32_2026-12-20.md): multi-user field trial and qualified access recommendation.
 - [Cycle B review counts 0531–0540](docs/ASQUARE_STORY_SCENE_REVIEW_LOG_CYCLE_B_COUNTS_0531_0540_2026-12-20.md): opens Missions 26–30 around a regional corridor alignment intersecting a working boatyard.
 
+- [Cycle B review counts 0541–0550](docs/ASQUARE_STORY_SCENE_REVIEW_LOG_CYCLE_B_COUNTS_0541_0550_2026-12-20.md): develops Mission 26's motorcycle-led corridor alignment and boatyard water-cut reveal.
+- [Mission 26 — The Red Stakes, Full Scene Treatment Draft 33](docs/ASQUARE_MISSION_26_THE_RED_STAKES_FULL_SCENE_TREATMENT_DRAFT_33_2026-12-20.md): follows the proposed road by utility motorcycle, then shifts to the boatyard and water-level view.
+- [Cycle B review counts 0551–0560](docs/ASQUARE_STORY_SCENE_REVIEW_LOG_CYCLE_B_COUNTS_0551_0560_2026-12-20.md): develops Mission 27's full-size clearance mock-up and three crossing alternatives.
+
 - These are authored design documents and editorial passes, not implemented features, completed screenplay, playtest or production-quality certification.
 
 ## Current development strategy (2026-12-17)
