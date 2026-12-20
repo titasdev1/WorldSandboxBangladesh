@@ -78,6 +78,9 @@ Read **PRODUCTION_MASTER_DIRECTIVE.md** and **MAP_PIPELINE.md** before substanti
 - [Cycle B review counts 0461–0470](docs/ASQUARE_STORY_SCENE_REVIEW_LOG_CYCLE_B_COUNTS_0461_0470_2026-12-20.md): designs Mission 20 as a public riverfront pilot and the end of the Missions 16–20 movement.
 - [Mission 20 — The Open Circuit, Full Scene Treatment Draft 26](docs/ASQUARE_MISSION_20_THE_OPEN_CIRCUIT_FULL_SCENE_TREATMENT_DRAFT_26_2026-12-20.md): three-zone public event, distributed verification set piece, bounded protagonist role, consent-aware pilot and persistent world-state consequences.
 
+- [Mission 20 — The Open Circuit, Full Scene Treatment Draft 26](docs/ASQUARE_MISSION_20_THE_OPEN_CIRCUIT_FULL_SCENE_TREATMENT_DRAFT_26_2026-12-20.md): public riverfront pilot climax for Missions 16–20.
+- [Missions 01–20 Continuity and Gameplay Variety Audit Draft 27](docs/ASQUARE_MISSIONS_01_20_CONTINUITY_AND_GAMEPLAY_VARIETY_AUDIT_DRAFT_27_2026-12-20.md): cross-review of twenty scene treatments, repeated mission patterns, character knowledge boundaries, signal-protocol continuity repairs and production gates.
+
 - These are authored design documents and editorial passes, not implemented features, completed screenplay, playtest or production-quality certification.
 
 ## Current development strategy (2026-12-17)
