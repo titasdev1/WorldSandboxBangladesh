@@ -21,6 +21,7 @@ Read **PRODUCTION_MASTER_DIRECTIVE.md** and **MAP_PIPELINE.md** before substanti
 - [Travelling Performance Engine Counts 0681–0690](docs/ASQUARE_TRAVELLING_PERFORMANCE_ENGINE_COUNTS_0681_0690_2026-12-21.md): tests the mobile river-vessel premise, girl's independent objective, three-person past betrayal, opponent's sale plan and forty-mission gameplay viability.
 - [Vessel Engine Causality Counts 0691–0700](docs/ASQUARE_VESSEL_ENGINE_CAUSALITY_COUNTS_0691_0700_2026-12-21.md): defines the vessel's role, the protagonist's concrete past decision, the girl's objective and the opponent's sale plan, then tests whether this can sustain forty varied missions.
 - [Vessel Engine External Conflict Counts 0711–0720](docs/ASQUARE_VESSEL_ENGINE_EXTERNAL_CONFLICT_COUNTS_0711_0720_2026-12-21.md): tests a dismantling deadline, competing operator takeover and copied-design public demonstration as possible action lines; none is canon.
+- [Alternative Action Engine Counts 0721–0730](docs/ASQUARE_ALTERNATIVE_ACTION_ENGINE_COUNTS_0721_0730_2026-12-21.md): stress-tests a field challenge, apprenticeship, expedition and rival-crew line; rejects those that repeat JibonJatra or the old route-investigation loop.
 - The older Story Engine Draft 05, Split Signal Truth Timeline Draft 06, Mission 01 Draft 07, Mission 15 Draft 21 and selected late mission treatments now carry a warning that they are provisional experiments pending this rebuild.
 
 **Sequential count status: 0700 / 1000.** Next review begins at 0701. No 1,000-pass completion claim is being made.
