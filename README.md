@@ -17,9 +17,10 @@ Read **PRODUCTION_MASTER_DIRECTIVE.md** and **MAP_PIPELINE.md** before substanti
 - [Story Engine Competition and Rewrite Counts 0631–0640](docs/ASQUARE_STORY_ENGINE_COMPETITION_COUNTS_0631_0640_2026-12-21.md): develops and compares relationship-first, borrowed-voice, last-performance and place-centred story engines before locking a new premise.
 - [Story Engine Competition Counts 0641–0650](docs/ASQUARE_STORY_ENGINE_COMPETITION_COUNTS_0641_0650_2026-12-21.md): stress-tests three alternative central-story engines and rejects premature selection.
 - [Story Engine Combination Counts 0651–0660](docs/ASQUARE_STORY_ENGINE_COMBINATION_COUNTS_0651_0660_2026-12-21.md): tests a public performance, river-journey and screening engine; incorporates film screenplay-craft research without selecting a final premise.
+- [Story Engine Event-Engine Counts 0661–0670](docs/ASQUARE_STORY_ENGINE_EVENT_ENGINE_COUNTS_0661_0670_2026-12-21.md): turns the three-person betrayal into concrete performance, broadcast, screening and life-changing-opportunity event candidates.
 - The older Story Engine Draft 05, Split Signal Truth Timeline Draft 06, Mission 01 Draft 07, Mission 15 Draft 21 and selected late mission treatments now carry a warning that they are provisional experiments pending this rebuild.
 
-**Sequential count status: 0660 / 1000.** Next review begins at 0661. No 1,000-pass completion claim is being made.
+**Sequential count status: 0670 / 1000.** Next review begins at 0671. No 1,000-pass completion claim is being made.
 
 
 - [Story Engine and the 40 Missions-mode Missions — Candidate Draft 05](docs/ASQUARE_STORY_ENGINE_AND_40_MISSIONS_CANDIDATE_DRAFT_05_2026-12-20.md): tests a sound-led mystery as the central story engine, preserves the girl as an independent character, defines the downloader-to-ending journey, and gives all 40 Missions-mode missions distinct provisional identities. The “Last Signal” concept is still a candidate, not locked canon.
