@@ -30,6 +30,7 @@ Read **PRODUCTION_MASTER_DIRECTIVE.md** and **MAP_PIPELINE.md** before substanti
 - [Shared-Event Story Engine Tests 0781–0790](docs/ASQUARE_SHARED_EVENT_ENGINE_TESTS_COUNTS_0781_0790_2026-12-21.md): compares launch, city gathering, competition, departure and handover as central campaign events; none is approved.
 - [Protagonist Role and Player-Verb Counts 0791–0800](docs/ASQUARE_PROTAGONIST_ROLE_AND_VERB_COUNTS_0791_0800_2026-12-21.md): compares field mechanic, recovery driver, stunt/test operator, documentary producer, guide and a limited field-improviser role.
 - [Field-Improviser Five-Mission Test Counts 0801–0810](docs/ASQUARE_FIELD_IMPROVISER_FIVE_MISSION_TEST_COUNTS_0801_0810_2026-12-21.md): tests whether a limited improvisation skill can sustain five distinct central missions; it currently fails as the core 40-mission engine.
+- [Identity, Authorship and Public-Image Conflict Counts 0811–0820](docs/ASQUARE_IDENTITY_AUTHorship_CONFLICT_COUNTS_0811_0820_2026-12-21.md): tests the girl's withdrawal of public identity, the programme's livelihood dependence and the protagonist's signed credit lie; judged too narrow for the central forty.
 - The older Story Engine Draft 05, Split Signal Truth Timeline Draft 06, Mission 01 Draft 07, Mission 15 Draft 21 and selected late mission treatments now carry a warning that they are provisional experiments pending this rebuild.
 
 **Sequential count status: 0700 / 1000.** Next review begins at 0701. No 1,000-pass completion claim is being made.
