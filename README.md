@@ -24,6 +24,7 @@ Read **PRODUCTION_MASTER_DIRECTIVE.md** and **MAP_PIPELINE.md** before substanti
 - [Alternative Action Engine Counts 0721–0730](docs/ASQUARE_ALTERNATIVE_ACTION_ENGINE_COUNTS_0721_0730_2026-12-21.md): stress-tests a field challenge, apprenticeship, expedition and rival-crew line; rejects those that repeat JibonJatra or the old route-investigation loop.
 - [Central Girl Independent Goal Counts 0731–0740](docs/ASQUARE_CENTRAL_GIRL_INDEPENDENT_GOAL_COUNTS_0731_0740_2026-12-21.md): tests independent objectives, boundaries, flaws and choices that can conflict with the protagonist's desire to restore the past.
 - [External Event and Gameplay Pillar Counts 0741–0750](docs/ASQUARE_EXTERNAL_EVENT_AND_GAMEPLAY_PILLARS_COUNTS_0741_0750_2026-12-21.md): tests a public demonstration, the maker's consent, the third friend's livelihood concerns and mission gameplay pillars; still rejects the premise as too narrow for forty missions.
+- [Girl Already on the Journey Counts 0751–0760](docs/ASQUARE_GIRL_ALREADY_ON_THE_JOURNEY_COUNTS_0751_0760_2026-12-21.md): tests a journey the girl began independently, player choice to join or let her continue, and whether the object-return objective can support a full campaign.
 - The older Story Engine Draft 05, Split Signal Truth Timeline Draft 06, Mission 01 Draft 07, Mission 15 Draft 21 and selected late mission treatments now carry a warning that they are provisional experiments pending this rebuild.
 
 **Sequential count status: 0700 / 1000.** Next review begins at 0701. No 1,000-pass completion claim is being made.
