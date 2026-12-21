@@ -268,3 +268,12 @@ Final delivery is one FINAL_GAME_PROJECT.zip generated from the complete current
 ## Cinematic production
 
 The editable Blender cinematic track, shot design, MPFB character pipeline, login/loading/lobby sequence and Kaggle render workflow are documented in [cinematics/README.md](cinematics/README.md). The 12-second / 288-frame scene is still review-stage until its MP4, contact sheet and editable .blend pass visual inspection.
+
+
+## Fresh Cycle C — independent 1–1000 whole-experience rewrites (2026-12-21)
+
+This is a new sequence requested for a stricter process. Previous Cycle B counts remain historical material to critique; they do not count toward Cycle C. Each Cycle C count must rewrite the complete player journey, critique that exact version against researched game-design/narrative practice, identify shortcomings, and choose a concrete improvement for the next count.
+
+- [Fresh Cycle C — Whole-Experience Rewrite Count 0001](docs/ASQUARE_CYCLE_C_FRESH_WHOLE_EXPERIENCE_REWRITE_COUNT_0001_2026-12-21.md): re-evaluates the former Borrowed Voice engine end-to-end and rejects it as the central forty-mission campaign because its action loop remains too administrative and its forty-mission viability is unproven.
+
+**Fresh Cycle C sequential status: 0001 / 1000.** Count 0002 is next. This does not change the archived Cycle B status of 0900 / 1000.
