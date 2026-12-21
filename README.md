@@ -14,9 +14,10 @@ Read **PRODUCTION_MASTER_DIRECTIVE.md** and **MAP_PIPELINE.md** before substanti
 
 - [Backward Red-Team Review Counts 0621–0630](docs/ASQUARE_BACKWARD_RED_TEAM_COUNTS_0621_0630_2026-12-21.md): ten sequential whole-story rewrites that critique the original premise, opening, protagonist flaw, central-girl continuity, antagonist, mission variety, middle/late-act drift and player choices.
 - [Backward Story Architecture Audit and Rebuild Brief Draft 41](docs/ASQUARE_BACKWARD_STORY_ARCHITECTURE_AUDIT_AND_REBUILD_BRIEF_DRAFT_41_2026-12-21.md): identifies what to retain, suspend or rebuild and defines the next story-development gates.
+- [Story Engine Competition and Rewrite Counts 0631–0640](docs/ASQUARE_STORY_ENGINE_COMPETITION_COUNTS_0631_0640_2026-12-21.md): develops and compares relationship-first, borrowed-voice, last-performance and place-centred story engines before locking a new premise.
 - The older Story Engine Draft 05, Split Signal Truth Timeline Draft 06, Mission 01 Draft 07, Mission 15 Draft 21 and selected late mission treatments now carry a warning that they are provisional experiments pending this rebuild.
 
-**Sequential count status: 0630 / 1000.** Next review begins at 0631. No 1,000-pass completion claim is being made.
+**Sequential count status: 0640 / 1000.** Next review begins at 0641. No 1,000-pass completion claim is being made.
 
 
 - [Story Engine and the 40 Missions-mode Missions — Candidate Draft 05](docs/ASQUARE_STORY_ENGINE_AND_40_MISSIONS_CANDIDATE_DRAFT_05_2026-12-20.md): tests a sound-led mystery as the central story engine, preserves the girl as an independent character, defines the downloader-to-ending journey, and gives all 40 Missions-mode missions distinct provisional identities. The “Last Signal” concept is still a candidate, not locked canon.
