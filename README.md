@@ -239,6 +239,7 @@ A separate creative track starts from a clean slate and designs the complete pla
 - [Fresh Cycle B revisions, counts 0051–0060](docs/ASQUARE_STORY_SCENE_REVIEW_LOG_CYCLE_B_COUNTS_0051_0060_2026-12-19.md)
 - [Fresh Cycle B revisions, counts 0061–0070](docs/ASQUARE_STORY_SCENE_REVIEW_LOG_CYCLE_B_COUNTS_0061_0070_2026-12-19.md)
 - [Fresh Cycle B revisions, counts 0071–0080](docs/ASQUARE_STORY_SCENE_REVIEW_LOG_CYCLE_B_COUNTS_0071_0080_2026-12-19.md)
+- [Fresh Cycle B revisions, counts 0081–0090](docs/ASQUARE_STORY_SCENE_REVIEW_LOG_CYCLE_B_COUNTS_0081_0090_2026-12-19.md): ten sequential whole-flow premise rewrites testing a Shariatpur-rooted journey and its ability to support the central forty.
 
 ## Current story and scene blueprint — Draft 04 (2026-12-19)
 
