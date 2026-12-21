@@ -27,6 +27,7 @@ Read **PRODUCTION_MASTER_DIRECTIVE.md** and **MAP_PIPELINE.md** before substanti
 - [Girl Already on the Journey Counts 0751–0760](docs/ASQUARE_GIRL_ALREADY_ON_THE_JOURNEY_COUNTS_0751_0760_2026-12-21.md): tests a journey the girl began independently, player choice to join or let her continue, and whether the object-return objective can support a full campaign.
 - [Living-Person Objective and Journey Counts 0761–0770](docs/ASQUARE_LIVING_PERSON_GOAL_AND_JOURNEY_COUNTS_0761_0770_2026-12-21.md): tests the girl's independent journey to meet a living collaborator, the protagonist's separate present goal and whether this can sustain the forty-mission campaign.
 - [Reaching the Girl Story Engine Counts 0771–0780](docs/ASQUARE_REACHING_THE_GIRL_STORY_ENGINE_COUNTS_0771_0780_2026-12-21.md): tests the central forty as two parallel journeys and an ethically earned reunion rather than a rescue/chase plot.
+- [Shared-Event Story Engine Tests 0781–0790](docs/ASQUARE_SHARED_EVENT_ENGINE_TESTS_COUNTS_0781_0790_2026-12-21.md): compares launch, city gathering, competition, departure and handover as central campaign events; none is approved.
 - The older Story Engine Draft 05, Split Signal Truth Timeline Draft 06, Mission 01 Draft 07, Mission 15 Draft 21 and selected late mission treatments now carry a warning that they are provisional experiments pending this rebuild.
 
 **Sequential count status: 0700 / 1000.** Next review begins at 0701. No 1,000-pass completion claim is being made.
