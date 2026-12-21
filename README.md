@@ -35,9 +35,10 @@ Read **PRODUCTION_MASTER_DIRECTIVE.md** and **MAP_PIPELINE.md** before substanti
 - [Dual-Journey External Action Engine Counts 0831–0840](docs/ASQUARE_DUAL_JOURNEY_EXTERNAL_ACTION_ENGINE_COUNTS_0831_0840_2026-12-21.md): tests a hired-to-find-her opening, nonviolent heist, rival crew, nonviolent escape and a girl-led independent project.
 - [Girl's Independent Project and Living-Hub Counts 0841–0850](docs/ASQUARE_GIRL_PROJECT_AND_LIVING_HUB_COUNTS_0841_0850_2026-12-21.md): tests mobile workshop, community-response crew and creative collective concepts; retains a living workshop as a supporting hub, not the central 40-mission plot.
 - [Nonviolent Caper Action-Engine Counts 0851–0860](docs/ASQUARE_NONVIOLENT_CAPER_ACTION_ENGINE_COUNTS_0851_0860_2026-12-21.md): tests multi-role, nonviolent heist/escape approaches; retains a caper as a possible act-level set piece, not the forty-mission engine.
+- [Whole-Story Engine and End-to-End Rebuild Counts 0861–0870](docs/ASQUARE_WHOLE_STORY_ENGINE_AND_END_TO_END_REBUILD_COUNTS_0861_0870_2026-12-21.md): tests a larger story engine around an unauthorized voice announcement, the protagonist's past approval, the girl's independent crew and a consequential public handover. The Borrowed Voice is provisional, not canon.
 - The older Story Engine Draft 05, Split Signal Truth Timeline Draft 06, Mission 01 Draft 07, Mission 15 Draft 21 and selected late mission treatments now carry a warning that they are provisional experiments pending this rebuild.
 
-**Sequential count status: 0700 / 1000.** Next review begins at 0701. No 1,000-pass completion claim is being made.
+**Sequential count status: 0870 / 1000.** Verified saved Cycle B count documents currently reach 0870. Count 0871 is next; no 1,000-pass completion claim is being made.
 
 
 - [Story Engine and the 40 Missions-mode Missions — Candidate Draft 05](docs/ASQUARE_STORY_ENGINE_AND_40_MISSIONS_CANDIDATE_DRAFT_05_2026-12-20.md): tests a sound-led mystery as the central story engine, preserves the girl as an independent character, defines the downloader-to-ending journey, and gives all 40 Missions-mode missions distinct provisional identities. The “Last Signal” concept is still a candidate, not locked canon.
