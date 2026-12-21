@@ -276,5 +276,7 @@ This is a new sequence requested for a stricter process. Previous Cycle B counts
 
 - [Fresh Cycle C — Whole-Experience Rewrite Count 0001](docs/ASQUARE_CYCLE_C_FRESH_WHOLE_EXPERIENCE_REWRITE_COUNT_0001_2026-12-21.md): re-evaluates the former Borrowed Voice engine end-to-end and rejects it as the central forty-mission campaign because its action loop remains too administrative and its forty-mission viability is unproven.
 - [Fresh Cycle C — Whole-Experience Rewrite Count 0002](docs/ASQUARE_CYCLE_C_FRESH_WHOLE_EXPERIENCE_REWRITE_COUNT_0002_2026-12-21.md): replaces the stage/voice dispute with a mobile river-flotilla community and tests whether that can support a distinct action-adventure; it remains provisional because mission variety and the central past event are not yet proven.
+- [Fresh Cycle C — Whole-Experience Rewrite Count 0003](docs/ASQUARE_CYCLE_C_FRESH_WHOLE_EXPERIENCE_REWRITE_COUNT_0003_2026-12-21.md): deepens the flotilla's detachable-vessel gameplay and makes the protagonist's past wrongdoing concrete; still rejects the premise as unproven for forty missions.
+- [Fresh Cycle C — Whole-Experience Rewrite Count 0004](docs/ASQUARE_CYCLE_C_FRESH_WHOLE_EXPERIENCE_REWRITE_COUNT_0004_2026-12-21.md): tests a wholly different Night Circuit action engine; it has clearer immediate action but remains too derivative and too racing-dominated to approve.
 
-**Fresh Cycle C sequential status: 0002 / 1000.** Count 0003 is next. This does not change the archived Cycle B status of 0900 / 1000.
+**Fresh Cycle C sequential status: 0004 / 1000.** Count 0005 is next. This does not change the archived Cycle B status of 0900 / 1000.
