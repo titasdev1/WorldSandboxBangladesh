@@ -1,3 +1,7 @@
+> **BACKWARD-REVIEW STATUS — 21 December 2026:** This document is a provisional experiment, not approved story canon. The backward audit at [Counts 0621–0630](ASQUARE_BACKWARD_RED_TEAM_COUNTS_0621_0630_2026-12-21.md) identified structural issues and requires the central premise, protagonist/girl relationship, antagonist and 40-mission causal architecture to be rebuilt before this draft is continued. See [Story Architecture Audit and Rebuild Brief Draft 41](ASQUARE_BACKWARD_STORY_ARCHITECTURE_AUDIT_AND_REBUILD_BRIEF_DRAFT_41_2026-12-21.md). Preserve this draft as research material; do not treat its plot choices as locked.
+
+---
+
 # A-Square — Story Engine and the 40 Missions-mode Missions
 **Candidate Draft 05 — 20 December 2026**  
 **Built after Cycle B editorial revision 0200**
