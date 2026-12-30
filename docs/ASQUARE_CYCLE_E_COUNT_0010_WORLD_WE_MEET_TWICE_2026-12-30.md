@@ -478,7 +478,7 @@ Every mission must have:
 
 ### Current award context checked on 30 December 2026
 - BAFTA's 2026 Narrative winner is **Kingdom Come: Deliverance II**; nominees included **Clair Obscur: Expedition 33**, **Death Stranding 2: On the Beach**, **Blue Prince**, **The Alters** and **Indiana Jones and the Great Circle**.
-- The Game Awards 2026 Game of the Year page lists **Control Resonant** as the winner.
+- The Game Awards 2026 Game of the Year page lists **Grand Theft Auto VI** as the winner.
 - The 98th Academy Awards list **Sinners** as Original Screenplay winner and **One Battle After Another** as Adapted Screenplay winner.
 
 Awards are a research starting point, not evidence that all aspects of a work are perfect or that A-Square is already equivalent.
